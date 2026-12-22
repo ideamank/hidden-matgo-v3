@@ -1,0 +1,96 @@
+# Hidden Matgo (히든 맞고) v3.0.00 리마스터 1단계 작업 메모
+
+## v3.0.00 (2026-12-23) — 가로형 4단 미니멀 리마스터 1단계
+
+- 출발점: `tmp/hidden-matgo-v040-unified`(v0.4.0 통합본 = v0.3.9 세로형 + v0.1.126 가로형)을 `tmp/hidden-matgo-v3/`에 복사해 새 리포 `ideamank/hidden-matgo-v3`로 배포. 기존 `ideamank/hidden-matgo-test` · `v040-unified` 원본은 백업으로 그대로 둔다.
+- 버전: `<title>히든맞고 v3.0.00</title>` / `.version` `v3.0.00 · 체험판` / eyebrow `HIDDEN MATGO v3.0.00 · CHARACTER SELECT`.
+- **가로형 4단 미니멀 레이아웃** (`@media (min-width:850px), (orientation:landscape)` 블록, `v3-landscape.css` 36KB):
+  - `.table` = 3열×4행: `--v3-cols: idw minmax(0,1fr) sidew` / `--v3-rows: strip minmax(0,1fr) strip handrow`.
+  - ① 맨 위 띠: `#cpuProfile`(작은 원형 얼굴 + 바로 밑 닉네임 `.who strong`) + `#cpuEat`(점수 배지 `#cpuScoreBadge` + 광·십·띠·피 가로 띠) + `#cpuLine`(점당/판수 칩) + `#gameInfo .version`(우상단).
+  - ② 중앙: `.arena .shared` (cols 1–2) = `#board` 4+4 두 줄(가운데 줄 간격에 `#drawPile` 중앙 더미, `#deckCount`는 더미 위 배지) + `#boardGuidance`(얇은 한 줄) + `#openingOrder`. 右 `#missionBox`(col 3).
+  - ③ `#youEat` 가로 띠 + `#youLine #round`(턴 칩) + `#youProfile`(얼굴+닉네임).
+  - ④ `#hand` 10장 일자(최대 크기) + 우측 미니 버튼 `.actions`(스캔·히든·다시 시작) / `.info-actions`(소리·설정). `#rulesButton/#characterButton/#fullscreenButton`은 가로형에서 숨김.
+  - `#cpu`(상대 손패)·`.cpu-seat`는 가로형에서 `display:none`.
+- **손패/바닥 위계**: `--v3-hand: clamp(30px,min(12.6cqh,8.4cqw),122px)`, `--v3-board: clamp(26px,min(8.2cqh,5.4cqw),82px)` (실측 1280×720: 89.5×145.4 = 20.2%h / 58.2×94.6 = 비율 1.54). JS `v3FitCardTiers()`가 `--fit-hand-card`(max 124)·`--fit-board-card`(max 84)를 따로 계산(애니메이션 중 축소 고정 방지용 170ms/620ms 재계산 포함).
+- **펠트**: `.table` 기본 배경 `radial-gradient(ellipse at 50% 34%,#57c874,#44b462 34%,#3a9f5a 60%,#329356 84%,#2b7f4c)` + 따뜻한 원목 테두리(가로형 3px `#7c4f25` + inset 금빛). 세로형은 1px 테두리 유지(기하 동일). `.shared`는 밝은 반투명 그라디언트.
+- **화투패 HD**: 원본 `assets/v0.1.89/cards/*.png`는 **80×130px**. `assets/v3.0.00/cards/`에 240×390(3×) LANCZOS 업스케일 + UnsharpMask 2회 + Color 1.20/Contrast 1.10/Brightness 1.05 보정본 48장 생성. 프리로드 script · `cardArtURL` · `CARD_ART_BASE` 세 곳을 새 경로로 변경. 카드 CSS(가로형): 3px `#b02f22` 테두리 · radius 8~9px · `#fff9e6` 바탕 · 12px 월 라벨.
+- **대형 타이포**: `playEffect`가 overlay에 `fx-xs/sm/md/lg`(글자 수) + `ev-*`(사건 색) 클래스를 붙이고, `fxImpact/legacyComboFx/v28GoCall`의 fxPop에도 `ev-*` 클래스. 가로형 `.fx-title`/`.fx-pop`은 그라디언트 텍스트(`background-clip:text`) + 8방향 `drop-shadow` 외곽선 + 글로우, `v3-ev-pop .25s` + `v3-ev-jolt .34s`. `fxPop` 좌표는 `--fx-x/--fx-y` 변수 → 가로형은 `top:34%` 중앙. fx-title·팝업 존(`#youSeatEffects`)은 `position:fixed`(main 기준) `top:52%`. `fxHomeSeat(owner)`로 가로형은 상대 이벤트도 youSeatEffects에 표시.
+- **최소 글씨 12px**: 가로형 미디어 블록 안에서 12px 강제(월 라벨·각 배지·버튼·칩·`.mission-check` 등). 세로형은 v0.3.9 폰트 그대로(안전 유지).
+- **군더더기 정리**: 빈 먹은 패 그룹(`is-empty`), `#cpuEat/#youEat`의 4행 `광0 십0 띠0 피0`은 1줄 띠 + 0은 숨김, 가로형에서 상대 손패·좌/우 레일·게임명 h1 제거. `#youCharName`은 가로형에서 `data-name`(캐릭터 닉네임)만 `::before`로 표시.
+- **세로형(v0.3.9)**: 구조/CSS 변경 없음. 펠트 배경색·`.shared` 배경·HD 카드 이미지·fxPop 좌표 변수만 공유. `board-single`/`is-empty` 클래스는 세로형 CSS에 영향 없음.
+
+
+
+---
+
+## (이하 v0.4.0 통합본 작업 메모 — 원본 기록)
+
+# Hidden Matgo (히든 맞고) v0.4.0 통합본 작업 메모 — 단일 기준(SSOT)
+
+- 진입점: `index.html` 단일 파일(HTML/CSS/JS 내장), 자산은 `assets/`. (`manifest.json` PWA 메타 포함)
+- 이 폴더는 〈히든 맞고〉의 **단일 기준(SSOT) 통합본**이다. 앞으로의 수정·버전업은 모두 이 통합본에서 시작한다.
+  - **폰 세로형** = v0.3.9 최신 룰·연출·10인 캐릭터(우리 작업분) 그대로.
+  - **PC/가로형** = GPT v0.1.126의 PC/웹 레이아웃을 CSS로 이식(아래 v0.4.0 절).
+  - 세로형과 가로형은 **같은 DOM·같은 JS**를 쓰고, 레이아웃만 CSS 미디어쿼리로 갈린다. 한쪽을 고칠 때 다른 쪽을 덮어쓰지 말 것.
+
+## CSS 보호 구간 (한쪽 수정 시 다른 쪽 덮어쓰기 금지)
+
+- **세로형 전용 규칙**: `@media (max-width:849px) and (orientation:portrait){ ... }` 블록(다수, CSS 중간~끝까지 분산)과 그 안의 `(max-height:700px)` 변형.
+  - 이 블록들에는 `#gameViewport #gameStage ...` 접두사가 붙은 세로형 3박스(상대 계정·MISSION·내 계정 기둥 + 중앙 보드) 레이아웃, 점수 배지(`.portrait-score`, `.profile-score-badge`), `#cpuTurnChips/#youTurnChips`(N고·N뻑 칩), `charSelect` 외형 등이 들어 있다.
+  - **세로형 규칙은 반드시 위 미디어쿼리 안에만 둔다.** 밖으로 나오면 PC/가로 화면을 오염시킨다.
+- **PC/가로형 전용 규칙 (v0.4.0 이식분)**: `<style>` 맨 끝의 두 블록.
+  1. `@media (min-width:850px), (orientation:landscape){ ... }` — v0.1.126 3열 레일 레이아웃
+     - 좌측 레일: `#gameInfo`(위) → `#cpuProfile` → `#missionBox` → `#youProfile` + `.actions`(세로 3버튼) → `.info-actions`(3+2 배열)
+     - 중앙: `#cpuLine`(점수 줄) → `.cpu-seat` → `.shared`(더미·바닥패·안내) → `#youLine` → `.you-seat`(손패)
+     - 우측: `#cpuEat`(위) / `#youEat`(아래)
+     - 구현 방식: `.top-band`, `.arena`, `.bottom-band`(v0.3.9의 세로형 밴드 래퍼)을 `grid-area:1 / 1 / -1 / -1` + `pointer-events:none`인 **투명 오버레이 그리드**로 바꾸고, 각 자식을 v0.1.126과 같은 셀에 `grid-area`로 배치한다. `#leftStack`은 전역 `display:contents`.
+     - 주의: 이 블록은 오버레이 래퍼의 `display:grid`, `grid-template-columns/rows`, 자식들의 `grid-area`를 덮어쓴다. 세로형은 이 블록을 매치하지 않으므로 영향 없음.
+  2. `@media (max-height:520px) and (orientation:landscape) and (max-width:1000px){ ... }` — 폰 가로 압축(v0.1.126의 phone-landscape 규칙 재현). `#gameInfo` 숨김, 프로필 초압축, `.actions` 가로 1줄, `.info-actions` 2줄.
+  - 이 두 블록 밖에 가로형 전용 규칙을 새로 두지 말고, 가로형 수정은 이 두 블록 안에서 할 것(그래야 세로형이 안전).
+
+## v0.4.0 통합본 (PC/가로형 v0.1.126 레이아웃 이식)
+
+- v0.3.9의 세로형 DOM/JS/CSS는 그대로 두고, `<style>` 끝에 가로형 전용 블록 2개를 추가해 v0.1.126 레이아웃을 재현했다.
+  - `.table` = `grid-template-columns: calc(clamp(155px,16vw,236px) + clamp(40px,5.7cqw,79px)) minmax(0,1fr) clamp(160px,22vw,295px)`, 5행(`--v40-gap`, `--v40-score-row`, `--v40-seat` = `(100% - gap*2)/3`).
+  - `.top-band`/`.arena`/`.bottom-band` 오버레이 그리드 + 전역 `#leftStack{display:contents}`.
+  - `#cpuLine`: `seriesStatus`(왼쪽, 말줄임) + `seriesDoubleCount` + `.score-stack`(오른쪽: `#cpuScore` + `#cpuPpeokCount`) 한 줄.
+  - `#youLine`: `#round`(왼쪽) + `.score-stack`(`#youScore` + `#youPpeokCount`)(오른쪽).
+  - `#missionBox`: v0.1.123 디자인(무지개 `#missionTitle`, 좌 `#missionKind` / 우 `#missionReward`, `#missionProgress`, 하단 `#missionCards` 1~3장). 가로형에서는 `align-self:stretch`로 좌측 레일 3행을 채운다(세로형 `seriesBox`가 DOM에 없으므로).
+  - 프로필(`#cpuProfile`/`#youProfile`): 가로형에서는 아바타+`who`(이름·역할)→`bank`→`level-progress`→`records` 세로 정렬(`grid-template-areas:"ava who" "ava bank" "ava level" "ava rec"`).
+  - `.actions`: 세로 1열 3버튼, 위에서 `#start`(다시 시작) → `#hide`(히든) → `#scan`(스캔). (v0.1.126의 `guideMute` 버튼은 v0.3.9에 없고 설정 팝업의 `hiddenScanVoiceMuted` 토글로 대체됨.)
+  - `.info-actions`: 3+2 배열(소리 켜짐/게임 방법/캐릭터 → 설정/전체 화면 span2). v0.1.126의 3버튼(소리/게임 방법/설정) + 우리 추가 버튼 2개.
+  - `#youProfile`/`.actions`는 좌측 레일 하단(행 4~5)에서 `.info-actions` 높이(`--v40-info-h`)만큼 띄움.
+  - 먹은 패 `.capture`는 v0.3.9 컴팩트 겹침 디자인 그대로(우측 열 282~295px).
+- v0.1.126과 의도적으로 다른 점: DOM은 v0.3.9 그대로(10인 캐릭터 아바타·말풍선 `.char-bubble`·비밀 흔들기 배지 등 포함). 프로필 높이·MISSION 박스 높이·info 버튼 2줄 등은 우리 UI 요소 때문에 v0.1.126과 수치가 조금 다르다.
+- `title`: `히든맞고 v0.4.0 통합본` / 헤더 `.version`: `v0.4.0 통합본 · 체험판` / 캐릭터 선택 eyebrow: `HIDDEN MATGO v0.4.0 통합본 · CHARACTER SELECT`.
+
+## 이전 버전 메모 (v0.3.x — 세로형 기준, 전부 이 통합본에 포함)
+
+- v0.3.7(항목21): 히든 흔들기(비밀 흔들기) 상태는 `game.hiddenShake[owner]`, 원천 상태는 `game.shaken`, `game.cpuShaken`, `game.fourCombo`, `game.shakeOffered`에 있다.
+  - 표시/공개 여부는 `isShakeVisibleTo(owner, viewer, revealed)`로만 판정한다(owner===0 하드코딩 금지).
+  - **온라인 1:1 PvP 서버 동기화 시**: 흔들기 원천 필드(`hiddenShake`, `shaken`, `cpuShaken`, `fourCombo`, `shakeOffered`)와 비밀 흔들기 여부는 상대 클라이언트로 직렬화/브로드캐스트하지 말 것. `pending.hiddenShake` 공개는 `reveal()` 시점의 공개 이벤트(또는 판 종료 정산)에서만 전송하고, 그 전까지 상대 화면에는 배너·반응 멘트·음성·상태 표시를 보내지 않는다.
+- 모든 대국 중 선택(바닥 같은 달 2장 선택, 9월 열끗/쌍피, 흔들기, 고/스톱, 총통 고/스톱, 쓰리뻑, 스페셜 히든패 선택)에는 7초 카운트다운과 0초 자동 선택이 적용된다(`chooseTimed`, `choiceCountdown`, `selectCapture`, `chooseSpecialCapture`).
+
+- v0.3.8(세로형 전용 작업, 가로형 CSS 불변):
+  - 항목1 9월 열끗↔쌍피 중복 팝업: `game.cupAutoOfferedTurn`(턴 키 `cupTurnKey()`: turns[0]+':'+turns[1], pending 있으면 owner 차례 반영)로 같은 턴 자동 팝업(`offerCupSwitch`) 1회만. `chooseSeptember(0)`·`editCup`·`offerCupSwitch` 오픈 시 턴 키 마크, 가드로 막히면 `game.cupOfferKey`만 갱신(다음 턴·점수 상태 변경 시 재제공). 수동 전환(9월 패 탭 `editCup`, 고/스톱 창 전환 버튼)은 무제한 유지.
+  - 항목2 카운트다운 음성: `countdownVoice` 상태 + `startCountdownVoice()/stopCountdownVoice()/countdownVoiceTick(session,remaining)` — `choiceCountdown(secondsEl,deadline,session)`에서 매 초 한국어 TTS("7"…"1", muted 존중). `chooseTimed`·`selectCapture`·`chooseSpecialCapture`에 세션 연결, 수동 선택/닫힘 시 즉시 `stopCountdownVoice()`. 0초 타임아웃은 `randomTimedChoice(dialog,fallback)`(보이는 `button[value]` 중 `cup` 토글 제외 무작위), `selectCapture`는 `matches` 중 무작위. `stopVoices()`는 카운트다운 발성이 끊기면 `countdownVoice.second=null`로 다음 틱 재발성.
+  - 항목3 히든/스캔 음성: `announceHiddenUse()`는 `pickKoVoice()`+`fallbackOnStall:true`(TTS onstart watchdog 800ms 후 hidden.mp3 폴백), 히든 버튼 클릭에서 `unlock()`. 스캔 결과는 `playEffect`에서 [녹음 큐 scan-ok/scan-no.mp3] → `queueScanResultIntro(scanner,hit)`의 `SCAN_RESULT_VOICE_POOLS`('0-hit'/'0-miss'/'1-hit'/'1-miss' 전용 풀) → `charEffectReaction` 캐릭터 TTS 순. `charSay`는 `canSpeech()`이면 ko 음성 객체가 없어도 lang='ko-KR' TTS 시도. `scanCard`의 win-pi/lose-pi는 non-urgent.
+  - 항목4 Non-blocking: `waitPresentation(ms)`/`pausePresentation(ms)`+`presentationSkipBurst`, `dismissTransientPopups()`, `skipPresentation()`, `resetPresentationSkip()`. 화면 `pointerdown`/Enter(열린 dialog 내부 제외) 시 진행 중 음성·일회성 팝업(overlay·hiddenResults·fxPop 등) 정리 후 연출 대기 즉시 해제. 사용자 시작 액션(`play`·`scan`·`useCupControl`·`useHandBonus`·hide 버튼·`begin`)에서 버스트 리셋, 흐름 종료 시(`play`/`scanCard`/`useCupControl`/`begin`)에도 리셋.
+  - 항목5 점수 박스 동일화: 세로형 @media 끝 CSS에서 `#cpuEat>#cpuScoreBadge`/`#youEat>#youScoreBadge`(+ `:has(.go-count-badge/.ppeok-count:not([hidden]))` 변형) 공통 고정 규칙으로 양쪽 모두 padding 2px 5px·gap 3px·span clamp(10.5px,2.75cqw,12px)·b clamp(13.5px,3.75cqw,16.5px) 강제(실측 차 0px).
+  - 항목6 코인 연출: `animateCoinsTransfer` 재작성 — `popover="manual"` top-layer 레이어(z-index 9999), 38~50px 골드 스택(₩ 디스크·하이라이트·그림자), 좌표·호 궤적 화면 안 클램프, 1240~1310ms(+스택별 90ms 지연), `playCoinJingle`(Web Audio, 15 clinks, muted 존중). `coinTransferEl`은 `'mission'`(MISSION 박스) 지원. 호출: `coinCardReward`(돼지·황금), `resolvePpeok`, `checkMissions`(coin 보상, 'mission'→계정), `finish`(승리 정산, 패자→승자, dialog.showModal 뒤).
+  - 항목7 스캔 결과 팝업: `showScanResult` 빈자리 안내를 제목 줄로 합침, 세로형 CSS에서 `#hiddenResults` grid 행 auto·overflow visible·패널 하단 패딩 7px·한 장짜리 패널 카드 clamp(30px,min(12cqw,4.6cqh),46px)(`:only-child`만). 팝업 존 최소 높이(110)는 그대로 유지.
+  - 항목8·9 어필 멘트: `EXTRA_LINES_8`(10인 캐릭터 hidden·reveal·scanOk·scanMiss·scanCaught 각 3줄) + `V038_APPEAL`(cup/special/hiddenBonus/hiddenShake/hiddenJjok/hiddenTtadak/hiddenSweep) + `AWARD_PHRASES['히든 쪽/따닥/판쓸']` 신설·'히든 자뻑/히든 뻑 회수' 보강. 비밀 흔들기 어필은 owner===0 메시지에만.
+
+- v0.3.9(코인 10억 통일):
+  - 초기 보유 코인/자동 충전 금액 상수 `startingCoins=1_000_000_000`(플레이어), `cpuStartingCoins=1_000_000_000`(컴퓨터) — 양쪽 모두 10억.
+  - 로드 시 마이그레이션 `profile.startingCoinsV39`: 기존 저장 잔액이 10억 미만이면 각각 10억으로 충전, 10억 이상 보유 유저 잔액은 그대로 보존(깎지 않음). `startingCoinsV84` 블록 다음에 실행.
+  - `autoRechargeBroke(stake=series?.stake??1000)`: 잔액이 `Math.max(1, roomMinimum[stake])` 미만(0 이하 포함, 현재 방 입장/베팅 불가 수준)이면 `startingCoins`/`cpuStartingCoins`(10억)로 자동 충전하고 충전된 owner 배열(0=나,1=컴퓨터)을 반환. 충전 시 `saveProfile()`+`wallet()` 즉시 호출.
+  - 호출 지점: 로드 직후, `startMatchAfterChar`(방 선택 전, stake 1000 기준), `begin()`(다음 판 진입 시 series.stake 기준), `coinCardReward()`(황금패·돼지패 정산 후), `resolvePpeok()`(뻑 보상 정산 후), `finish()`(정산·연승 보너스 반영 후). `saveProfile()`은 이제 CPU 잔액을 조용히 채우지 않고 비정상(NaN/Infinity) 값만 보정하므로 자동 충전은 항상 `autoRechargeBroke`를 거친다.
+  - 안내/로그: 상태줄 `message()`와 코인 이동 라벨에 `… 자동 충전 +1,000,000,000 코인 (10억)` 문구(`rechargeNoticeText(owners)`) 추가. 대국 중 충전은 `game.autoRecharges`에 기록해 `finish()`의 코인 정산 로그(`coinLines`)에 `내/컴퓨터 자동 충전 | +1,000,000,000 코인 (10억)` 행으로 표시하고, 플레이어 측 대국 중 충전액은 `기타 대국 보상` 계산에서 차감한다. 정산 후 충전도 같은 행으로 표시.
+
+## 앞으로 수정·버전업 규칙 (SSOT)
+
+1. 모든 수정은 이 통합본에서만 하고, 버전을 올릴 때(예: v0.4.1) `<title>`, 헤더 `.version`, 캐릭터 선택 eyebrow, 이 AGENTS.md의 버전 표기를 함께 갱신한다.
+2. 가로형/세로형 중 한쪽 레이아웃을 바꿀 때는 반드시 해당 미디어쿼리 블록 안에서만 바꾸고, 다른 쪽의 실측(가로 1280×720·1440×900·1920×1080·844×390 / 세로 390×844·360×780·360×640)을 다시 확인한다.
+3. 병합할 때 이전 버전(v0.3.9 / v0.1.126 등)의 ZIP을 또 다른 기준으로 삼지 말고 이 통합본을 기준으로 3-way 병합한다.
+4. 자산(`assets/`)은 지우지 말 것: v0.1.x 자산(카드 PNG·음성·연승 아트)과 v0.2.0/v0.3.7 자산(10인 캐릭터·보이스·《바투》 FX/BGM·똥쌌네 음성)을 모두 쓰고 있다.
