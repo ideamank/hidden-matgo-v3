@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8FE3B2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v3.0.03</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8FE3B2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v3.0.04</title>
 <script>/* v0.2.6: 화투패 이미지 사전 로드·디코드(0ms 즉시 그리기) */
 (function(){var b='./assets/v3.0.00/cards/',u=[];for(var i=0;i<48;i++)u.push(b+i+'.png');u.push('./assets/v0.1.9/joker.svg','./assets/v0.1.9/hidden.webp');var c=window.__cardArtCache={};u.forEach(function(s){var im=new Image();im.decoding='sync';im.loading='eager';im.src=s;var p=typeof im.decode==='function'?im.decode().catch(function(){}):Promise.resolve();c[s]={img:im,ready:p};});})();
 </script>
@@ -5671,7 +5671,13 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
     padding:8px 14px 10px!important;gap:8px 14px!important;border-radius:20px!important;
     background:linear-gradient(180deg,#FFFDF2 0%,#E4FAEE 100%)!important;border:3px solid #7FCBAA!important;
     box-shadow:0 5px 0 #63B592,0 12px 26px rgba(30,80,60,.30)!important;
+    pointer-events:none!important;
   }
+  /* v3.0.04 치명 버그 수정: 위 파스텔 규칙의 display:grid!important 가 [hidden] 을 이겨
+     한 번 띄운 '히든 공개' 팝업이 영원히 안 닫히던 문제 → [hidden] 최우선 규칙을 바로 뒤에 둔다 */
+  #gameViewport #gameStage .seat-effects #hiddenResults[hidden],
+  #gameViewport #gameStage #youSeatEffects #hiddenResults[hidden],
+  #gameViewport #gameStage #cpuSeatEffects #hiddenResults[hidden]{display:none!important;visibility:hidden!important}
   #gameViewport #gameStage .seat-effects #hiddenResults .hidden-owner{
     grid-column:1 / -1!important;font-size:clamp(13px,2cqw,20px)!important;font-weight:900!important;
     color:#1F4A39!important;letter-spacing:-.01em;line-height:1.2!important;text-shadow:0 1px 0 #fff!important;
@@ -5742,6 +5748,51 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
   .char-grid .char-card.random{min-height:0!important}
   .char-foot{padding-top:0!important}
 }
+
+/* ============================================================
+   v3.0.04: 우측 원형 도크 버튼 — 아이콘(::before)과 라벨 영역을 분리해
+   어떤 상태(한 판 시작·다시 시작·취소·소리 켜짐/꺼짐·설정·스캔·히든)에서도
+   아이콘↔글씨 겹침 0px · 잘림 0px
+   ============================================================ */
+@media (orientation:landscape){
+  /* v3.0.04: 선공 결정 안내 문구가 1fr 행을 차지해 큰 화면(1280×720)에서 거대한 타원이 되고
+     글자가 잘리던 문제 → 안내 문구는 내용 높이(auto), 카드 영역이 남은 공간(1fr) 차지 */
+  #gameViewport #gameStage #openingOrder:not([hidden]){grid-template-rows:auto minmax(0,1fr)!important;align-items:center!important;row-gap:2px!important}
+  #gameViewport #gameStage #openingOrderStatus{align-self:center!important;padding:2px 12px!important}
+  /* 히든/스캔 결과 팝업에서 빈 칸('없음') 글씨가 흰 배경에 묻히던 문제 → 고대비 초록 글씨·가운데 정렬 */
+  #gameViewport #gameStage .seat-effects #hiddenResults .hidden-result-cards{
+    color:#1F4A39!important;font-weight:900!important;
+    font-size:clamp(12px,1.4cqw,15px)!important;line-height:1.3!important;
+    min-height:clamp(24px,5.2cqh,44px);align-items:center;justify-content:center;
+  }
+  #gameViewport #gameStage .seat-effects #hiddenResults .hidden-result:last-child .hidden-result-cards{color:#8A4A06!important}
+  #gameViewport #gameStage .bottom-band .actions button{
+    box-sizing:border-box!important;
+    justify-content:flex-end!important;
+    padding:0 1px calc(var(--p-btn) * .12)!important;
+    line-height:1!important;
+    overflow:hidden!important;
+  }
+  #gameViewport #gameStage .bottom-band .actions button::before{
+    top:calc(var(--p-btn) * .07)!important;
+    left:50%!important;
+    width:calc(var(--p-btn) * .38)!important;
+    height:calc(var(--p-btn) * .38)!important;
+    max-height:calc(var(--p-btn) * .38)!important;
+  }
+  #gameViewport #gameStage .bottom-band .actions button:not(#start){
+    font-size:clamp(6px,.72cqw,10px)!important;
+  }
+  #gameViewport #gameStage .bottom-band .actions #start,
+  #gameViewport #gameStage .bottom-band .actions #start.pick-cancel{
+    white-space:nowrap!important;
+    word-break:keep-all!important;
+    line-height:1!important;
+    letter-spacing:-.06em!important;
+    font-size:clamp(6px,.72cqw,10px)!important;
+    padding:0 1px calc(var(--p-btn) * .12)!important;
+  }
+}
 </style></head><body><div id="gameViewport">
 
 <div id="rotateOverlay" role="dialog" aria-label="화면을 가로로 돌려 주세요">
@@ -5764,7 +5815,7 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
 <div id="gameStage"><main>
 <div class="table">
 <div class="top-band">
-<header id="gameInfo"><div><span class="version">v3.0.03 · 체험판</span><h1>히든맞고</h1></div></header>
+<header id="gameInfo"><div><span class="version">v3.0.04 · 체험판</span><h1>히든맞고</h1></div></header>
 <div id="cpuProfile" class="player-profile" aria-label="상대 계정">
 <span class="avatar char-avatar" id="cpuAvatar" role="img" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-06-marcus.webp"></span>
 <div class="who"><strong id="cpuCharName" class="char-name">마커스</strong><small id="cpuCharRole" class="char-role">흑인 · 남 · 카리스마</small></div>
@@ -5835,7 +5886,7 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
 <div id="charSelect" class="char-select" hidden>
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v3.0.03 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v3.0.04 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -6913,11 +6964,23 @@ function dismissTransientPopups(){
       overlay.querySelector('.mission-confetti')?.remove();
       overlay.querySelector('.mission-flare')?.remove();
     }
-    const results=el('hiddenResults'); if(results)results.hidden=true;
+    const results=el('hiddenResults'); if(results){results.hidden=true;results.replaceChildren();}
     const fx=el('fxLayer'); if(fx)fx.replaceChildren();
     document.querySelectorAll('#gameStage .batoo-layer,#gameStage .scan-radar,#gameStage .gold-sweep,#gameStage .hidden-fog').forEach(node=>node.remove());
   }catch{}
   try{ if(typeof clearParties==='function')clearParties(); }catch{}
+}
+/* v3.0.04: 이전 판에서 떠 있던 모든 일시 팝업·연출을 강제로 닫고 비운다.
+   새 판 시작(begin)·선공 결정 진입·대국 설정 열기 등 판이 새로 시작되는 모든 경로에서 호출. */
+function resetTransientUi(){
+  dismissTransientPopups();
+  try{
+    const overlay=el('overlay');
+    if(overlay){overlay.hidden=true;overlay.className='overlay';overlay.querySelector('.fx-title')?.replaceChildren();}
+    const results=el('hiddenResults'); if(results){results.hidden=true;results.replaceChildren();}
+    document.querySelectorAll('#gameStage .reveal-cards,#gameStage .profile-bonus,#gameStage .batoo-layer,#gameStage .scan-radar,#gameStage .gold-sweep,#gameStage .hidden-fog').forEach(node=>node.remove());
+    for(const node of document.querySelectorAll('#board .revealed-hidden,#board .hidden-ghost'))node.classList.remove('revealed-hidden','hidden-ghost');
+  }catch{}
 }
 function presentationActive(){
   return Boolean(voiceRunning||voiceQueue.length||activeVoiceItem||presentationWaiters.size||(el('overlay')&&!el('overlay').hidden)||(el('hiddenResults')&&!el('hiddenResults').hidden));
@@ -7253,6 +7316,8 @@ async function decideOpeningOrder(){
   const status=el('openingOrderStatus');
   const row=el('openingCards');
   const startBtn=el('start');
+  /* v3.0.04: 선공 결정 화면에 들어서는 순간 이전 판의 일시 팝업을 모두 걷어낸다 */
+  resetTransientUi();
   /* v3.0.03: 신맞고처럼 가운데 더미 + 양옆에 뒤집힌 8장을 놓고 직접 한 장을 고른다(그대로 플레이로 이어짐) */
   const cards=shuffle(Array.from({length:8},(_,month)=>({id:month*4,month,art:0})));
   status.textContent='선공 결정 · 덮인 패 8장 중 한 장을 고르세요.';
@@ -7279,8 +7344,9 @@ async function decideOpeningOrder(){
       cancelOpeningPick=null;
       for(const button of row.querySelectorAll('.opening-card'))button.disabled=true;
       startBtn.classList.remove('pick-cancel');
+      startBtn.removeAttribute('aria-label');
       startBtn.disabled=true;
-      startBtn.textContent=card?'선공 결정\n중':'한 판 시작';
+      startBtn.textContent=card?'준비 중':'한 판 시작';
       resolve(card);
     };
     cancelOpeningPick=()=>settle(null);
@@ -7294,7 +7360,9 @@ async function decideOpeningOrder(){
     });
     row.replaceChildren(...cardNodes,deck);
     startBtn.classList.add('pick-cancel');
-    startBtn.textContent='선공 선택\n취소';
+    /* v3.0.04: 원형 버튼 안에서 두 줄 문구가 아이콘과 겹치던 문제 → 한 줄 '취소' */
+    startBtn.textContent='취소';
+    startBtn.setAttribute('aria-label','선공 선택 취소');
     startBtn.disabled=false;
   });
   if(!mine){
@@ -7357,6 +7425,7 @@ let matchSetupPending=false;
 async function startMatch(){
   if(cancelOpeningPick){cancelOpeningPick();return;}
   if(el('start').disabled)return;
+  resetTransientUi();
   openCharSelect('match');
 }
 function chooseMatchSetup(){
@@ -7394,6 +7463,7 @@ function chooseMatchSetup(){
 async function startMatchAfterChar(chars){
   if(cancelOpeningPick){cancelOpeningPick();return;}
   if(matchSetupPending||el('start').disabled)return;
+  resetTransientUi();
   let result;
   matchSetupPending=true;
   try{
@@ -7456,6 +7526,8 @@ function updateSeriesBox(){
 async function begin(firstPlayer,stake=series.stake,setup=null){
   if(el('start').disabled)return;
   resetPresentationSkip();
+  /* v3.0.04: 이전 판의 히든 공개·스캔 결과 팝업/연출이 새 판으로 절대 넘어오지 않게 강제 초기화 */
+  resetTransientUi();
   /* v0.3.9: 다음 판 진입 시 잔액이 0 이하(또는 현재 방 입장 불가 수준)면 10억 자동 충전 */
   const startRecharged=autoRechargeBroke(series.stake);
   if(!canEnterRoom(series.stake,profile.balance)){message(roomLimitText(series.stake)+' · 다른 방을 선택하세요.',0);return;}
@@ -9801,9 +9873,15 @@ function revealVoiceKeys(owner,captures,discarded,retained=[]){
 function announceReveal(owner,captures,discarded,retained){
   if(!muted&&!hiddenScanVoiceMuted())enqueueVoices(revealVoiceKeys(owner,captures,discarded,retained).map(cue=>voiceItem(cue,true,true)));
 }
+let cardResultSeq=0;
 async function showCardResult(panels,owner,title,note='',duration=3000){
   const results=el('hiddenResults');
-  el(fxHomeSeat(owner)).append(results);
+  if(!results)return;
+  /* v3.0.04: 판이 없거나 끝났거나 선공 결정(새 판 준비) 단계면 이전 판의 결과 팝업을 절대 띄우지 않는다 */
+  if(!game||game.ended||(el('openingOrder')&&!el('openingOrder').hidden)){results.hidden=true;results.replaceChildren();return;}
+  const seq=++cardResultSeq;
+  const host=el(fxHomeSeat(owner)); if(!host)return;
+  host.append(results);
   const name=document.createElement('div');
   name.className='hidden-owner';
   name.textContent=title;
@@ -9826,7 +9904,8 @@ async function showCardResult(panels,owner,title,note='',duration=3000){
   results.hidden=false;
   /* v0.3.8(항목4): 결과 팝업 표시 대기 — 화면을 누르면 즉시 닫히고 다음 진행으로 넘어간다 */
   await waitPresentation(duration);
-  results.hidden=true;
+  /* v3.0.04: 더 새로운 결과 팝업이 떴다면 이전 호출은 건드리지 않는다 */
+  if(seq===cardResultSeq){results.hidden=true;results.replaceChildren();}
 }
 function showScanResult(result){
   /* v0.3.8(항목7): 빈자리 스캔 안내는 제목 줄에 합쳐 3번째 행을 없앤다(하단 잘림 원인 제거) */
@@ -9842,8 +9921,11 @@ function showHiddenResults(captures,discarded,owner,moved){
   return showCardResult([['히든으로 먹은 패',captures],['히든으로 버린 패',discarded]],owner,(owner===1?cpuName():profile.name)+' · 히든 공개',note,2200);
 }
 async function reveal(){
-  const pending=game.pending;
-  if(!pending)return;
+  const g=game;
+  const pending=g?.pending;
+  if(!pending||g.ended)return;
+  /* v3.0.04: 새 판 선공 결정 중에는 이전 판의 히든 공개 연출을 절대 진행하지 않는다 */
+  if(el('openingOrder')&&!el('openingOrder').hidden)return;
   batooSfx('hidden_find');
   setTimeout(()=>batooBurst(el(pending.owner===1?'cpuEat':'youEat'),'found',{duration:1500}),260);
   const who=pending.owner===0?'내':'상대';
@@ -9859,6 +9941,7 @@ async function reveal(){
   const effect=playEffect('revealFx',who+' '+pickPhrase('lbl:reveal',V035_POOLS.reveal),3600,true,pending.owner);
   if(pending.combo)el('overlay').classList.add('combo');
   await pausePresentation(980);
+  if(game!==g||g.ended){const stray=el('hiddenResults');if(stray){stray.hidden=true;stray.replaceChildren();}return;}
   sound(pending.combo??'revealFx');
   if(ghosts.length){
     for(const card of ghosts){
@@ -9867,6 +9950,7 @@ async function reveal(){
     }
     sound('scanPop');
     await pausePresentation(1200);
+    if(game!==g||g.ended){const stray=el('hiddenResults');if(stray){stray.hidden=true;stray.replaceChildren();}return;}
   }
   game.pending=null;
   const cpuSpecial=pending.owner===1&&pending.bonusCard?.bonus==='special-rainbow';
@@ -11450,6 +11534,7 @@ function syncHiddenScanToggle(){
   box.setAttribute('aria-checked',String(box.checked));
 }
 el('settingsButton').onclick=()=>{
+  resetTransientUi();
   for(const input of settingsDialog.querySelectorAll('[name=gameSpeed]'))input.checked=input.value===(speedOptions[profile.gameSpeed]?profile.gameSpeed:'normal');
   syncHiddenScanToggle();
   settingsDialog.showModal();

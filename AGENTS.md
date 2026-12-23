@@ -1,4 +1,21 @@
-# Hidden Matgo (히든 맞고) v3.0.03 작업 메모
+# Hidden Matgo (히든 맞고) v3.0.04 작업 메모
+
+## v3.0.04 (2026-12-23) — 히든 공개 팝업 잔류(치명) · 원형 버튼 겹침 · 선공 결정 문구 · 전 화면 점검
+
+- 버전: `<title>히든맞고 v3.0.04</title>` / `.version` `v3.0.04 · 체험판` / eyebrow `HIDDEN MATGO v3.0.04 · CHARACTER SELECT`. 변경은 `<style>` 맨 끝 `@media (orientation:landscape)` v3.0.04 블록 + JS(showCardResult/reveal/begin/decideOpeningOrder/startMatch/startMatchAfterChar/settingsButton/dismissTransientPopups/resetTransientUi).
+- **치명 버그 근본 원인**: v3.0.03 파스텔 블록 `#gameViewport #gameStage .seat-effects #hiddenResults{...display:grid!important;...}` 가 `#hiddenResults[hidden]{display:none}` 을 특이도·`!important` 로 눌러, 한 번 `showCardResult()` 가 `#hiddenResults` 를 `.seat-effects` 로 옮긴 뒤로는 `hidden` 이어도 `display:grid` 로 계속 그려짐. → `나리 · 히든 공개` 팝업이 닫히지 않고 다음 판 `선공 결정` 위에 남아 8장·더미를 가림.
+- **수정 1(근본·CSS)**: `#gameViewport #gameStage .seat-effects #hiddenResults[hidden], #youSeatEffects..., #cpuSeatEffects...{display:none!important;visibility:hidden!important}` 를 파스텔 규칙 바로 뒤에 추가, 파스텔 규칙에 `pointer-events:none!important`.
+- **수정 2(JS 이중 안전장치)**:
+  - `showCardResult()`: `!game || game.ended || openingOrder 표시 중` 이면 결과 팝업을 절대 띄우지 않고 숨김; `cardResultSeq` 토큰으로 오래된 호출이 새 팝업을 닫지 못하게; 종료 시 `hidden=true` + `replaceChildren()`.
+  - `reveal()`: 시작 시 `game.ended` / 선공 결정 중 가드, `const g=game` 캡처 후 각 `await` 뒤 `game!==g||g.ended` 면 중단(이전 판 비동기 연속이 새 판을 건드리지 않게).
+  - `resetTransientUi()` 신설: `dismissTransientPopups()` + overlay hidden/클래스 초기화 + hiddenResults hidden·비움 + `.reveal-cards/.profile-bonus/.batoo-layer/.scan-radar/.gold-sweep/.hidden-fog` 제거 + `revealed-hidden/hidden-ghost` 해제. 호출 위치: `begin()` 진입, `decideOpeningOrder()` 진입, `startMatch()`, `startMatchAfterChar()`, `settingsButton` onclick.
+  - `dismissTransientPopups()`: hiddenResults `replaceChildren()` 추가.
+- **수정 3(우측 원형 도크 버튼 겹침)**: 선공 결정 중 `#start` 라벨이 `'선공 선택\n취소'` 두 줄 + v0.1.119 pick-cancel CSS(13.5px)가 원형 버튼(31~58px)을 넘어 아이콘과 겹침 → 라벨을 한 줄 `취소`(aria-label `선공 선택 취소`)로 변경, `'선공 결정\n중'`→`'준비 중'`. CSS: 도크 버튼 `padding-bottom:calc(var(--p-btn)*.12)`, `::before`(아이콘) `top:7%·width/height:38%`, 라벨 `font-size:clamp(6px,.72cqw,10px)·white-space:nowrap·letter-spacing:-.06em`. 5해상도×전 상태(한 판 시작/다시 시작/취소/소리 켜짐·꺼짐/설정/스캔/히든) 아이콘↔글씨 겹침 0px·글씨 잘림 0px(autoplay 매 스텝 실측 max 0).
+- **수정 4(선공 결정 안내 문구)**: v3.0.03 `#openingOrder{grid-template-rows:minmax(0,1fr) auto}` 에서 DOM 순서상 `#openingOrderStatus` 가 1fr 행을 차지 → 1280×720에서 285×132px 타원이 되어 글자 상·하 잘림(1280×590은 62px). → `grid-template-rows:auto minmax(0,1fr)!important;align-items:center!important;row-gap:2px!important` + status `padding:2px 12px`. 실측 알약 높이 19.8~23.6px, scroll==client, 카드/더미와 겹침 0px(5해상도).
+- **수정 5(팝업 '없음' 대비)**: `.hidden-result-cards` 글쓰기 색이 옅은 민트(#c5ffe8)로 흰 배경에 묻힘 → `color:#1F4A39!important`(마지막 칸 `#8A4A06`), `font-size:clamp(12px,1.4cqw,15px)`, `font-weight:900`, `min-height:clamp(24px,5.2cqh,44px)` 가운데 정렬.
+- 검증: 실제 재현 시나리오(히든 공개 발생 → 결과 → 다음 판/그만치기 → 다시 시작 → 대국 설정(10만·계속) → 대국 시작 → 선공 결정) 5해상도 전부: 팝업 잔류 0(attr hidden·display none), 8장 elementFromPoint 클릭 가능 8/8, 안내 알약↔카드 겹침 0, 재시작 후 딜링·플레이 정상, 히든 공개 팝업 최장 노출 2.1~2.2초(고정 잔류 0). 자동 대국 5해상도(844×390·780×360·915×412·1280×720·1280×590) resultReached·에러 0·실패 요청 0·위반 0, dock overlap/clip 0, 390×844 `#rotateOverlay`. 모달 잔류 측정(설정·게임 방법·연승·캐릭터·계정·바닥패 확대·대국 설정 취소·먹은 패·결과) 전부 0건.
+- 스크립트: `/workspace/tmp/pw/v304_verify_a.js`(재현 시나리오), `v304_autoplay.js`(5해상도 자동 대국), `v304_screens.js`(화면 캡처·모달 잔류), `v304_dock_probe.js`/`v304_opening_shot.js`(버튼·선공 결정 실측), 스크린샷 `/workspace/tmp/hidden-matgo-v3-shots/v304/`.
+
 
 ## v3.0.03 (2026-12-23) — 신맞고 규격·화투패 고정·직접 뺏기·캐릭터 스크롤
 
