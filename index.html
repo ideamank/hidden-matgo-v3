@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v3.0.00</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8FE3B2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v3.0.01</title>
 <script>/* v0.2.6: 화투패 이미지 사전 로드·디코드(0ms 즉시 그리기) */
 (function(){var b='./assets/v3.0.00/cards/',u=[];for(var i=0;i<48;i++)u.push(b+i+'.png');u.push('./assets/v0.1.9/joker.svg','./assets/v0.1.9/hidden.webp');var c=window.__cardArtCache={};u.forEach(function(s){var im=new Image();im.decoding='sync';im.loading='eager';im.src=s;var p=typeof im.decode==='function'?im.decode().catch(function(){}):Promise.resolve();c[s]={img:im,ready:p};});})();
 </script>
@@ -4476,73 +4476,100 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 
 
 
+
 /* ============================================================
-   히든 맞고 v3.0.00 리마스터 1단계 — 가로형 4단 미니멀 레이아웃
+   히든 맞고 v3.0.01 — 가로 전용 · 전체화면 · 파스텔 캐주얼 아트 디렉션
    ------------------------------------------------------------
-   · 적용 범위: @media (min-width:850px), (orientation:landscape)
-     → 세로형(@media (max-width:849px) and (orientation:portrait))에는 이 블록이 적용되지 않는다.
-   · ① 상대 먹은 패 띠(작은 얼굴+닉네임 · 먹은 패 1줄 · 점당/판수 칩)
-     ② 중앙 넓은 잔디 바닥판(바닥패 4+4 두 줄 + 중앙 더미 + 우측 미션 카드)
-     ③ 내 먹은 패 띠  ④ 내 손패 10장(최대 크기) + 우측 미니 버튼(스캔·히든·다시 시작·설정·소리)
+   · 세로(portrait)는 #rotateOverlay 로 회전 안내만 표시(가로 고정).
+   · 가로: 프로필 열 | 중앙(더미 좌측 존 + 바닥패 우측 존) | 미션/도크 열.
+   · 모든 팝업·버튼·설명 페이지를 밝은 파스텔 캐주얼 톤으로 통일.
    ============================================================ */
-@media (min-width:850px), (orientation:landscape){
+:root{
+  --p-cream:#FFF9EE;--p-mint:#DFF7EC;--p-peach:#FFE8DC;--p-lemon:#FFF3C4;--p-lav:#ECE6FF;--p-sky:#DDF1FF;--p-pink:#FFE1EC;
+  --p-coral:#FF8A7A;--p-teal:#2FB894;--p-amber:#F2A93B;--p-purple:#9B7BE0;--p-ink:#5B4636;--p-ink2:#8A7260;
+}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#8FE3B2}
+body{height:100%;margin:0;overflow:hidden;background:#8FE3B2;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;touch-action:manipulation}
+#gameViewport{position:fixed!important;inset:0!important;width:100%!important;height:var(--v32-vh,100dvh)!important;max-height:var(--v32-vh,100dvh)!important;padding:0!important;display:block!important;overflow:hidden!important;background:#8FE3B2;box-sizing:border-box}
+#gameViewport #gameStage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;container-type:size}
+#gameViewport #gameStage main{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;max-width:none!important;height:100%!important;margin:0!important;padding:0!important;transform:none!important;animation:none!important}
+
+/* ---------- 세로: 가로로 돌려 주세요 오버레이 ---------- */
+#rotateOverlay{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:26px;text-align:center;color:var(--p-ink);font-family:system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:radial-gradient(circle at 28% 18%,#FFF9EE 0%,#DFF7EC 48%,#B9EFD5 100%)}
+#rotateOverlay .rotate-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 24px 22px;border-radius:34px;background:rgba(255,255,255,.72);border:3px solid #fff;box-shadow:0 16px 42px rgba(80,150,110,.25),inset 0 2px 0 #fff}
+#rotateOverlay .rotate-phone{width:min(44vw,168px);height:auto;transform-origin:50% 50%;animation:v301-rotate-hint 2.2s ease-in-out infinite}
+#rotateOverlay strong{font-size:clamp(20px,6vw,30px);font-weight:900;color:#E8743B;letter-spacing:-.02em;line-height:1.25}
+#rotateOverlay small{font-size:clamp(13px,3.6vw,17px);color:var(--p-ink2);font-weight:800}
+#rotateOverlay .rotate-deco{font-size:clamp(18px,5vw,26px);letter-spacing:.2em;opacity:.9}
+@keyframes v301-rotate-hint{0%,18%,100%{transform:rotate(0deg)}46%,72%{transform:rotate(-90deg)}}
+@media (orientation:portrait){#rotateOverlay{display:flex}}
+@media (prefers-reduced-motion:reduce){#rotateOverlay .rotate-phone{animation:none;transform:rotate(-90deg)}}
+
+/* ============================================================
+   가로형 게임판 (v3.0.01)
+   ============================================================ */
+@media (orientation:landscape){
   #gameViewport #gameStage{
-    --v3-pad:clamp(4px,1.15cqh,10px);
-    --v3-gap:clamp(3px,.95cqh,8px);
-    --v3-idw:clamp(58px,6.2cqw,92px);
-    --v3-sidew:clamp(94px,10.6cqw,156px);
-    --v3-strip:clamp(50px,10.2cqh,92px);
-    --v3-hand:clamp(30px,min(12.6cqh,8.4cqw),122px);
-    --v3-board:clamp(26px,min(8.2cqh,5.4cqw),82px);
-    --v3-taken:clamp(18px,4.7cqh,44px);
-    --v3-handpad:clamp(2px,.55cqh,5px);
-    --v3-handlift:clamp(7px,1.5cqh,12px);
-    --v3-btn-h:clamp(26px,4.9cqh,40px);
-    --v3-cols:var(--v3-idw) minmax(0,1fr) var(--v3-sidew);
+    --p-pad:clamp(4px,1cqh,10px);
+    --p-gap:clamp(3px,.9cqh,7px);
+    --p-left:clamp(58px,8.2cqw,116px);
+    --p-side:clamp(90px,11.6cqw,176px);
+    --p-top:clamp(44px,12.4cqh,84px);
+    --p-bot:clamp(40px,11.2cqh,76px);
+    --p-hand:clamp(30px,11cqh,100px);
+    --p-board:clamp(26px,9cqh,88px);
+    --p-taken:clamp(18px,4.4cqh,38px);
+    --p-lift:clamp(3px,1cqh,9px);
+    --p-btn:clamp(34px,9.8cqh,58px);
   }
-  /* 네 개의 겹침 그리드(.table · top-band · arena · bottom-band)가 같은 행 높이를 쓰도록
-     손패 행 높이를 손패 카드 크기로 고정한다 (fit-hand-card는 .table 인라인 값 → 자식에게 상속). */
   #gameViewport #gameStage .table,
   #gameViewport #gameStage .top-band,
   #gameViewport #gameStage .arena,
   #gameViewport #gameStage .bottom-band{
-    --v3-handrow:calc(var(--fit-hand-card,var(--v3-hand)) * 1.625 + var(--v3-handpad) * 2 + var(--v3-handlift));
-    --v3-rows:var(--v3-strip) minmax(0,1fr) var(--v3-strip) var(--v3-handrow);
+    --p-handrow:calc(var(--fit-hand-card,var(--p-hand)) * 1.625 + var(--p-lift) + 6px);
   }
 
-  /* 1) 테이블: 3열 × 4행 — 좌우 레일 제거 */
+  /* ---------- 테이블: 밝은 잔디 펠트 + 따뜻한 원목 테두리 ---------- */
   #gameViewport #gameStage .table{
     position:relative;display:grid;height:100%;min-height:0;box-sizing:border-box;
-    padding:var(--v3-pad);gap:var(--v3-gap);
-    grid-template-columns:var(--v3-cols);grid-template-rows:var(--v3-rows);
-    grid-template-areas:none;align-items:stretch;overflow:hidden;
-    border:3px solid #7c4f25;
-    box-shadow:inset 0 0 0 3px #d79b57,inset 0 0 0 5px #6e451f,inset 0 0 90px #0a3a2060,0 10px 26px #0007;
-    --play-card:var(--v3-board);--taken-card:var(--v3-taken);
+    margin:0;padding:var(--p-pad);gap:var(--p-gap);
+    grid-template-columns:var(--p-left) minmax(0,1fr) var(--p-side);
+    grid-template-rows:var(--p-top) minmax(0,1fr) var(--p-bot) var(--p-handrow);
+    grid-template-areas:"cpu cpuEat info" "cpu shared mission" "you youEat dock" "you hand dock";
+    border:0;border-radius:0;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(120% 90% at 16% 10%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 46%),
+      radial-gradient(110% 90% at 88% 92%,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 44%),
+      linear-gradient(180deg,#B6F1CE 0%,#8FE3B2 48%,#77D49C 100%);
+    box-shadow:inset 0 0 0 4px #F6C68C,inset 0 0 0 7px #D99A5C,inset 0 0 0 9px #FFE4BE,inset 0 0 70px rgba(40,125,80,.2);
   }
 
-  /* 2) 밴드 래퍼 3개 = 테이블 전체를 덮는 투명 오버레이 그리드 */
+  /* ---------- 밴드 래퍼 3개 = 같은 격자 오버레이 ---------- */
   #gameViewport #gameStage .top-band,
   #gameViewport #gameStage .arena,
   #gameViewport #gameStage .bottom-band{
-    grid-area:1 / 1 / -1 / -1;display:grid;
-    grid-template-columns:var(--v3-cols);grid-template-rows:var(--v3-rows);
-    gap:var(--v3-gap);padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;
-    min-width:0;min-height:0;width:auto;height:auto;align-items:stretch;justify-content:stretch;
-    grid-template-areas:none;z-index:auto;pointer-events:none;
+    grid-area:1 / 1 / -1 / -1;display:grid;width:auto;height:auto;min-width:0;min-height:0;
+    grid-template-columns:var(--p-left) minmax(0,1fr) var(--p-side);
+    grid-template-rows:var(--p-top) minmax(0,1fr) var(--p-bot) var(--p-handrow);
+    grid-template-areas:"cpu cpuEat info" "cpu shared mission" "you youEat dock" "you hand dock";
+    gap:var(--p-gap);padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;
+    align-items:stretch;justify-content:stretch;pointer-events:none;z-index:auto;
+    align-self:stretch!important;justify-self:stretch!important;position:static!important;inset:auto!important;height:auto!important;max-height:none!important;
   }
   #gameViewport #gameStage .top-band > *,
   #gameViewport #gameStage .arena > *,
-  #gameViewport #gameStage .bottom-band > *,
-  #gameViewport #gameStage .top-band #leftStack > *{pointer-events:auto}
+  #gameViewport #gameStage .bottom-band > *{pointer-events:auto}
   #gameViewport #gameStage #leftStack{display:contents}
+  #gameViewport #gameStage .cpu-seat{display:none!important}
+  #gameViewport #gameStage .top-band #cpuLine,
+  #gameViewport #gameStage .bottom-band #youLine{display:none!important}
 
-  /* 화투패 선명도: 3px 테두리 · 밝은 아이보리 바탕 · 또렷한 그림자 · 12px 월 라벨 */
+  /* ---------- 화투패: 밝은 흰 테두리 + 통통 그림자 ---------- */
   #gameViewport #gameStage .table .card.front{
-    border:3px solid #b02f22;border-radius:8px;background:#fff9e6;
-    box-shadow:0 2px 4px #06200f99,0 0 0 1px #6d1a12,inset 0 0 0 1px #ffffffb0;
+    border:3px solid #FFFDF5;border-radius:9px;background:#fff;
+    box-shadow:0 0 0 1px rgba(150,110,70,.42),0 3px 0 #DDBE93,0 5px 8px rgba(40,90,60,.28);
   }
-  #gameViewport #gameStage .table .card.front>img.art{border-radius:5px}
+  #gameViewport #gameStage .table .card.front>img.art{border-radius:6px}
   #gameViewport #gameStage .table .card small{
     font-size:12px!important;line-height:1.05!important;top:1px;left:3px;color:#5a1c10;font-weight:800;
     text-shadow:0 1px 0 #fff,0 0 3px #fff,0 0 2px #fff;letter-spacing:-.02em;
@@ -4553,227 +4580,252 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
   #gameViewport #gameStage .table .ppeok-stack{display:grid;align-items:start}
   #gameViewport #gameStage .table .ppeok-stack>.card{grid-area:1 / 1}
 
-  /* 상대 손패(뒷면 10장)는 표시하지 않는다 */
-  #gameViewport #gameStage .cpu-seat{display:none!important}
-
-  /* ---------- ① 맨 위 띠: 작은 얼굴+닉네임 / 상대 먹은 패 1줄 / 점당·판수 칩 ---------- */
-  #gameViewport #gameStage .top-band #cpuProfile{
-    grid-area:1 / 1 / 2 / 2;align-self:center;justify-self:stretch;
-    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:none;justify-items:center;align-items:center;
-    gap:2px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
-    min-width:0;max-width:none;overflow:visible;text-align:center;height:auto;min-height:0;
+  /* ---------- 계정(얼굴 + 닉네임) + 조건부 세로 스택(점수·고·뻑) ---------- */
+  #gameViewport #gameStage .player-profile{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.7cqh,6px);
+    margin:0;padding:clamp(3px,1.1cqh,9px) 2px;min-width:0;min-height:0;height:auto;max-height:none;
+    border:2px solid rgba(255,255,255,.9);border-radius:22px;overflow:visible;text-align:center;box-sizing:border-box;
+    background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,255,255,.4));
+    box-shadow:0 4px 0 rgba(255,255,255,.45),0 6px 14px rgba(40,120,80,.16);
   }
-  #gameViewport #gameStage .top-band #cpuProfile>.char-avatar{grid-area:auto;align-self:end}
-  #gameViewport #gameStage .top-band #cpuProfile>.who{grid-area:auto}
-  #gameViewport #gameStage .top-band #cpuProfile .char-avatar,
-  #gameViewport #gameStage .bottom-band #youProfile .char-avatar{
-    width:clamp(30px,6.2cqh,46px);height:auto;aspect-ratio:1;border-radius:50%;
-    border:2px solid #ffe08a;box-shadow:0 0 0 2px #12351f,0 2px 8px #0008;justify-self:center;align-self:end;flex:none;
+  #gameViewport #gameStage .top-band #cpuProfile{grid-area:cpu;align-self:start;justify-self:stretch}
+  #gameViewport #gameStage .bottom-band #youProfile{grid-area:you;align-self:end;justify-self:stretch}
+  #gameViewport #gameStage .player-profile .char-avatar{
+    width:clamp(28px,7.8cqh,54px);height:auto;aspect-ratio:1;border-radius:50%;overflow:hidden;flex:none;
+    border:3px solid #fff;box-shadow:0 0 0 2px #FFD27A,0 3px 6px rgba(60,110,80,.26);background:#fff;
   }
-  #gameViewport #gameStage .top-band #cpuProfile .who{grid-area:auto;display:block;min-width:0;width:100%;text-align:center;line-height:1.05}
-  #gameViewport #gameStage .top-band #cpuProfile .who strong,
-  #gameViewport #gameStage .top-band #cpuProfile .who .char-name{
-    display:block;font-size:12px!important;line-height:1.15;color:#fffbe8;font-weight:800;
-    text-shadow:0 1px 2px #082a18,0 0 4px #082a18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+  #gameViewport #gameStage .player-profile .char-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  #gameViewport #gameStage .player-profile .who{display:block;width:100%;min-width:0;text-align:center;line-height:1.05}
+  #gameViewport #gameStage .player-profile .who strong,
+  #gameViewport #gameStage .player-profile .who .char-name{
+    display:block;font-size:clamp(11px,1cqw,15px)!important;font-weight:900;color:#4E3A2A!important;
+    text-shadow:0 1px 0 #fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;letter-spacing:-.02em;
   }
-  #gameViewport #gameStage .top-band #cpuProfile .char-role,
-  #gameViewport #gameStage .top-band #cpuProfile .bank,
-  #gameViewport #gameStage .top-band #cpuProfile .level-progress,
-  #gameViewport #gameStage .top-band #cpuProfile .records,
-  #gameViewport #gameStage .top-band #cpuProfile #cpuProfileScore{display:none!important}
-  #gameViewport #gameStage .top-band #cpuProfile .char-bubble{top:auto;left:0;bottom:auto;margin-top:0}
+  #gameViewport #gameStage .bottom-band #youProfile #youCharName{font-size:0!important;line-height:1.15!important;overflow:visible!important;height:auto!important}
+  #gameViewport #gameStage .bottom-band #youProfile #youCharName::before{
+    content:attr(data-name);display:inline-block;font-size:clamp(11px,1cqw,15px);line-height:1.15;font-weight:900;color:#4E3A2A;text-shadow:0 1px 0 #fff;letter-spacing:-.02em;vertical-align:top;
+  }
+  #gameViewport #gameStage .player-profile :is(.char-role,.bank,.level-progress,.records,#account,#cpuProfileScore,#youProfileScore){display:none!important}
+  #gameViewport #gameStage .top-band #cpuProfile .char-bubble,
+  #gameViewport #gameStage .bottom-band #youProfile .char-bubble{display:none!important}
+  #gameViewport #gameStage .bottom-band #youProfile #youSecretShakeBadge{
+    position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:10px!important;padding:1px 6px;border-radius:999px;
+    background:#C9B4FF;color:#fff;border:2px solid #fff;white-space:nowrap;line-height:1.2;
+  }
+  #gameViewport #gameStage .profile-chips{display:flex;flex-direction:column;align-items:center;gap:clamp(2px,.55cqh,4px);width:100%;min-width:0;pointer-events:none}
+  #gameViewport #gameStage .profile-chips .portrait-score{
+    display:flex;flex-direction:column;align-items:center;gap:clamp(2px,.55cqh,4px);
+    background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;
+    min-width:0;width:auto;max-width:none;line-height:1;overflow:visible;
+  }
+  #gameViewport #gameStage .profile-chips .portrait-score>span{display:none!important}
+  #gameViewport #gameStage .profile-chips .portrait-score>b{
+    order:1;display:inline-flex;align-items:center;justify-content:center;padding:2px 10px;border-radius:999px;
+    font-size:clamp(12px,1.5cqw,18px);font-weight:900;color:#B4541C;letter-spacing:-.02em;white-space:nowrap;line-height:1.2;
+    background:linear-gradient(180deg,#FFF7CE,#FFE27A);border:2px solid #fff;box-shadow:0 2px 0 #E8B94C;
+  }
+  #gameViewport #gameStage .profile-chips .portrait-score>b[hidden]{display:none!important}
+  #gameViewport #gameStage .profile-chips .portrait-score .go-count-badge{
+    order:2;display:inline-flex;align-items:center;justify-content:center;padding:2px 10px;border-radius:999px;
+    font:900 clamp(11px,1.25cqw,15px)/1.2 system-ui,sans-serif;font-style:normal;color:#fff;white-space:nowrap;
+    background:linear-gradient(180deg,#FFA995,#FF7A66);border:2px solid #fff;box-shadow:0 2px 0 #E2604D;
+  }
+  #gameViewport #gameStage .profile-chips .portrait-score .ppeok-count{
+    order:3;display:inline-flex;align-items:center;justify-content:center;padding:2px 10px;border-radius:999px;
+    font:900 clamp(11px,1.25cqw,15px)/1.2 system-ui,sans-serif;font-style:normal;color:#fff;white-space:nowrap;
+    background:linear-gradient(180deg,#CBB7FF,#A583F0);border:2px solid #fff;box-shadow:0 2px 0 #8566D6;
+  }
+  #gameViewport #gameStage .profile-chips .portrait-score :is(.go-count-badge,.ppeok-count)[hidden]{display:none!important}
 
-  #gameViewport #gameStage .arena #cpuEat{grid-area:1 / 2 / 2 / 3}
-  #gameViewport #gameStage .arena #youEat{grid-area:3 / 2 / 4 / 3}
-
+  /* ---------- 상단 우측: 버전 배지 + 작은 원형 도구 버튼(게임 방법·캐릭터·전체화면) ---------- */
   #gameViewport #gameStage .top-band #gameInfo{
-    grid-area:1 / 3 / 2 / 4;align-self:start;justify-self:stretch;
-    display:block;text-align:right;padding:0 2px;margin:0;border:0;border-radius:0;background:none;box-shadow:none;
-    white-space:normal;height:auto;min-height:0;
+    grid-area:info;align-self:start;justify-self:stretch;display:block;margin:0;padding:0 2px;border:0;border-radius:0;background:none;box-shadow:none;
+    text-align:right;height:auto;min-height:0;white-space:normal;
   }
-  #gameViewport #gameStage .top-band #gameInfo>div{display:block}
-  #gameViewport #gameStage .top-band #gameInfo h1{display:none}
+  #gameViewport #gameStage .top-band #gameInfo>div{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+  #gameViewport #gameStage .top-band #gameInfo h1{display:none!important}
   #gameViewport #gameStage .top-band #gameInfo .version{
-    display:block;font-size:12px!important;line-height:1.1;letter-spacing:.02em;color:#e9ffd9;font-weight:700;
-    text-shadow:0 1px 2px #082a18;
+    display:inline-block;font-size:clamp(10px,.95cqw,13px)!important;line-height:1.15;letter-spacing:.01em;font-weight:800;color:#3D7A5B!important;
+    padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.95);text-shadow:none!important;white-space:nowrap;
   }
-  #gameViewport #gameStage .top-band #cpuLine{
-    grid-area:1 / 3 / 2 / 4;align-self:end;justify-self:stretch;
-    display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:1px;
-    padding:0 2px 2px;margin:0;min-width:0;white-space:nowrap;text-align:right;height:auto;
+  #gameViewport #gameStage .bottom-band .info-actions{
+    grid-area:info;align-self:end;justify-self:end;display:flex!important;gap:3px;margin:0;padding:0;width:auto!important;height:auto;min-width:0;
+    align-items:center;justify-content:flex-end;pointer-events:auto;background:none;border:0;box-shadow:none;
   }
-  #gameViewport #gameStage .top-band #cpuLine .score-stack{display:none!important}
-  #gameViewport #gameStage .top-band #cpuLine #seriesStatus{
-    order:0;margin:0;max-width:100%;font-size:12px!important;line-height:1.25;color:#f3ffe9;font-weight:700;
-    text-shadow:0 1px 2px #082a18;white-space:pre-line;overflow:visible;text-overflow:clip;text-align:right;
+  #gameViewport #gameStage .bottom-band .info-actions button{
+    display:grid;place-items:center;width:clamp(20px,5.2cqh,32px)!important;height:clamp(20px,5.2cqh,32px)!important;min-width:0;min-height:0!important;padding:0!important;
+    border-radius:50%!important;border:2px solid #fff!important;font-size:0!important;line-height:0!important;color:transparent!important;
+    background:linear-gradient(180deg,#FFFFFF,#EAF8FF)!important;box-shadow:0 2px 0 #BFDDEA,0 3px 6px rgba(40,110,80,.2)!important;
   }
-  #gameViewport #gameStage .top-band #cpuLine #seriesDoubleCount{
-    order:1;font-size:12px;line-height:1.2;font-weight:900;color:#ffe195;white-space:normal;text-align:right;
-    text-shadow:0 1px 2px #082a18;
+  #gameViewport #gameStage .bottom-band .info-actions button::before{
+    content:"";display:block;width:100%;height:100%;background:none;font-size:clamp(11px,2.5cqh,16px)!important;line-height:1;color:#6B8AA6;
   }
-  #gameViewport #gameStage .top-band #cpuLine #seriesDoubleCount[hidden]{display:none!important}
+  #gameViewport #gameStage .bottom-band .info-actions #rulesButton::before{content:"❔";color:#F0A04B}
+  #gameViewport #gameStage .bottom-band .info-actions #characterButton::before{content:"🙂";color:#E68AB0}
+  #gameViewport #gameStage .bottom-band .info-actions #fullscreenButton::before{content:"⛶";color:#3FA98C;font-weight:900}
+  #gameViewport #gameStage .bottom-band .info-actions #fullscreenButton[aria-pressed="true"]::before{content:"⤡"}
 
-  /* ---------- ②③ 먹은 패 가로 띠 (상대=①, 나=③) ---------- */
+  /* ---------- 먹은 패 가로 띠 (상대=상단, 나=하단) ---------- */
+  #gameViewport #gameStage .arena #cpuEat{grid-area:cpuEat}
+  #gameViewport #gameStage .arena #youEat{grid-area:youEat}
   #gameViewport #gameStage .arena .capture{
-    display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;
-    gap:8px;padding:3px 10px;margin:0;min-width:0;min-height:0;height:100%;box-sizing:border-box;
-    border-radius:14px;border:1px solid rgba(255,255,255,.16);
-    background:linear-gradient(180deg,rgba(8,46,28,.42),rgba(10,54,32,.26));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 2px 6px rgba(0,0,0,.14);
-    overflow:hidden;align-content:center;scrollbar-width:none;
+    display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:6px;
+    padding:2px 8px;margin:0;min-width:0;min-height:0;height:100%;width:100%;box-sizing:border-box;overflow:hidden;
+    border:2px solid rgba(255,255,255,.9);border-radius:20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.32));
+    box-shadow:0 3px 0 rgba(255,255,255,.42),0 4px 10px rgba(40,120,80,.12);align-content:center;scrollbar-width:none;
   }
-  #gameViewport #gameStage .arena .capture>.portrait-score{
-    display:flex;flex-direction:row;align-items:center;gap:4px;flex:none;
-    padding:2px 8px;margin:0;border-radius:10px;min-width:0;max-width:none;width:auto;
-    background:#0b3823e0;border:1px solid #ffd97866;box-shadow:0 1px 4px #0005,inset 0 1px 0 #ffffff1f;
-    line-height:1;white-space:nowrap;font-weight:900;letter-spacing:-.02em;overflow:visible;
-  }
-  #gameViewport #gameStage .arena .capture>.portrait-score>span{display:none!important}
-  #gameViewport #gameStage .arena .capture>.portrait-score>b{font-size:clamp(15px,2.9cqh,25px);font-weight:900;color:#ffe27a;letter-spacing:-.02em;text-shadow:0 1px 0 #0008}
-  #gameViewport #gameStage .arena .capture>.portrait-score .go-count-badge,
-  #gameViewport #gameStage .arena .capture>.portrait-score .ppeok-count{
-    display:inline-flex;align-items:center;justify-content:center;flex:none;
-    padding:2px 6px;border-radius:7px;font:800 12px/1 system-ui,sans-serif;font-style:normal;white-space:nowrap;
-    background:#7a2a12;border:1px solid #ffcf7a;color:#fff2c8;
-  }
-  #gameViewport #gameStage .arena .capture>.portrait-score .ppeok-count{background:#4a2456;border-color:#d7a2f0;color:#f6e4ff}
-  #gameViewport #gameStage .arena .capture>.portrait-score :is(.go-count-badge,.ppeok-count)[hidden]{display:none!important}
-  #gameViewport #gameStage .arena .capture .capture-group{
-    display:flex;flex-direction:row;align-items:center;gap:5px;flex:0 1 auto;min-width:0;padding:0;margin:0;
-  }
+  #gameViewport #gameStage .arena .capture .capture-group{display:flex;flex-direction:row;align-items:center;gap:4px;flex:0 1 auto;min-width:0;padding:0;margin:0}
   #gameViewport #gameStage .arena .capture .capture-group.is-empty{display:none!important}
   #gameViewport #gameStage .arena .capture .capture-group h3{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:none;
-    margin:0;font-size:12px!important;line-height:1;white-space:nowrap;color:#ffeab0;text-shadow:0 1px 2px #0008;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:none;margin:0;
+    font-size:clamp(10px,.9cqw,12px)!important;line-height:1;white-space:nowrap;color:#4E6B57!important;text-shadow:none!important;font-weight:900!important;
   }
-  #gameViewport #gameStage .arena .capture .capture-type{font-size:12px;font-weight:800;letter-spacing:0}
+  #gameViewport #gameStage .arena .capture .capture-type{font-size:clamp(9px,.85cqw,11px);font-weight:900;letter-spacing:0}
   #gameViewport #gameStage .arena .capture .capture-count{
-    display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:18px;padding:0 4px;
-    border-radius:999px;background:#08281a;border:1px solid #ffd97888;color:#fff3c8;
-    font:800 12px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;box-sizing:border-box;
+    display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:16px;padding:0 4px;border-radius:999px;
+    background:#fff;border:1.5px solid #BFE6D0;color:#2F7A5E;font:900 clamp(9px,.85cqw,11px)/1 system-ui,sans-serif;box-sizing:border-box;
   }
-  #gameViewport #gameStage .arena .capture .capture-pile{
-    display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:2px;min-width:0;overflow:hidden;
-  }
+  #gameViewport #gameStage .arena .capture .capture-pile{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:2px;min-width:0;overflow:hidden}
   #gameViewport #gameStage .arena .capture .capture-pile>.card{
-    width:var(--taken-card);flex:0 0 var(--taken-card);height:auto;aspect-ratio:8/13;box-sizing:border-box;
-    border-width:2px;border-radius:5px;box-shadow:0 1px 3px #0007;overflow:hidden;
+    width:var(--fit-taken-card,var(--p-taken));flex:0 0 var(--fit-taken-card,var(--p-taken));height:auto;aspect-ratio:8/13;box-sizing:border-box;
+    border-width:2px;border-radius:6px;overflow:hidden;
   }
-  #gameViewport #gameStage .arena .capture .capture-pile>.card:not(:first-child){margin-left:calc(var(--taken-card) * -.16)}
+  #gameViewport #gameStage .arena .capture .capture-pile>.card:not(:first-child){margin-left:calc(var(--fit-taken-card,var(--p-taken)) * -.15)}
   #gameViewport #gameStage .arena .capture .capture-pile>.card small{display:none!important}
 
-  /* ---------- ② 중앙: 넓은 잔디 바닥판 + 4+4 바닥패 + 중앙 더미 + 우측 미션 카드 ---------- */
+  /* ---------- 중앙 공용 구역: [더미 존] | [바닥패 존] ---------- */
   #gameViewport #gameStage .arena .shared{
-    grid-area:2 / 1 / 3 / 3;margin:0;height:100%;min-height:0;min-width:0;align-self:stretch;
-    box-sizing:border-box;overflow:hidden;border-radius:16px;
-    background:linear-gradient(180deg,rgba(11,58,34,.36) 0%,rgba(15,72,42,.18) 100%);
-    border:1px solid rgba(255,255,255,.16);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 46px rgba(6,40,22,.24);
+    grid-area:shared;align-self:stretch;justify-self:stretch;position:relative;margin:0;height:100%;width:100%;min-width:0;min-height:0;box-sizing:border-box;overflow:hidden;
+    border:2px solid rgba(255,255,255,.85);border-radius:24px;
+    background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.14));
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 0 34px rgba(50,150,100,.12),0 4px 12px rgba(40,120,80,.12);
   }
   #gameViewport #gameStage .board-with-special{
-    position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
-    gap:2px;padding:clamp(2px,.8cqh,8px) 10px 4px;height:100%;min-height:0;box-sizing:border-box;
+    position:relative;display:grid;height:100%;min-height:0;box-sizing:border-box;gap:2px;
+    grid-template-columns:calc(var(--fit-board-card,var(--p-board)) * 1.68) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto auto;
+    grid-template-areas:"draw board" "guide guide" "prompt prompt";
+    padding:clamp(3px,.9cqh,8px);overflow:hidden;
   }
-  #gameViewport #gameStage #board{
-    grid-area:1 / 1 / 2 / 2;align-self:center;justify-self:center;
-    display:flex;flex-wrap:wrap;justify-content:center;align-content:center;
-    column-gap:clamp(4px,.9cqw,12px);
-    row-gap:calc(var(--fit-board-card,var(--v3-board)) * 1.625 + clamp(10px,2.2cqh,22px));
-    width:calc(var(--fit-board-card,var(--v3-board)) * 4 + clamp(4px,.9cqw,12px) * 3);
-    box-sizing:content-box;height:auto;min-height:0;margin:0;padding:0;background:none;border:0;overflow:visible;
-  }
-  #gameViewport #gameStage #board.board-single{align-self:start}
-  #gameViewport #gameStage .table #board>.card,
-  #gameViewport #gameStage .table #board .ppeok-stack>.card{
-    width:var(--fit-board-card,var(--v3-board));height:auto;aspect-ratio:8/13;
-    flex:0 0 var(--fit-board-card,var(--v3-board));box-sizing:border-box;
-    border-width:3px;border-radius:8px;
-    box-shadow:0 2px 4px #06200f99,0 0 0 1px #6d1a12,inset 0 0 0 1px #ffffffb0;
-  }
+  /* 더미(좌측 존) — 두께감 있는 3D 패 더미, 장수 배지 없음 */
   #gameViewport #gameStage #drawPile{
-    grid-area:1 / 1 / 2 / 2;align-self:center;justify-self:center;z-index:2;position:relative;
-    display:block;width:var(--fit-board-card,var(--v3-board));min-width:0;padding:0;margin:0;text-align:center;pointer-events:none;
-    color:#f3ffe9;font-size:12px;font-weight:800;line-height:1.1;
+    grid-area:draw;align-self:stretch;justify-self:stretch;position:relative;z-index:2;
+    display:flex;align-items:center;justify-content:center;margin:0;padding:0;min-width:0;min-height:0;
+    border-radius:20px;border:2px dashed rgba(255,255,255,.9);
+    background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.6),rgba(255,255,255,.24));
+    box-shadow:inset 0 0 18px rgba(255,255,255,.4);pointer-events:none;text-align:center;color:transparent;font-size:0;
   }
   #gameViewport #gameStage #drawPileCards{
-    width:100%;aspect-ratio:8/13;margin:0;position:relative;
-    filter:drop-shadow(3px 4px 0 #7d2415) drop-shadow(4px 5px 3px #0006);
+    width:calc(var(--fit-board-card,var(--p-board)) * 1.08);aspect-ratio:8/13;margin:0;position:relative;flex:none;
+    filter:drop-shadow(0 4px 0 #57478F) drop-shadow(0 7px 6px rgba(40,70,50,.3));
   }
-  #gameViewport #gameStage .table #drawPileCards>.card{width:100%;height:100%;border-radius:8px}
-  #gameViewport #gameStage #deckCount{
-    position:absolute;left:50%;bottom:3px;transform:translateX(-50%);display:block;white-space:nowrap;
-    padding:0 4px;border-radius:6px;background:#05190fe0;border:1px solid #ffffff2b;
-    font-size:12px;line-height:1.15;color:#f3ffe9;
+  #gameViewport #gameStage #drawPileCards>.card{
+    position:absolute;left:calc(var(--pile-offset,0) * 1px);top:calc(var(--pile-offset,0) * -1.8px);
+    width:100%!important;height:100%!important;max-width:none!important;flex:none!important;margin:0!important;border-radius:9px;border-width:3px;
   }
-  #gameViewport #gameStage #boardGuidance{
-    grid-area:2 / 1 / 3 / 2;justify-self:center;align-self:end;
-    max-width:min(100%,1000px);padding:2px 14px;border-radius:999px;margin:0;
-    background:rgba(6,34,20,.58);border:1px solid rgba(255,255,255,.16);
-    box-shadow:inset 0 1px 0 #ffffff14;
-    color:#f4fff0;font-size:12px;line-height:1.35;text-align:center;
-    overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block;height:auto;max-height:none;
+  #gameViewport #gameStage #drawPileCards>.card.back{
+    background:linear-gradient(150deg,#9280E6 0%,#6B58C4 54%,#52429E 100%)!important;border-color:#FFE9B0!important;
+    box-shadow:0 0 0 1px #47398F,inset 0 0 0 2px #B8A8FF,inset 0 0 0 3px #FFE9B0AA!important;
   }
-  #gameViewport #gameStage #boardGuidance .guidance-box{
-    display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;min-width:0;
-    padding:0;background:none;border:0;box-shadow:none;width:auto;
+  #gameViewport #gameStage #deckCount{display:none!important}
+  /* 바닥패(우측 존) — 겹침 없이 큼직하게 4×2 */
+  #gameViewport #gameStage #board{
+    grid-area:board;align-self:stretch;justify-self:stretch;
+    display:grid;grid-template-columns:repeat(4,var(--fit-board-card,var(--p-board)));grid-auto-rows:max-content;
+    justify-content:center;align-content:center;
+    column-gap:clamp(4px,1cqw,14px);
+    row-gap:clamp(4px,1.6cqh,16px);
+    width:auto;max-width:100%;min-width:0;height:100%;min-height:0;margin:0;padding:0;box-sizing:border-box;overflow:hidden;background:none;border:0;
   }
-  #gameViewport #gameStage #boardGuidance :is(#phase,#status){
-    font-size:12px!important;margin:0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    color:#f4fff0;text-shadow:0 1px 2px #0009;min-width:0;flex:0 1 auto;font-weight:700;
+  #gameViewport #gameStage .table #board>.card,
+  #gameViewport #gameStage .table #board>.ppeok-stack,
+  #gameViewport #gameStage .table #board .ppeok-stack>.card{
+    width:var(--fit-board-card,var(--p-board));height:auto;aspect-ratio:8/13;box-sizing:border-box;border-width:3px;
   }
-  #gameViewport #gameStage #boardGuidance #phase{flex:none;color:#ffe9a8}
-  #gameViewport #gameStage #boardGuidance :is(#doubleRound,#specialPickGuide){
-    font-size:12px!important;padding:0 6px;border-radius:8px;background:#7a3d12cc;color:#ffe6a8;flex:none;white-space:nowrap;
-  }
-  #gameViewport #gameStage #boardGuidance:has(#capturePrompt:not([hidden])){background:#3c2a06e0;border-color:#ffd978;white-space:normal}
-  #gameViewport #gameStage #boardGuidance #capturePrompt{
-    display:flex;flex-direction:row;align-items:center;gap:8px;width:auto;margin:0;padding:1px 2px;
-    border:0;border-radius:0;background:none;box-shadow:none;font-size:12px;line-height:1.2;text-align:left;
-  }
-  #gameViewport #gameStage #capturePrompt strong{font-size:14px;color:#ffe398;display:inline}
-  #gameViewport #gameStage #capturePrompt #captureOptions{font-size:13px;margin:0;color:#fff0c4;display:inline}
-  #gameViewport #gameStage #capturePrompt small{font-size:12px;color:#e6f0e0;display:inline}
-  #gameViewport #gameStage #capturePrompt #captureSeconds,#gameViewport #gameStage #boardGuidance #captureSeconds{font-size:12px!important}
-  #gameViewport #gameStage .board-with-special:has(#openingOrder:not([hidden])) :is(#board,#drawPile,#boardGuidance){display:none!important}
-  #gameViewport #gameStage #openingOrder:not([hidden]){
-    position:absolute;inset:0;grid-area:1 / 1 / 3 / 2;height:auto;max-height:none;z-index:20;
-    display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;
-    padding:clamp(4px,1cqh,12px) clamp(8px,2cqw,30px);
-    background:linear-gradient(180deg,rgba(8,44,26,.86),rgba(10,54,32,.78));border-radius:14px;
-  }
-  #gameViewport #gameStage #openingOrder h2{font-size:clamp(16px,3.2cqh,26px);margin:0;text-align:center;color:#ffe9a8}
-  #gameViewport #gameStage #openingOrderStatus{font-size:13px;margin:2px 0;text-align:center;color:#eaffd9}
-  #gameViewport #gameStage #openingCards{width:100%;height:100%;max-width:none;min-height:0}
+  #gameViewport #gameStage .table #board>.ppeok-stack{display:grid;align-items:start;justify-items:start;width:var(--fit-board-card,var(--p-board))}
+  #gameViewport #gameStage .table #board>.ppeok-stack>.card{grid-area:1/1}
+  #gameViewport #gameStage .table #board>.card.matchable,
+  #gameViewport #gameStage .table #board>.card.capture-choice{box-shadow:0 0 0 3px #FFE25C,0 0 14px #FFE25CCC,0 3px 0 #DDBE93,0 5px 8px rgba(40,90,60,.28)}
+  #gameViewport #gameStage .table #board>.card.scan-choice{box-shadow:0 0 0 3px #6FE3D0,0 0 14px #6FE3D0CC,0 3px 0 #DDBE93,0 5px 8px rgba(40,90,60,.28)}
 
-  /* 좌측 레일 → 우측 미션 카드 */
+  /* 안내줄: 전용 슬롯 (진행 한 줄) */
+  #gameViewport #gameStage #boardGuidance{
+    grid-area:guide;align-self:end;justify-self:center;width:max-content;max-width:100%;min-width:0;margin:0;padding:0;background:none;border:0;box-shadow:none;
+    overflow:visible;white-space:nowrap;text-overflow:clip;display:flex;justify-content:center;height:auto;max-height:none;text-align:center;
+  }
+  #gameViewport #gameStage #boardGuidance .guidance-box{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;min-width:0;padding:0;background:none;border:0;box-shadow:none;width:auto;max-width:100%}
+  #gameViewport #gameStage #boardGuidance :is(#phase,#status){
+    display:inline-block;margin:0!important;padding:1px 12px!important;border-radius:999px;font-size:clamp(11px,1.05cqw,14px)!important;font-weight:900;line-height:1.35;
+    color:#3F6B55!important;text-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+    background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.95);box-shadow:0 2px 0 rgba(255,255,255,.55);min-width:0;flex:0 1 auto;
+  }
+  #gameViewport #gameStage #boardGuidance #phase{color:#2F7A5E!important;background:rgba(255,255,255,.86)}
+  #gameViewport #gameStage #boardGuidance #phase:empty,
+  #gameViewport #gameStage #boardGuidance #status:empty{display:none!important}
+  #gameViewport #gameStage #boardGuidance :is(#doubleRound,#specialPickGuide){
+    display:inline-flex;align-items:center;gap:4px;margin:0!important;font-size:clamp(11px,1.05cqw,14px)!important;padding:1px 11px!important;border-radius:999px!important;border:0!important;
+    color:#8A4A00!important;background:#FFE9A8!important;flex:none;white-space:nowrap;box-shadow:0 2px 0 #F0CE7A!important;text-shadow:none!important;font-weight:900;
+  }
+  #gameViewport #gameStage #boardGuidance #specialPickGuide strong{font-size:inherit!important;color:inherit!important;display:inline;font-weight:900}
+  #gameViewport #gameStage #boardGuidance :is(#doubleRound,#specialPickGuide)[hidden]{display:none!important}
+  #gameViewport #gameStage #boardGuidance:not(:has(#phase:not(:empty),#status:not(:empty),#specialPickGuide:not([hidden]),#doubleRound:not([hidden]))){visibility:hidden}
+  #gameViewport #gameStage .board-with-special:has(#capturePrompt:not([hidden])) #boardGuidance{display:none!important}
+  #gameViewport #gameStage #capturePrompt{padding:2px 14px!important}
+
+  /* 추가 안내/선택 팝업: 전용 슬롯 (안내줄·바닥패·더미·손패와 겹침 0) */
+  #gameViewport #gameStage #promptSlot{grid-area:prompt;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:0;margin:0;pointer-events:none}
+  #gameViewport #gameStage #promptSlot:not(:has(#capturePrompt:not([hidden]))){display:none}
+  #gameViewport #gameStage #capturePrompt{
+    display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(4px,.9cqw,10px);
+    margin:0;padding:3px 14px!important;border:2px solid #FFD47A!important;border-radius:999px!important;
+    background:linear-gradient(180deg,#FFFDF2,#FFF0C0)!important;box-shadow:0 3px 0 #F0C55E,0 5px 12px rgba(120,90,30,.18)!important;
+    width:auto!important;max-width:100%;min-width:0;font-size:clamp(11px,1.1cqw,15px);line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;pointer-events:auto;
+  }
+  #gameViewport #gameStage #capturePrompt[hidden]{display:none!important}
+  #gameViewport #gameStage #capturePrompt strong{font-size:clamp(13px,1.35cqw,19px)!important;color:#B0501C!important;font-weight:900;display:inline;text-shadow:none!important;margin:0;line-height:1.2}
+  #gameViewport #gameStage #capturePrompt #captureOptions{font-size:clamp(12px,1.15cqw,16px)!important;color:#6B5A3C!important;margin:0!important;display:inline;text-shadow:none!important}
+  #gameViewport #gameStage #capturePrompt small{display:none!important}
+
+  /* ---------- 선공 결정(오프닝) ---------- */
+  #gameViewport #gameStage .board-with-special:has(#openingOrder:not([hidden])) :is(#board,#drawPile,#boardGuidance,#promptSlot){display:none!important}
+  #gameViewport #gameStage #openingOrder:not([hidden]){
+    position:absolute;inset:0;grid-area:auto;height:auto;max-height:none;z-index:20;
+    display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;
+    padding:clamp(4px,1.2cqh,12px) clamp(8px,2cqw,30px);
+    background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(240,252,246,.82));border-radius:22px;
+  }
+  #gameViewport #gameStage #openingOrder h2{font-size:clamp(15px,3.1cqh,26px);margin:0;text-align:center;color:#E8743B}
+  #gameViewport #gameStage #openingOrderStatus{font-size:clamp(12px,1.3cqw,15px);margin:2px 0;text-align:center;color:#4E7A62;font-weight:800}
+  #gameViewport #gameStage #openingCards{width:100%;height:100%;max-width:none;min-height:0;display:grid;grid-template-columns:repeat(var(--opening-columns,6),var(--opening-width,24px));justify-content:center;align-content:center;place-items:center;gap:4px}
+  #gameViewport #gameStage #openingCards .card{width:100%;height:auto;aspect-ratio:8/13}
+  #gameViewport #gameStage #openingOrder .opening-line2,#gameViewport #gameStage #openingOrder .opening-line3{display:none!important}
+
+  /* ---------- 우측 상단 미션 카드 (밝은 미션 리본) ---------- */
   #gameViewport #gameStage .top-band #missionBox:not([hidden]){
-    grid-area:2 / 3 / 3 / 4;align-self:start;justify-self:stretch;
+    grid-area:mission;align-self:stretch;justify-self:stretch;
     display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr);grid-template-areas:none;
-    gap:2px 4px;padding:7px 6px;margin:0;min-width:0;min-height:0;overflow:hidden;box-sizing:border-box;text-align:left;
-    height:clamp(150px,44cqh,300px);max-height:100%;border-radius:13px;
-    background:linear-gradient(180deg,rgba(10,48,30,.66),rgba(12,58,36,.42));
-    border:1px solid #ffe6a055;box-shadow:0 2px 10px #0003,inset 0 1px 0 #ffffff1a;
+    gap:2px 4px;padding:clamp(4px,1.3cqh,10px) clamp(4px,1cqw,10px);margin:0;min-width:0;min-height:0;height:auto;max-height:none;overflow:hidden;box-sizing:border-box;text-align:left;
+    border-radius:24px;border:3px solid #FFD98A;
+    background:linear-gradient(180deg,#FFFEF6 0%,#FFF6D6 100%);
+    box-shadow:0 5px 0 #F3D27A,0 8px 16px rgba(60,120,80,.16),inset 0 2px 0 #fff;
   }
   #gameViewport #gameStage .top-band #missionBox>#missionTitle{
     grid-column:1;grid-row:1;justify-self:center;max-width:100%;
-    font-size:clamp(16px,2.5cqh,24px)!important;font-weight:950;line-height:1.05!important;letter-spacing:.04em!important;
+    font-size:clamp(15px,2.4cqh,24px)!important;font-weight:950;line-height:1.05!important;letter-spacing:.03em!important;
     text-align:center;white-space:nowrap!important;text-shadow:none!important;margin:0!important;overflow:visible!important;
-    background:linear-gradient(90deg,#ff929a 0%,#ffca77 20%,#fff194 36%,#a6fba7 51%,#8ae7ff 68%,#c2b4ff 85%,#ffb0eb 100%)!important;
+    background:linear-gradient(90deg,#FF8FA3 0%,#FFB86B 22%,#F5C842 42%,#5FD08E 60%,#5FBDF5 78%,#B49BFF 100%)!important;
     -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
-    filter:drop-shadow(0 1px 1px #0009);
   }
-  #gameViewport #gameStage .top-band #missionBox.special>#missionTitle{font-size:clamp(11px,1.9cqh,17px)!important;letter-spacing:.01em!important}
+  #gameViewport #gameStage .top-band #missionBox.special>#missionTitle{font-size:clamp(8px,1.75cqh,16px)!important;letter-spacing:0!important}
   #gameViewport #gameStage .top-band #missionBox :is(#missionKind,#missionReward){
-    min-width:0;font-size:clamp(12px,1.9cqh,16px)!important;font-weight:850;line-height:1.15!important;letter-spacing:0;
-    word-break:keep-all;overflow-wrap:anywhere;margin:0;white-space:normal;overflow:visible;text-overflow:clip;
+    min-width:0;font-size:clamp(11px,1.55cqh,16px)!important;font-weight:850;line-height:1.15!important;letter-spacing:0;
+    word-break:keep-all;overflow-wrap:anywhere;margin:0;white-space:normal;overflow:visible;text-overflow:clip;text-shadow:none!important;
   }
-  #gameViewport #gameStage .top-band #missionBox>#missionKind{grid-column:1;grid-row:2;text-align:left;color:#ffe8b2!important}
-  #gameViewport #gameStage .top-band #missionBox>#missionReward{grid-column:1;grid-row:3;text-align:left;color:#80f5db!important}
-  #gameViewport #gameStage .top-band #missionBox>#missionProgress{
-    grid-column:1;grid-row:4;display:flex;flex-wrap:wrap;gap:2px;min-width:0;
-    font-size:12px!important;line-height:1.1;margin:0;
-  }
-  #gameViewport #gameStage .top-band #missionBox>#missionProgress span{padding:1px 3px;display:inline-block;font-size:12px!important}
+  #gameViewport #gameStage .top-band #missionBox>#missionKind{grid-column:1;grid-row:2;text-align:center;color:#6B4A35!important}
+  #gameViewport #gameStage .top-band #missionBox>#missionReward{grid-column:1;grid-row:3;text-align:center;color:#1E8E74!important}
+  #gameViewport #gameStage .top-band #missionBox>#missionProgress{grid-column:1;grid-row:4;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-width:0;font-size:11px!important;line-height:1.1;margin:0;padding:1px 0}
+  #gameViewport #gameStage .top-band #missionBox>#missionProgress span{display:inline-block;padding:1px 6px;border-radius:999px;background:#EFFAF4;border:1px solid #BFE6D0;color:#2F7A5E;font-weight:800}
   #gameViewport #gameStage .top-band #missionBox>#missionCards{
     grid-column:1;grid-row:5;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0;
     display:grid!important;grid-template-columns:repeat(var(--mission-columns,3),minmax(0,1fr));align-items:center;justify-items:center;
@@ -4784,73 +4836,67 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
     max-height:none;min-height:0;aspect-ratio:8/13;height:auto;
   }
   #gameViewport #gameStage .top-band #missionBox .mission-fail-badge{display:none!important}
-  #gameViewport #gameStage .top-band #missionBox .mission-check{font-size:12px!important;line-height:1.1;padding:1px 0}
+  #gameViewport #gameStage .top-band #missionBox .mission-check{font-size:11px!important;line-height:1.1;padding:1px 0;color:#E8743B!important}
 
-  /* ---------- ③ 내 먹은 패 띠 오른쪽 칩: 턴 표시 ---------- */
-  #gameViewport #gameStage .bottom-band #youLine{
-    grid-area:3 / 3 / 4 / 4;align-self:center;justify-self:stretch;
-    display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:1px;
-    padding:0 2px;margin:0;min-width:0;white-space:nowrap;text-align:right;
-  }
-  #gameViewport #gameStage .bottom-band #youLine .score-stack{display:none!important}
-  #gameViewport #gameStage .bottom-band #youLine #round{
-    order:1;margin:0;font-size:12px!important;line-height:1.2;color:#f3ffe9;font-weight:700;
-    text-shadow:0 1px 2px #082a18;white-space:normal;text-align:right;
-  }
-
-  /* ---------- ④ 맨 아래 띠: 내 얼굴+닉네임 / 손패 10장 / 미니 버튼 ---------- */
-  #gameViewport #gameStage .bottom-band #youProfile{
-    grid-area:3 / 1 / 4 / 2;align-self:center;justify-self:stretch;
-    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:none;justify-items:center;align-items:center;
-    gap:2px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
-    min-width:0;max-width:none;overflow:visible;text-align:center;height:auto;min-height:0;
-  }
-  #gameViewport #gameStage .bottom-band #youProfile>.char-avatar{grid-area:auto;align-self:end}
-  #gameViewport #gameStage .bottom-band #youProfile>.who{grid-area:auto}
-  #gameViewport #gameStage .bottom-band #youProfile .who{grid-area:auto;display:block;min-width:0;width:100%;text-align:center;line-height:1.05}
-  #gameViewport #gameStage .bottom-band #youProfile #account{display:none!important}
-  #gameViewport #gameStage .bottom-band #youProfile #youCharName{
-    display:block;font-size:0!important;line-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
-  }
-  #gameViewport #gameStage .bottom-band #youProfile #youCharName::before{
-    content:attr(data-name);font-size:12px;line-height:1.15;font-weight:800;color:#fffbe8;
-    text-shadow:0 1px 2px #082a18,0 0 4px #082a18;
-  }
-  #gameViewport #gameStage .bottom-band #youProfile .bank,
-  #gameViewport #gameStage .bottom-band #youProfile .level-progress,
-  #gameViewport #gameStage .bottom-band #youProfile .records,
-  #gameViewport #gameStage .bottom-band #youProfile #youProfileScore{display:none!important}
-  #gameViewport #gameStage .bottom-band #youProfile #youSecretShakeBadge{
-    top:auto;bottom:-2px;font-size:12px!important;padding:1px 7px;line-height:1.25;
-  }
-
-  #gameViewport #gameStage .you-seat{
-    grid-area:4 / 1 / 5 / 3;position:relative;display:block;height:auto;min-height:0;min-width:0;z-index:15;
-  }
+  /* ---------- 내 손패 10장 (하단 중앙) ---------- */
+  #gameViewport #gameStage .you-seat{grid-area:hand;position:relative;display:block;height:auto;min-height:0;min-width:0;align-self:stretch;justify-self:stretch;z-index:15}
   #gameViewport #gameStage .you-seat>#hand{
     display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:center;
-    width:100%;height:auto;min-width:0;box-sizing:border-box;overflow:visible;
-    margin:0;padding:calc(var(--v3-handpad) + var(--v3-handlift)) 4px var(--v3-handpad);gap:clamp(2px,.42cqw,6px);
+    width:100%;height:100%;min-width:0;min-height:0;box-sizing:border-box;overflow:hidden;
+    margin:0;padding:calc(var(--p-lift) + 3px) 4px 3px;gap:clamp(2px,.42cqw,6px);
   }
   #gameViewport #gameStage .table #hand>.card{
-    width:var(--fit-hand-card,var(--v3-hand));height:auto;aspect-ratio:8/13;
-    flex:0 0 var(--fit-hand-card,var(--v3-hand));box-sizing:border-box;
-    border-width:3px;border-radius:9px;
-    box-shadow:0 3px 5px #06200f99,0 0 0 1px #6d1a12,inset 0 0 0 1px #ffffffb0;
+    width:var(--fit-hand-card,var(--p-hand));flex:0 0 var(--fit-hand-card,var(--p-hand));height:auto;aspect-ratio:8/13;box-sizing:border-box;
+    border-width:3px;border-radius:10px;transform-origin:50% 100%;
   }
-  #gameViewport #gameStage .table #hand>.card.matchable{box-shadow:0 0 0 3px #ffd84a,0 0 14px #ffd84acc,0 3px 5px #06200f99}
-  #gameViewport #gameStage .table #hand>.card.guaranteed{box-shadow:0 0 0 3px #8cf5ff,0 0 12px #8cf5ffaa,0 3px 5px #06200f99}
+  #gameViewport #gameStage .table #hand>.card.matchable{box-shadow:0 0 0 3px #FFD84A,0 0 14px #FFD84ACC,0 3px 0 #DDBE93,0 5px 8px rgba(40,90,60,.28);translate:0 -3px}
+  #gameViewport #gameStage .table #hand>.card.guaranteed{box-shadow:0 0 0 3px #7FE3FF,0 0 12px #7FE3FFAA,0 3px 0 #DDBE93,0 5px 8px rgba(40,90,60,.28)}
 
-  /* 팝업·대형 타이포 존: 필요할 때만 중앙(바닥판 가운데·52% 높이)에 표시.
-     #gameStage main 이 transform 을 갖고 있어 fixed 도 main 기준 좌표로 놓인다. */
+  /* ---------- 우하단 메뉴 도크: 2열 × 3행 원형 그래픽 버튼 ---------- */
+  #gameViewport #gameStage .bottom-band .actions{
+    grid-area:dock;align-self:center;justify-self:center;
+    display:grid;grid-template-columns:repeat(2,var(--p-btn));grid-template-rows:repeat(3,var(--p-btn));
+    gap:clamp(3px,.9cqh,7px);width:auto;min-width:0;height:auto;margin:0;padding:0;align-items:center;justify-items:center;justify-content:center;
+  }
+  #gameViewport #gameStage .bottom-band .actions button{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    width:var(--p-btn);height:var(--p-btn);min-width:0;min-height:0;padding:0 0 calc(var(--p-btn) * .13);margin:0;
+    border-radius:50%!important;border:2.5px solid #fff!important;overflow:hidden;
+    font-size:clamp(7px,.78cqw,10.5px)!important;font-weight:900;line-height:1;letter-spacing:-.05em;white-space:nowrap;color:#fff!important;text-shadow:0 1px 1px rgba(60,40,20,.35)!important;
+    box-shadow:0 4px 0 rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.6),0 6px 12px rgba(40,100,60,.22)!important;
+  }
+  #gameViewport #gameStage .bottom-band .actions button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.16),inset 0 1px 3px rgba(0,0,0,.15)!important}
+  #gameViewport #gameStage .bottom-band .actions button::before{
+    content:"";position:absolute;left:50%;top:10%;width:48%;height:48%;transform:translateX(-50%);
+    background-position:center;background-repeat:no-repeat;background-size:contain;pointer-events:none;
+  }
+  #gameViewport #gameStage .bottom-band .actions #scan{grid-column:1;grid-row:1;background:linear-gradient(160deg,#8FEDD8 0%,#2DB79A 100%)!important}
+  #gameViewport #gameStage .bottom-band .actions #scan::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15.2 15.2 21 21'/%3E%3C/svg%3E")}
+  #gameViewport #gameStage .bottom-band .actions #hide{grid-column:2;grid-row:1;background:linear-gradient(160deg,#D9C8FF 0%,#9474E0 100%)!important}
+  #gameViewport #gameStage .bottom-band .actions #hide::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='2.8'/%3E%3C/svg%3E")}
+  #gameViewport #gameStage .bottom-band .actions #hide.mode{box-shadow:0 0 0 3px #E6D6FF,0 0 18px #B79BFFCC,0 4px 0 rgba(0,0,0,.16)!important}
+  #gameViewport #gameStage .bottom-band .actions #start{
+    grid-column:1 / 3;grid-row:2;justify-self:center;
+    background:linear-gradient(160deg,#FFE38E 0%,#FF9C68 100%)!important;color:#5B2E00!important;text-shadow:0 1px 0 rgba(255,255,255,.6)!important;
+    box-shadow:0 4px 0 #DE7E45,inset 0 2px 0 rgba(255,255,255,.65),0 6px 12px rgba(220,120,60,.3)!important;
+  }
+  #gameViewport #gameStage .bottom-band .actions #start::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B2E00' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.4-5.7'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E")}
+  #gameViewport #gameStage .bottom-band .actions #start:disabled{filter:grayscale(.5) brightness(.9)}
+  #gameViewport #gameStage .bottom-band .actions #sound{grid-column:1;grid-row:3;background:linear-gradient(160deg,#BDE9FF 0%,#5FB4EC 100%)!important}
+  #gameViewport #gameStage .bottom-band .actions #sound::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z' fill='%23ffffff'/%3E%3Cpath d='M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.8 7.8 0 0 1 0 10.8'/%3E%3C/svg%3E")}
+  #gameViewport #gameStage .bottom-band .actions #sound[aria-pressed="false"]{background:linear-gradient(160deg,#E3E9EE 0%,#A9BBC8 100%)!important}
+  #gameViewport #gameStage .bottom-band .actions #sound[aria-pressed="false"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z' fill='%23ffffff'/%3E%3Cpath d='M16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E")}
+  #gameViewport #gameStage .bottom-band .actions #settingsButton{grid-column:2;grid-row:3;background:linear-gradient(160deg,#FFD3E1 0%,#F287AE 100%)!important}
+  #gameViewport #gameStage .bottom-band .actions #settingsButton::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1'/%3E%3C/svg%3E")}
+
+  /* ---------- 캐릭터 말풍선·팝업 존·대형 임팩트 타이포 ---------- */
+  #gameViewport #gameStage .char-bubble{display:none!important}
   #gameViewport #gameStage .you-seat>#youSeatEffects{
-    position:fixed;left:0;right:0;top:52%;bottom:auto;transform:translateY(-50%);
+    position:fixed;left:0;right:0;top:46%;bottom:auto;transform:translateY(-50%);
     height:auto;width:auto;min-height:0;min-width:0;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
     overflow:visible;box-sizing:border-box;pointer-events:none;z-index:25;isolation:isolate;
   }
-
-  /* ---------- 대형 이벤트 타이포그래피 (fx-title · fx-pop) ---------- */
   #gameViewport #gameStage .seat-effects #overlay,
   #gameViewport #gameStage .seat-effects #overlay[data-seat="cpu"]{
     position:relative;inset:auto;grid-area:auto;height:auto;width:100%;max-height:none;overflow:visible;
@@ -4872,7 +4918,6 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
   #gameViewport #gameStage .seat-effects #overlay.fx-md .fx-title{font-size:clamp(26px,5.4cqh,44px);line-height:1.08}
   #gameViewport #gameStage .seat-effects #overlay.fx-lg .fx-title{font-size:clamp(19px,3.4cqh,30px);line-height:1.15;letter-spacing:0}
   #gameViewport #gameStage .seat-effects #overlay :is(.profile-bonus,#hiddenResults,.hidden-owner,.hidden-result strong,.scan-transferred,[hiddenArmedNotice]){font-size:12px}
-
   #gameViewport #gameStage .fx-layer .fx-pop{
     top:34%!important;left:50%!important;
     font-size:clamp(40px,12.4cqh,92px);line-height:1;letter-spacing:-.01em;z-index:3;
@@ -4884,12 +4929,6 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
   }
   #gameViewport #gameStage .fx-layer .fx-pop.neon{font-size:clamp(52px,15cqh,112px);letter-spacing:.01em}
   #gameViewport #gameStage .fx-layer .fx-pop.small{font-size:clamp(24px,5.6cqh,46px)}
-  #gameViewport #gameStage .fx-layer .fx-pop:is(.ev-go,.ev-stop,.ev-ppeok,.ev-ttadak,.ev-jjok,.ev-sweep,.ev-bomb,.ev-samgwang,.ev-hidden,.ev-reveal,.ev-scan,.ev-miss,.ev-bonus,.ev-mission,.ev-shake,.ev-qualify,.ev-double){--fx:var(--fx2)}
-  #gameViewport #gameStage .fx-layer .fx-pop:is(.ev-go,.ev-stop,.ev-ppeok,.ev-ttadak,.ev-jjok,.ev-sweep,.ev-bomb,.ev-samgwang,.ev-hidden,.ev-reveal,.ev-scan,.ev-miss,.ev-bonus,.ev-mission,.ev-shake,.ev-qualify,.ev-double){
-    background-image:linear-gradient(180deg,var(--ev1) 0%,var(--ev2) 52%,var(--ev3) 100%);
-    filter:drop-shadow(.042em 0 0 var(--ev-out,#3a1a00)) drop-shadow(-.042em 0 0 var(--ev-out,#3a1a00)) drop-shadow(0 .042em 0 var(--ev-out,#3a1a00)) drop-shadow(0 -.042em 0 var(--ev-out,#3a1a00)) drop-shadow(.03em .03em 0 var(--ev-out,#3a1a00)) drop-shadow(-.03em .03em 0 var(--ev-out,#3a1a00)) drop-shadow(.03em -.03em 0 var(--ev-out,#3a1a00)) drop-shadow(-.03em -.03em 0 var(--ev-out,#3a1a00)) drop-shadow(0 .05em .05em #00000080) drop-shadow(0 0 .32em var(--fx,#ffd24a));
-  }
-  /* 사건별 색 */
   :is(#gameViewport #gameStage .overlay,#gameViewport #gameStage .fx-pop).ev-go{--ev1:#fff7b8;--ev2:#ffc41f;--ev3:#ff7a00;--ev-out:#5a1f00;--fx:#ffb347;--fx2:#ffb347}
   :is(#gameViewport #gameStage .overlay,#gameViewport #gameStage .fx-pop).ev-stop{--ev1:#ffd9df;--ev2:#ff5068;--ev3:#b10a24;--ev-out:#3d030d;--fx:#ff7a8a;--fx2:#ff7a8a}
   :is(#gameViewport #gameStage .overlay,#gameViewport #gameStage .fx-pop).ev-ppeok{--ev1:#eddcff;--ev2:#b877ff;--ev3:#6a1fc7;--ev-out:#22063f;--fx:#c9a0ff;--fx2:#c9a0ff}
@@ -4910,120 +4949,346 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
   @keyframes v3-ev-pop{0%{opacity:0;transform:scale(.32) rotate(-4deg)}55%{opacity:1;transform:scale(1.18) rotate(1.6deg)}78%{transform:scale(.96) rotate(-.6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
   @keyframes v3-ev-jolt{0%{transform:translate(0,0)}20%{transform:translate(-5px,3px) scale(1.02)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}100%{transform:none}}
 
-  /* ---------- 우측 미니 버튼(스캔·히든·다시 시작·설정·소리) ---------- */
-  #gameViewport #gameStage .bottom-band .actions{
-    grid-area:4 / 3 / 5 / 4;align-self:center;justify-self:stretch;
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:var(--v3-btn-h) var(--v3-btn-h);
-    gap:3px;width:100%;min-width:0;height:auto;margin:0 0 clamp(0px,.4cqh,4px) 0;
-    align-items:stretch;justify-content:stretch;order:1;
-  }
-  #gameViewport #gameStage .bottom-band .actions button{
-    width:100%;min-width:0;min-height:0;height:auto;padding:1px 2px;margin:0;
-    font-size:12px!important;font-weight:900;line-height:1.05;border-radius:10px;white-space:nowrap;
-    box-shadow:0 2px 4px #0004,inset 0 1px 0 #ffffff22;
-  }
-  #gameViewport #gameStage .bottom-band .actions #scan{grid-column:1;grid-row:1;background:#164c3f;border-color:#7fd3b4;color:#eafff5}
-  #gameViewport #gameStage .bottom-band .actions #hide{grid-column:2;grid-row:1;background:#463064;border-color:#b292dd;color:#f7ecff}
-  #gameViewport #gameStage .bottom-band .actions #start{grid-column:1 / 3;grid-row:2;background:linear-gradient(150deg,#ffe4a0,#e0a33c)!important;color:#2a1700!important;border-color:#fff0c0;text-shadow:0 1px 0 #fff8}
-  #gameViewport #gameStage .bottom-band .info-actions{
-    grid-area:4 / 3 / 5 / 4;align-self:end;justify-self:stretch;
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--v3-btn-h);gap:3px;
-    align-content:end;min-width:0;width:100%;height:auto;margin:0;
-  }
-  #gameViewport #gameStage .bottom-band .info-actions button{
-    padding:1px 2px;font-size:12px!important;min-height:0;height:auto;border-radius:10px;white-space:nowrap;line-height:1.05;
-    background:#143526;border-color:#86a487;color:#eaffd9;box-shadow:0 2px 4px #0004,inset 0 1px 0 #ffffff1c;
-  }
-  #gameViewport #gameStage .bottom-band .info-actions #sound{grid-column:1;grid-row:1}
-  #gameViewport #gameStage .bottom-band .info-actions #settingsButton{grid-column:2;grid-row:1}
-  #gameViewport #gameStage .bottom-band .info-actions #rulesButton,
-  #gameViewport #gameStage .bottom-band .info-actions #characterButton,
-  #gameViewport #gameStage .bottom-band .info-actions #fullscreenButton{display:none!important}
-
-  /* ---------- 캐릭터 말풍선: 얼굴·먹은 패와 겹치지 않는 빈 잔디 자리 ---------- */
-  #gameViewport #gameStage .char-bubble{
-    font-size:12px;line-height:1.3;max-width:min(270px,24cqw);padding:5px 10px;border-radius:14px;
-    box-shadow:0 6px 18px #000a,0 0 0 2px var(--accent,#e8c472),0 0 16px var(--accent,#e8c47288);
-  }
-  /* 말풍선: 보드 왼쪽 빈 잔디(카드·먹은 패 띠·안내줄과 겹치지 않는 자리)에 띄운다.
-     #gameStage main 이 transform 을 갖고 있어 fixed 도 main 기준 좌표로 놓인다. */
-  #gameViewport #gameStage .char-bubble{position:fixed;left:calc(var(--v3-idw) + 26px);right:auto;white-space:normal;z-index:30}
-  #gameViewport #gameStage #cpuBubble{top:16%}
-  #gameViewport #gameStage #youBubble{top:34%}
-
-  /* 기타 팝업/안내(히든 무장 안내 등) */
+  /* 히든 무장 안내: 짧은 파스텔 알약 */
   #gameViewport #gameStage #hiddenArmedNotice{
-    grid-area:2 / 1 / 3 / 3;align-self:start;justify-self:center;margin-top:6px;font-size:13px;padding:5px 12px;
-    border-radius:10px;z-index:22;
+    position:absolute;left:50%;top:calc(var(--p-pad) + var(--p-top) + var(--p-gap) + 8px);transform:translateX(-50%);
+    grid-area:auto;align-self:auto;justify-self:auto;margin:0;font-size:clamp(11px,1.15cqw,14px);padding:4px 14px;border-radius:999px;z-index:22;
+    width:auto;max-width:92%;white-space:nowrap;border:2px solid #fff;background:linear-gradient(180deg,#E9DEFF,#CDB8FF)!important;
+    box-shadow:0 3px 0 #9C82E0,0 6px 14px rgba(80,60,140,.25)!important;color:#fff!important;text-shadow:0 1px 1px rgba(70,40,120,.35);
   }
-  #gameViewport #gameStage #hiddenArmedNotice strong{font-size:14px;display:inline;margin-right:6px}
+  #gameViewport #gameStage #hiddenArmedNotice strong{display:inline;font-size:inherit;font-weight:900;margin-right:6px;color:#fff!important}
+  #gameViewport #gameStage #hiddenArmedNotice span{display:inline;font-size:inherit;color:#fff!important}
   #gameViewport #gameStage .seat-effects #hiddenResults,
   #gameViewport #gameStage .seat-effects .profile-bonus{
     position:relative;inset:auto;grid-area:auto;align-self:center;justify-self:center;transform:none;
-    max-height:none;overflow:visible;padding:5px 8px;font-size:12px;flex:none;
+    max-height:none;overflow:visible;padding:6px 10px;font-size:12px;flex:none;border-radius:16px!important;
+    background:linear-gradient(180deg,#FFFDF5,#FFF1D6)!important;border:2px solid #FFD98A!important;color:#6B4A35!important;
+    box-shadow:0 4px 0 #F0C66B,0 8px 18px rgba(120,90,40,.25)!important;text-shadow:none!important;
   }
-  #gameViewport #gameStage .seat-effects .profile-bonus strong{font-size:13px}
+  #gameViewport #gameStage .seat-effects #hiddenResults :is(.hidden-owner,.hidden-result strong,.scan-transferred,.profile-bonus strong){color:#6B4A35!important;text-shadow:none!important}
   #gameViewport #gameStage .seat-effects .card{width:clamp(16px,4cqh,34px)}
+
+  .alarm-clock{display:inline-flex;align-items:center;justify-content:center;flex:none;width:clamp(24px,4.2cqh,40px);height:clamp(24px,4.2cqh,40px);transform-origin:50% 58%}
+dialog .alarm-clock,.choice-timer .alarm-clock,#stealDialog .alarm-clock,#specialPickGuide .alarm-clock{width:clamp(22px,5.4vmin,40px);height:clamp(22px,5.4vmin,40px)}
+  .alarm-clock svg{display:block;width:100%;height:100%;overflow:visible}
 }
 
 /* ============================================================
-   v3.0.00 — 폰 가로(짧은 높이) 압축: 4단 미니멀 레이아웃 유지 · 값만 압축
+   알람시계 카운트다운 (가로·세로 공통)
    ============================================================ */
-@media (max-height:520px) and (orientation:landscape) and (max-width:1000px){
-  #gameViewport #gameStage{
-    --v3-pad:3px;
-    --v3-gap:3px;
-    --v3-idw:clamp(52px,6.4cqw,64px);
-    --v3-sidew:clamp(92px,11.2cqw,104px);
-    --v3-strip:clamp(42px,10.6cqh,50px);
-    --v3-hand:clamp(28px,min(12.2cqh,7cqw),60px);
-    --v3-board:clamp(22px,min(7.8cqh,4.4cqw),40px);
-    --v3-taken:clamp(16px,4.6cqh,22px);
-    --v3-handpad:2px;
-    --v3-handlift:16px;
-    --v3-btn-h:clamp(22px,6.2cqh,28px);
-  }
-  #gameViewport #gameStage .table{padding:3px;gap:3px}
-  #gameViewport #gameStage .arena .capture{padding:2px 6px;gap:6px;border-radius:10px}
-  #gameViewport #gameStage .arena .capture .capture-group{gap:3px}
-  #gameViewport #gameStage .arena .capture>.portrait-score{padding:1px 5px;gap:3px}
-  #gameViewport #gameStage .arena .capture>.portrait-score>b{font-size:15px}
-  #gameViewport #gameStage .arena .capture .capture-count{min-width:18px;height:16px}
-  #gameViewport #gameStage .board-with-special{padding:2px 6px 2px}
-  #gameViewport #gameStage #board{row-gap:calc(var(--fit-board-card,var(--v3-board)) * 1.625 + 3px)}
-  #gameViewport #gameStage #deckCount{bottom:1px;padding:0 3px;font-size:12px}
-  #gameViewport #gameStage #boardGuidance{padding:1px 10px;border-radius:10px}
-  #gameViewport #gameStage #boardGuidance .guidance-box{gap:6px}
-  #gameViewport #gameStage .top-band #missionBox:not([hidden]){height:clamp(140px,42cqh,190px);padding:4px;border-radius:10px}
-  #gameViewport #gameStage .top-band #missionBox>#missionTitle{font-size:14px!important}
-  #gameViewport #gameStage .top-band #missionBox.special>#missionTitle{font-size:12px!important}
-  #gameViewport #gameStage .top-band #missionBox .mission-title-top,#gameViewport #gameStage .top-band #missionBox .mission-title-main{font-size:12px!important}
-  #gameViewport #gameStage .top-band #missionBox :is(#missionKind,#missionReward){font-size:12px!important}
-  #gameViewport #gameStage .top-band #missionBox>#missionProgress{font-size:12px!important}
-  #gameViewport #gameStage .top-band #missionBox>#missionCards .card{max-width:38px!important}
-  #gameViewport #gameStage .top-band #cpuProfile .char-avatar,
-  #gameViewport #gameStage .bottom-band #youProfile .char-avatar{width:28px}
-  #gameViewport #gameStage .seat-effects #overlay.fx-xs .fx-title{font-size:clamp(44px,14.8cqh,84px)}
-  #gameViewport #gameStage .seat-effects #overlay.fx-sm .fx-title{font-size:clamp(30px,8.4cqh,52px)}
-  #gameViewport #gameStage .seat-effects #overlay.fx-md .fx-title{font-size:clamp(20px,5.2cqh,32px)}
-  #gameViewport #gameStage .seat-effects #overlay.fx-lg .fx-title{font-size:clamp(15px,3.4cqh,22px)}
-  #gameViewport #gameStage .fx-layer .fx-pop{font-size:clamp(34px,12cqh,58px)}
-  #gameViewport #gameStage .fx-layer .fx-pop.neon{font-size:clamp(44px,14.4cqh,66px)}
-  #gameViewport #gameStage .char-bubble{max-width:min(190px,22cqw);padding:3px 8px;font-size:12px}
-  #gameViewport #gameStage #cpuBubble{top:14%}
-  #gameViewport #gameStage #youBubble{top:36%}
-  #gameViewport #gameStage #goDialog{max-height:calc(100dvh - 12px)}
+.alarm-wrap:not(.urgent) .alarm-clock{animation:v31-alarm-wiggle 1.1s ease-in-out infinite}
+.alarm-wrap.urgent .alarm-clock{animation:v31-alarm-shake .42s ease-in-out infinite!important}
+@keyframes v31-alarm-shake{0%,100%{transform:rotate(0deg) scale(1)}14%{transform:rotate(-17deg) scale(1.14)}28%{transform:rotate(16deg) scale(1.14)}42%{transform:rotate(-14deg) scale(1.12)}56%{transform:rotate(13deg) scale(1.1)}70%{transform:rotate(-9deg) scale(1.06)}85%{transform:rotate(6deg) scale(1.03)}}
+@keyframes v31-alarm-wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+#captureSeconds,.choice-seconds,#stealSeconds,#specialPickSeconds{color:#FF2D20!important;font-weight:900!important;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #fff,0 0 6px rgba(255,255,255,.8)!important}
+.choice-seconds{font-size:1.3em!important}
+#gameViewport #gameStage #capturePrompt #captureSeconds{
+  display:inline-flex;align-items:center;justify-content:center;min-width:0!important;padding:0 2px!important;margin:0!important;border:0!important;background:none!important;
+  font-size:clamp(17px,2.3cqw,26px)!important;line-height:1!important;
+}
+#gameViewport #gameStage #capturePrompt.urgent{border-color:#FF8A7A!important;background:linear-gradient(180deg,#FFF4EE,#FFDCD2)!important;box-shadow:0 3px 0 #F09B8A,0 5px 12px rgba(200,80,60,.22)!important}
+#gameViewport #gameStage #capturePrompt.urgent #captureSeconds{animation:v31-num-pulse .5s ease-in-out infinite alternate}
+@keyframes v31-num-pulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+.choice-timer{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;margin:6px auto 0!important;padding:3px 12px!important;border-radius:999px!important;background:#FFF3C4!important;border:2px solid #FFE08A!important;color:#8A5A20!important;width:max-content;max-width:100%;font-weight:900!important}
+.choice-timer .choice-seconds{display:inline-block;min-width:2.2em;text-align:center;padding:0 7px!important;border-radius:999px!important;background:#fff!important;border:2px solid #FFB3A6!important;color:#FF3B30!important;font-size:1.15em!important;line-height:1.25}
+.choice-timer.urgent{background:#FFE0D6!important;border-color:#FF9A8A!important}
+.choice-timer.urgent .choice-seconds{background:#FFF!important;color:#FF2D20!important;border-color:#FF5A4C!important;text-shadow:none!important;font-size:1.4em!important;animation:v31-num-pulse .42s ease-in-out infinite alternate}
+#stealDialog .steal-timer{display:inline-flex!important;align-items:center;gap:4px;padding:2px 10px!important;border-radius:999px!important;background:#FFF3C4!important;border:2px solid #FFE08A!important;color:#8A5A20!important;font-weight:900!important}
+#stealDialog .steal-timer b{color:#FF3B30!important;font-size:1.2em!important}
+#stealDialog .steal-timer.urgent{background:#FFE0D6!important;border-color:#FF9A8A!important}
+#gameViewport #gameStage #specialPickGuide .alarm-clock{width:1.5em;height:1.5em}
+
+/* ============================================================
+   모든 팝업 · 설명 페이지 : 파스텔 캐주얼 통일
+   ============================================================ */
+dialog{
+  max-height:calc(100dvh - 12px)!important;overflow:auto!important;box-sizing:border-box;
+  background:linear-gradient(180deg,#FFFDF6 0%,#FFF7E4 100%)!important;color:var(--p-ink)!important;
+  border:3px solid #FFDFA6!important;border-radius:28px!important;
+  box-shadow:0 18px 46px rgba(130,90,70,.32),inset 0 3px 0 #fff!important;
+  font-family:system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+dialog::backdrop{background:rgba(86,68,104,.34)!important;backdrop-filter:blur(3px)}
+dialog h2{color:#6B4A35!important;font-weight:900!important;letter-spacing:-.02em;text-shadow:none!important;text-align:center}
+dialog p,dialog small,dialog .sub,dialog label,dialog li,dialog span,dialog dt{color:#7E6754!important}
+dialog b,dialog strong{color:#6B4A35}
+dialog button,dialog button.control,button.control{
+  border-radius:999px!important;border:2.5px solid #fff!important;
+  background:linear-gradient(180deg,#EDFDF5,#CFF2E3)!important;color:#2F6B58!important;font-weight:900!important;
+  box-shadow:0 4px 0 #A6DBC6,0 6px 12px rgba(70,140,115,.18)!important;text-shadow:none!important;
+  transition:transform .07s ease,box-shadow .07s ease!important;
+}
+dialog button:active,button.control:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #A6DBC6!important}
+dialog button.gold,dialog button[value="go"],dialog button[value="next"],dialog button[value="shake"],dialog button[value="animal"],dialog button[value="save"],#matchStart,#charNext{
+  background:linear-gradient(180deg,#FFE69A,#FFB05E)!important;color:#5B2E00!important;border-color:#fff!important;
+  box-shadow:0 4px 0 #E3923F,0 6px 14px rgba(230,150,60,.3)!important;
+}
+dialog button[value="stop"],dialog button[value="pass"],#goDialog [value="stop"],#fourDialog [value="stop"],#threePpeokDialog [value="stop"],dialog [value="double"]{
+  background:linear-gradient(180deg,#FFD3DA,#FF94A8)!important;color:#7A1F35!important;border-color:#fff!important;
+  box-shadow:0 4px 0 #E07C93,0 6px 14px rgba(230,110,140,.28)!important;
+}
+#goDialog [value="go"],#fourDialog [value="go"]{background:linear-gradient(180deg,#FFE69A,#FFB05E)!important;color:#5B2E00!important;border-color:#fff!important;box-shadow:0 4px 0 #E3923F,0 6px 14px rgba(230,150,60,.3)!important}
+#goDialog #goDoubleButton,#threePpeokDialog [value="double"]{background:linear-gradient(180deg,#E3D6FF,#A98DEB)!important;color:#fff!important;border-color:#fff!important;box-shadow:0 4px 0 #8668D2,0 6px 14px rgba(130,100,210,.3)!important;text-shadow:0 1px 1px rgba(70,40,120,.35)!important}
+#goDialog #goCupButton{background:linear-gradient(180deg,#DDF3FF,#B3E0FA)!important;color:#2C5E86!important;border-color:#fff!important;box-shadow:0 4px 0 #8DC4E4!important}
+#stealDialog .steal-panel{background:linear-gradient(180deg,#FFFDF6,#FFF2DC)!important;border-radius:24px!important;border:0!important;box-shadow:none!important;color:#5B4636!important}
+#stealDialog h2{color:#6B4A35!important}
+#stealDialog .steal-sub{color:#8A7260!important}
+#stealDialog .steal-item .card.front{background:#fff!important;border:2px solid #fff!important;box-shadow:0 0 0 1px rgba(150,110,70,.35),0 3px 0 #DDBE93,0 4px 8px rgba(40,90,60,.22)!important;border-radius:9px!important}
+#stealDialog .steal-month{color:#6B4A35!important}
+#stealDialog .steal-month em{color:#1E8E74!important}
+#stealDialog .steal-foot{color:#8A7260!important}
+#stealDialog .steal-grid{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+#stealDialog .steal-group-name{color:#6B4A35!important}
+dialog.eat-dialog{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;backdrop-filter:none}
+dialog.eat-dialog::backdrop{background:rgba(70,60,90,.42)!important}
+dialog.eat-dialog .eat-panel{background:linear-gradient(180deg,#FFFDF6,#FFF2DC)!important;border:3px solid #FFD98A!important;border-radius:26px!important;color:#5B4636!important;box-shadow:0 18px 46px rgba(130,90,70,.35)!important}
+dialog.eat-dialog .eat-head h2{color:#6B4A35!important}
+dialog.eat-dialog .eat-head #eatDialogCount{color:#8A7260!important}
+dialog.eat-dialog .eat-body{color:#5B4636!important}
+#toast{background:linear-gradient(180deg,#FFFDF2,#FFF0C0)!important;color:#8A4A00!important;border:2px solid #FFD47A!important;border-radius:999px!important;box-shadow:0 4px 0 #F0C55E,0 8px 18px rgba(120,90,30,.25)!important;font-weight:800;padding:6px 16px!important}
+
+/* 고/스톱 · 총통 · 흔들기 · 9월 · 쓰리뻑 공통 내부 */
+.popup-scores>div{background:#FFFFFFB8!important;color:#7E6754!important;border:2px dashed #FFDFA6!important;border-radius:18px!important}
+.popup-scores strong,#stopCoin{color:#E8743B!important;text-shadow:none!important}
+.stop-summary{background:#F3FBF7!important;border:2px dashed #BFE6D0!important;border-radius:20px!important}
+.stop-summary h3{color:#2F7A5E!important}
+#stopFormula{color:#6B5A44!important}
+#stopLimit,#goDoubleInfo,#fourInfo,#shakeInfo{color:#8A7260!important}
+#goDialog [value="go"],#goDialog [value="stop"]{font-size:clamp(20px,3cqw,30px)!important}
+#goDialog form,#fourDialog form{background:none!important}
+#goDialog #goCountLabel{color:#E8743B!important}
+#threePpeokDialog h2{color:#6B4A35!important}
+#threePpeokDialog #threePpeokScore{color:#FF8A4C!important;text-shadow:0 2px 0 #fff!important}
+#shakeDialog form,#septemberDialog form,#cupEditDialog form,#cupMoveDialog form{display:flex!important;justify-content:center!important;gap:10px!important}
+:is(#septemberDialog,#cupEditDialog,#cupMoveDialog) form [value=double]{margin-left:0!important;background:linear-gradient(180deg,#E3D6FF,#A98DEB)!important;color:#fff!important;border-color:#fff!important}
+:is(#shakeDialog,#septemberDialog,#fourDialog,#goDialog,#threePpeokDialog,#cupEditDialog,#cupMoveDialog) p{margin:6px 0!important;line-height:1.35!important}
+
+/* 대국 설정 / 설정 */
+#matchSetup .ai-trigger,#matchSetup .ai-menu{background:linear-gradient(180deg,#FFFFFF,#F0FBF6)!important;border:2px solid #BFE6D0!important;border-radius:18px!important;color:#5B4636!important;box-shadow:0 3px 0 #CFEADB!important}
+#matchSetup .ai-trigger-copy strong,#matchSetup .ai-option-copy strong{color:#4E3A2A!important}
+#matchSetup .ai-trigger-copy small,#matchSetup .ai-option-copy small{color:#8A7260!important}
+#matchSetup .ai-trigger-caret{color:#E8743B!important}
+#matchSetup .ai-option{background:#FFFDF6!important;border:1.5px solid #FFE3B0!important;border-radius:14px!important;color:#5B4636!important}
+#matchSetup .ai-option[aria-selected="true"]{background:#FFF3C4!important;border-color:#FFC969!important;box-shadow:0 0 0 2px #FFE08A!important}
+#matchSetup .setup-label{color:#6B4A35!important}
+#matchSetup .stake-chip,#matchSetup .series-chip{background:linear-gradient(180deg,#FFFFFF,#EDF9F3)!important;border:2px solid #CFEADB!important;border-radius:999px!important;color:#4E7A62!important;box-shadow:0 3px 0 #B9E0CD!important;font-weight:900!important}
+#matchSetup .stake-chip[aria-pressed="true"],#matchSetup .series-chip[aria-pressed="true"]{background:linear-gradient(180deg,#FFE69A,#FFB05E)!important;border-color:#fff!important;color:#5B2E00!important;box-shadow:0 3px 0 #E3923F!important}
+#matchSetup #matchCancel{background:linear-gradient(180deg,#F2F5F7,#DFE6EA)!important;color:#5B6770!important;box-shadow:0 4px 0 #BCC8CF!important}
+#settingsDialog .speed-options legend{color:#6B4A35!important}
+#settingsDialog .speed-options label{--speed-idle:linear-gradient(120deg,#FFFFFF,#EFFAF5);--speed-active:linear-gradient(120deg,#FFF3C4,#FFE08A);--speed-edge:#FFD98A;--speed-accent:#FFB05E;--speed-glow:#FFD98A;background:linear-gradient(120deg,#FFFFFF,#EFFAF5)!important;border:2px solid #CFEADB!important;border-radius:20px!important;color:#5B4636!important}
+#settingsDialog .speed-options label:has(input:checked){background:linear-gradient(120deg,#FFF7D8,#FFE8A8)!important;border-color:#FFC969!important;box-shadow:0 3px 0 #F0C66B!important}
+#settingsDialog .speed-options strong{color:#4E3A2A!important}
+#settingsDialog .speed-options small{color:#8A7260!important}
+#settingsDialog .hs-voice-toggle{background:linear-gradient(120deg,#F1ECFF,#E7DEFF)!important;border:2px solid #CDB8FF!important;border-radius:20px!important}
+#settingsDialog .hs-voice-toggle strong{color:#5B3F99!important}
+#settingsDialog .hs-voice-toggle small{color:#8575B0!important}
+#settingsDialog .hs-toggle-track{background:#D8CEF5!important;border-color:#B6A0EA!important}
+#settingsDialog .hs-voice-toggle input:checked+.hs-toggle-track{background:linear-gradient(120deg,#B79BFF,#8F6AE8)!important;box-shadow:0 0 0 2px #E6D9FF!important}
+#accountDialog input{background:#fff!important;color:#5B4636!important;border:2px solid #FFD98A!important;border-radius:999px!important;padding:8px 16px!important}
+
+/* ============================================================
+   게임 결과 팝업 — 크림·민트·골드·코랄 캐주얼 리디자인
+   ============================================================ */
+#resultDialog,#resultDialog.win,#resultDialog.loss,#resultDialog.void{
+  width:min(980px,calc(100vw - 14px))!important;max-width:calc(100vw - 14px)!important;max-height:calc(100dvh - 12px)!important;
+  padding:clamp(10px,2cqh,24px) clamp(12px,2.4cqw,30px)!important;overflow:auto!important;box-sizing:border-box;border-radius:32px!important;
+  background:linear-gradient(170deg,#FFFDF7 0%,#FFF4DE 58%,#FFEFD6 100%)!important;border:4px solid #FFD98A!important;
+  box-shadow:0 20px 54px rgba(130,90,60,.35),inset 0 3px 0 #fff!important;color:#5B4636!important;
+}
+#resultDialog.win{background:linear-gradient(170deg,#FFFEF4 0%,#F3FBEC 52%,#E6F8EE 100%)!important;border-color:#FFD27A!important}
+#resultDialog.loss{background:linear-gradient(170deg,#FFF9F4 0%,#FFEDE4 55%,#FFE3EA 100%)!important;border-color:#FFC2B0!important}
+#resultDialog.void{background:linear-gradient(170deg,#FBFAFF 0%,#F0ECFF 60%,#E9F4FF 100%)!important;border-color:#CDB8FF!important}
+#resultDialog #resultFit{min-width:0;line-height:1.3}
+#resultDialog .result-heading{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,24px);margin:0 0 clamp(4px,1cqh,10px);position:relative}
+#resultDialog .result-heading::before,#resultDialog .result-heading::after{content:"✦";font-size:clamp(16px,3cqh,32px);color:#FFD25E;text-shadow:0 2px 0 #fff;animation:v301-star 1.8s ease-in-out infinite}
+#resultDialog .result-heading::after{animation-delay:.9s}
+@keyframes v301-star{0%,100%{transform:scale(1) rotate(0deg);opacity:.9}50%{transform:scale(1.25) rotate(18deg);opacity:1}}
+#resultDialog #resultTitle,#resultDialog.win .result-heading #resultTitle,#resultDialog.loss #resultTitle{
+  margin:0!important;position:relative;z-index:2;white-space:nowrap!important;display:inline-block;
+  padding:2px clamp(16px,2.6cqw,34px) 4px!important;border-radius:999px!important;
+  font-size:clamp(20px,4.4cqh,42px)!important;font-weight:900!important;letter-spacing:-.03em;
+  background:linear-gradient(180deg,#FFE59A,#FFC969)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:0 2px 0 #D98A3E,0 3px 4px rgba(160,90,30,.25)!important;box-shadow:0 4px 0 #E9A94A,inset 0 2px 0 rgba(255,255,255,.6);
+}
+#resultDialog.loss #resultTitle{background:linear-gradient(180deg,#FFC7D3,#FF94AC)!important;text-shadow:0 2px 0 #C9657F!important;box-shadow:0 4px 0 #E07C96!important}
+#resultDialog.void #resultTitle{background:linear-gradient(180deg,#E3D6FF,#B79BFF)!important;text-shadow:0 2px 0 #7E62C9!important;box-shadow:0 4px 0 #9173D8!important}
+#resultDialog .title-celebrate span{filter:drop-shadow(0 2px 3px rgba(120,80,40,.3))!important}
+#resultDialog .result-values{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.3fr)!important;gap:clamp(5px,1.2cqw,12px)!important}
+#resultDialog .result-values>div,#resultDialog.loss .result-values>div,#resultDialog #resultLevel{
+  position:relative;overflow:hidden;min-width:0;padding:clamp(5px,1.3cqh,12px) 6px!important;border-radius:22px!important;
+  background:#FFFFFFB8!important;border:2.5px dashed #FFE0A8!important;box-shadow:0 3px 0 #FFF0D2!important;color:#8A7260!important;
+}
+#resultDialog #resultLevel{background:#F4EEFFC0!important;border-color:#D9C8FF!important;box-shadow:0 3px 0 #E6DBFF!important}
+#resultDialog.loss #resultLevel{background:#FFE9EEB8!important;border-color:#FFC7D3!important;box-shadow:0 3px 0 #FFDCE4!important}
+#resultDialog .result-values span{font-size:clamp(11px,1.5cqh,18px)!important;color:#8A7260!important;font-weight:800!important;white-space:normal}
+#resultDialog .result-values strong{font-size:clamp(24px,5.6cqh,54px)!important;line-height:1.1!important;font-weight:900!important;letter-spacing:-.03em!important;text-shadow:none!important;overflow-wrap:anywhere}
+#resultDialog #resultPoints{color:#FF7E4D!important}
+#resultDialog #resultCoins{color:#22A385!important}
+#resultDialog #resultLevelPoints{color:#8763DE!important;font-size:clamp(20px,4.6cqh,44px)!important}
+#resultDialog #resultLevelLabel{color:#7E62C9!important;font-size:clamp(13px,2.4cqh,24px)!important;text-shadow:none!important;font-weight:900!important}
+#resultDialog.win .result-values strong{animation:none!important}
+#resultDialog.win .result-values div::after{display:none!important}
+#resultDialog #resultDetail,#resultDialog #resultRoom{
+  display:block;margin:clamp(4px,1cqh,9px) auto 0!important;padding:3px 14px!important;border-radius:999px!important;width:max-content;max-width:100%;box-sizing:border-box;
+  background:#FFE8DC!important;color:#C2562E!important;font-size:clamp(12px,1.7cqh,19px)!important;font-weight:900!important;line-height:1.3!important;border:0!important;
+}
+#resultDialog.loss #resultDetail{color:#C04364!important;background:#FFE1E8!important}
+#resultDialog #resultRoom[hidden],#resultDialog #resultAchievement[hidden],#resultDialog #resultStreak[hidden]{display:none!important}
+#resultDialog #resultAchievement{margin:4px 0!important;padding:3px 12px!important;border-radius:999px!important;background:#FFF3C4!important;color:#8A5A20!important;font-size:clamp(11px,1.5cqh,16px)!important;border:0!important}
+#resultDialog #resultStreak{display:flex!important;justify-content:center;gap:12px;min-height:0!important;margin:5px 0 0!important;padding:5px 10px!important;border-radius:20px!important;border:2px solid #FFE08A!important;background:linear-gradient(115deg,#FFF7D8,#FFEFC0)!important}
+#resultDialog #resultStreak .streak-current,#resultDialog #resultStreak .streak-bonus{color:#8A5A20!important}
+#resultDialog #resultSettlements{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(6px,1.4cqw,14px)!important;margin-top:clamp(5px,1.2cqh,10px)!important}
+#resultDialog .settlement,#resultDialog.loss .settlement{
+  margin:0!important;padding:clamp(5px,1.2cqh,10px) clamp(8px,1.2cqw,14px)!important;min-width:0;border-radius:20px!important;
+  background:#FFFFFF9C!important;border:2px solid #FFF0D2!important;box-shadow:none!important;
+}
+#resultDialog .settlement h3,#resultDialog.loss .settlement h3{font-size:clamp(12px,1.7cqh,18px)!important;margin:0 0 3px!important;color:#7A5A3C!important;font-weight:900!important}
+#resultDialog .settlement dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1px 8px;font-size:clamp(10px,1.35cqh,15px)!important;line-height:1.3!important;margin:0!important}
+#resultDialog .settlement dt{color:#96806D!important}
+#resultDialog .settlement dd{color:#5B4636!important;font-weight:800!important;text-align:right;margin:0}
+#resultDialog .settlement .result-total,#resultDialog .settlement .settlement-sum{font-size:clamp(12px,1.7cqh,19px)!important;font-weight:900!important;color:#E8743B!important;border-top:0!important;padding-top:2px!important}
+#resultDialog .settlement .settlement-sum.loss-line,#resultDialog .settlement .loss-line{color:#D4506E!important}
+#resultDialog .settlement .balance-line{font-size:clamp(14px,2cqh,23px)!important;color:#1E8E74!important;font-weight:900!important;padding-top:2px!important}
+#resultDialog form{display:flex!important;justify-content:center!important;gap:10px!important;margin:clamp(6px,1.4cqh,14px) 0 0!important;position:static!important}
+#resultDialog form button{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:8px;flex:0 1 auto!important;max-width:320px!important;
+  padding:clamp(6px,1.4cqh,12px) clamp(20px,3cqw,40px)!important;min-height:clamp(42px,7.4cqh,60px)!important;border-radius:999px!important;
+  font-size:clamp(16px,2.4cqh,24px)!important;font-weight:900!important;letter-spacing:-.02em;
+}
+#resultDialog #resultNext{
+  background:linear-gradient(180deg,#FFE59A,#FF9E6A)!important;color:#5B2E00!important;border:3px solid #fff!important;
+  box-shadow:0 5px 0 #DE7E45,0 8px 18px rgba(230,130,60,.32)!important;animation:v301-btn-bounce 1.1s ease-in-out infinite;
+}
+#resultDialog #resultNext::before{content:"👉";font-size:1.1em;line-height:1;animation:v301-finger 0.7s ease-in-out infinite}
+#resultDialog #resultExit{background:linear-gradient(180deg,#EDFDF5,#CFF2E3)!important;color:#2F6B58!important;border:3px solid #fff!important;box-shadow:0 5px 0 #A6DBC6!important}
+#resultDialog #resultExit::before{content:"✅";font-size:1em}
+@keyframes v301-btn-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes v301-finger{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(4px) rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){#resultDialog #resultNext,#resultDialog #resultNext::before,#resultDialog .result-heading::before,#resultDialog .result-heading::after{animation:none}}
+
+/* ============================================================
+   게임 방법 · 연승 안내 · 캐릭터 선택 — 간단 핵심 칩
+   ============================================================ */
+#rulesDialog{width:min(860px,calc(100vw - 14px))!important;max-width:calc(100vw - 14px)!important;max-height:calc(100dvh - 14px)!important;overflow:auto!important;padding:clamp(12px,2.4cqh,26px) clamp(14px,2.4cqw,30px)!important;border:3px solid #FFD98A!important;border-radius:30px!important;background:linear-gradient(180deg,#FFFDF6,#FFF5E0)!important;box-shadow:0 18px 46px rgba(130,90,70,.32)!important}
+#rulesDialog h2{color:#E8743B!important;text-align:center;margin:0 0 clamp(6px,1.6cqh,16px)!important;font-size:clamp(20px,3.6cqh,34px)!important}
+#rulesDialog .v301-rules{margin:0}
+#rulesDialog .v301-rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,1.2cqh,12px)}
+#rulesDialog .v301-rule{display:flex;flex-direction:column;gap:2px;padding:clamp(6px,1.5cqh,14px) clamp(10px,1.4cqw,18px);border-radius:20px;border:2.5px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.06);text-align:left}
+#rulesDialog .v301-rule b{font-size:clamp(13px,2.1cqh,20px);font-weight:900;color:#5B4636}
+#rulesDialog .v301-rule span{font-size:clamp(11px,1.7cqh,16px);font-weight:800;color:#7A6450;line-height:1.3}
+#rulesDialog .v301-rule.mint{background:linear-gradient(160deg,#E6FBF2,#CFF4E4)}
+#rulesDialog .v301-rule.sky{background:linear-gradient(160deg,#E6F5FF,#CDE9FF)}
+#rulesDialog .v301-rule.lemon{background:linear-gradient(160deg,#FFFAE0,#FFF1B8)}
+#rulesDialog .v301-rule.lav{background:linear-gradient(160deg,#F1ECFF,#E0D6FF)}
+#rulesDialog .v301-rule.peach{background:linear-gradient(160deg,#FFF0E6,#FFE1CC)}
+#rulesDialog .v301-rule.pink{background:linear-gradient(160deg,#FFEBF2,#FFD6E4)}
+#rulesDialog footer{margin-top:clamp(6px,1.6cqh,14px)!important;display:flex!important;align-items:center;justify-content:space-between!important;gap:10px}
+#rulesDialog footer .rights{color:#B09A86!important;font-size:12px!important;background:none!important;border:0!important;padding:0!important;text-decoration:underline}
+#rulesDialog footer button{min-width:0!important;padding:6px 22px!important;min-height:38px!important;font-size:clamp(13px,1.9cqh,17px)!important}
+#rulesDialog #streakGuideButton{display:none!important}
+@media (max-height:480px){#rulesDialog .v301-rule span{font-size:11px}#rulesDialog .v301-rule b{font-size:13px}#rulesDialog .v301-rule{padding:4px 10px}}
+
+#streakGuide[open]{display:block!important;height:fit-content!important;width:min(760px,calc(100vw - 14px))!important;max-width:calc(100vw - 14px)!important;max-height:calc(100dvh - 14px)!important;overflow:auto!important;padding:clamp(12px,2.4cqh,24px) clamp(12px,2.4cqw,26px)!important;border:3px solid #CDB8FF!important;border-radius:30px!important;background:linear-gradient(180deg,#FDFCFF,#F3EEFF)!important}
+#streakGuide{width:min(760px,calc(100vw - 14px))!important;max-width:calc(100vw - 14px)!important;max-height:calc(100dvh - 14px)!important;overflow:auto!important;padding:clamp(12px,2.4cqh,24px) clamp(12px,2.4cqw,26px)!important;border:3px solid #CDB8FF!important;border-radius:30px!important;background:linear-gradient(180deg,#FDFCFF,#F3EEFF)!important;box-shadow:0 18px 46px rgba(100,80,160,.3)!important}
+#streakGuide::backdrop{background:rgba(70,60,110,.36)!important}
+#streakGuide .streak-close{display:grid!important;place-items:center;position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%!important;padding:0!important;min-height:0!important;font-size:18px!important;background:#fff!important;color:#7E62C9!important;box-shadow:0 3px 0 #D9C8FF!important;border:2px solid #E6DBFF!important}
+#streakGuide .streak-scroll{display:block!important;flex:none!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important}
+#streakGuide .streak-hero{display:block!important;text-align:center;margin:0 0 clamp(6px,1.6cqh,14px)!important;padding:0!important;background:none!important;aspect-ratio:auto!important;height:auto!important;overflow:visible!important}
+#streakGuide .streak-hero::after{display:none!important}
+#streakGuide .streak-title{display:block!important;position:static!important;width:auto!important;height:auto!important;clip-path:none!important;overflow:visible!important;white-space:normal!important;font-size:clamp(18px,3.6cqh,30px)!important;color:#7E62C9!important;font-weight:900!important;margin:0!important;font-family:system-ui,sans-serif!important;letter-spacing:-.02em}
+#streakGuide .v301-sub{margin:2px 0 0;font-size:clamp(11px,1.7cqh,15px);color:#8A7BB5!important;font-weight:800}
+#streakGuide .v301-streak-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1.4cqw,14px)}
+#streakGuide .v301-streak-card{display:block!important;width:auto!important;height:auto!important;min-height:0!important;padding:clamp(6px,1.5cqh,14px);border-radius:22px;border:2.5px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+#streakGuide .v301-streak-card.mint{background:linear-gradient(160deg,#E6FBF2,#CFF4E4)}
+#streakGuide .v301-streak-card.lemon{background:linear-gradient(160deg,#FFFAE0,#FFF1B8)}
+#streakGuide .v301-streak-card h3{display:block!important;margin:0 0 5px;font-size:clamp(13px,2.1cqh,19px);color:#5B4636;font-weight:900;white-space:nowrap;text-align:left}
+#streakGuide .v301-chips{display:flex;flex-wrap:wrap;gap:4px}
+#streakGuide .v301-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:#fff;border:1.5px solid #E6F0EA;font-size:clamp(10px,1.5cqh,14px);line-height:1.3}
+#streakGuide .v301-chip b{color:#4E7A62;font-weight:900}
+#streakGuide .v301-chip i{font-style:normal;color:#E8743B;font-weight:900}
+#streakGuide .v301-chip.major{background:#FFF3C4;border-color:#FFD98A}
+#streakGuide .v301-tip{margin:clamp(4px,1.2cqh,10px) 0 0!important;font-size:clamp(10px,1.5cqh,14px);color:#8A7BB5!important;font-weight:800;text-align:center}
+@media (max-height:480px){#streakGuide .v301-streak-cols{grid-template-columns:1fr 1fr}#streakGuide .v301-chip{font-size:10px;padding:1px 6px}}
+
+/* 캐릭터 선택 화면 */
+.char-select{background:radial-gradient(circle at 30% 14%,#FFF9EE 0%,#DFF7EC 50%,#C4F0DA 100%)!important;backdrop-filter:none!important;color:#5B4636!important}
+.char-shell{background:linear-gradient(170deg,#FFFDF6,#FFF3DF)!important;border:3px solid #FFD98A!important;border-radius:28px!important;box-shadow:0 18px 46px rgba(130,90,70,.3)!important}
+.char-head .eyebrow{color:#D98A3C!important}
+.char-head h2{color:#6B4A35!important;font-family:system-ui,sans-serif!important;font-weight:900!important}
+.char-head p{color:#8A7260!important}
+.char-steps .step{padding:3px 12px;border-radius:999px!important;border:2px solid #D9EDE3!important;background:#fff!important;color:#8A7260!important;font-weight:900!important}
+.char-steps .step.on{background:linear-gradient(180deg,#FFE69A,#FFB05E)!important;color:#5B2E00!important;border-color:#fff!important;box-shadow:0 3px 0 #E3923F!important}
+.char-card{background:#FFFFFF!important;border:2.5px solid #FFE6BC!important;border-radius:20px!important;color:#5B4636!important;box-shadow:0 3px 0 #F7E4C2!important}
+.char-card b{color:#5B4636!important}
+.char-card small{color:#8A7260!important}
+.char-card:hover{border-color:#FFC969!important;transform:translateY(-3px)}
+.char-card.selected{border-color:#FFB45E!important;box-shadow:0 0 0 3px #FFE0A8,0 8px 18px rgba(240,150,90,.3)!important;transform:translateY(-3px)}
+.char-card .pick-badge{background:#FFB45E!important;color:#fff!important}
+.char-card.random{background:linear-gradient(160deg,#F1ECFF,#DFF1FF)!important;border-color:#CDB8FF!important}
+.char-preview{color:#7E6754!important}
+.char-preview b{color:#E8743B!important}
+.char-preview img{border:3px solid #fff!important;box-shadow:0 0 0 2px #FFD27A!important}
+.char-buttons #charVoiceBtn{background:linear-gradient(180deg,#E6F5FF,#C7E9FF)!important;color:#2C5E86!important}
+.char-buttons #charCancel,.char-buttons #charBack{background:linear-gradient(180deg,#F4F6F8,#E2E8EC)!important;color:#5B6770!important}
+.char-buttons #charNext{background:linear-gradient(180deg,#FFE69A,#FFB05E)!important;color:#5B2E00!important}
+.char-buttons button{border-radius:999px!important;font-weight:900!important}
+
+/* ---------- 짧은 가로 화면(폰 가로) 팝업 컴팩트 ---------- */
+@media (max-height:480px){
+  dialog{padding:10px 14px!important;border-radius:24px!important}
+  dialog h2{font-size:17px!important;margin:0 0 2px!important}
+  .choice-timer{margin:2px auto 0!important;padding:2px 10px!important}
+  #goDialog form button,#fourDialog form button,#threePpeokDialog form button,#shakeDialog form button,#septemberDialog form button,#cupEditDialog form button,#cupMoveDialog form button{min-height:36px!important;font-size:clamp(15px,4.6vmin,20px)!important;padding:4px 10px!important}
+  #goDialog .popup-scores>div{padding:3px 4px!important}
+  #goDialog .stop-summary{padding:3px 8px!important;margin:2px 0!important}
+  #goDialog #stopFormula{margin:1px 0 2px!important;font-size:12px!important}
+  #goDialog #stopCoin{font-size:20px!important}
+  #goDialog #goCountLabel{font-size:13px!important;margin:0!important}
+  dialog p:empty{display:none!important}
+  #goDialog form{gap:5px!important}
+  #goDialog #goDoubleButton{min-height:32px!important;font-size:15px!important}
+  #settingsDialog{padding:10px 14px!important}
+  #settingsDialog #settingsTitle{font-size:17px!important;margin:0 0 4px!important}
+  #settingsDialog .speed-options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:2px 0 4px!important}
+  #settingsDialog .speed-options legend{grid-column:1/-1;margin:0 0 1px!important;font-size:13px!important}
+  #settingsDialog .speed-options label{padding:5px 8px!important;gap:1px 6px!important;border-radius:14px!important}
+  #settingsDialog .speed-options strong{font-size:13px!important}
+  #settingsDialog .speed-options small{font-size:10px!important}
+  #settingsDialog .speed-options label:has(input:checked)::after{width:18px!important;height:18px!important;font-size:12px!important}
+  #settingsDialog p.sub{display:none!important}
+  #settingsDialog .hs-voice-toggle{margin:4px 0 5px!important;padding:5px 10px!important}
+  #settingsDialog .hs-voice-toggle small{display:none!important}
+  #settingsDialog form{margin-top:4px!important}
+  #settingsDialog form button{min-height:34px!important;font-size:15px!important;padding:4px 18px!important}
 }
 
 </style></head><body><div id="gameViewport">
 
+<div id="rotateOverlay" role="dialog" aria-label="화면을 가로로 돌려 주세요">
+<div class="rotate-card">
+<svg class="rotate-phone" viewBox="0 0 120 120" aria-hidden="true">
+<rect x="44" y="18" width="32" height="62" rx="8" fill="#FFF9EE" stroke="#F2A93B" stroke-width="5"/>
+<rect x="50" y="27" width="20" height="42" rx="4" fill="#DFF7EC"/>
+<text x="60" y="54" font-size="15" text-anchor="middle">🔄</text>
+<path d="M22 48a42 42 0 0 1 62-22" fill="none" stroke="#FF8A7A" stroke-width="6" stroke-linecap="round"/>
+<path d="M82 12l6 18-18-3z" fill="#FF8A7A"/>
+<path d="M98 74a42 42 0 0 1-62 22" fill="none" stroke="#2FB894" stroke-width="6" stroke-linecap="round"/>
+<path d="M38 108l-6-18 18 3z" fill="#2FB894"/>
+</svg>
+<strong>화면을 가로로 돌려 주세요!</strong>
+<small>가로 화면에 딱 맞춘 게임이에요 🎴</small>
+</div>
+<div class="rotate-deco" aria-hidden="true">🌸 ✨ 🍀 ✨ 🌸</div>
+</div>
+
 <div id="gameStage"><main>
 <div class="table">
 <div class="top-band">
-<header id="gameInfo"><div><span class="version">v3.0.00 · 체험판</span><h1>히든맞고</h1></div></header>
+<header id="gameInfo"><div><span class="version">v3.0.01 · 체험판</span><h1>히든맞고</h1></div></header>
 <div id="cpuProfile" class="player-profile" aria-label="상대 계정">
 <span class="avatar char-avatar" id="cpuAvatar" role="img" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-06-marcus.webp"></span>
 <div class="who"><strong id="cpuCharName" class="char-name">마커스</strong><small id="cpuCharRole" class="char-role">흑인 · 남 · 카리스마</small></div>
+<div id="cpuChips" class="profile-chips" aria-live="polite"></div>
 <span id="cpuBank" class="bank"><span class="bank-label">보유 코인</span><strong></strong></span>
 <div class="level-progress"><div class="level-line"><span id="cpuLevel" class="level-number">Lv. 1</span><span id="cpuLevelPoints" class="level-points">0 / 1,000</span></div><progress id="cpuLevelMeter" class="level-meter" value="0" max="1000" aria-label="상대 레벨 승점"></progress></div>
 <div class="records"><span id="cpuRecord" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span><span id="cpuVersus" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span><span id="cpuStreakRecord" class="streak-record" aria-live="polite"></span></div>
@@ -5043,10 +5308,10 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <div id="youScoreBadge" class="portrait-score" aria-label="내 실시간 점수"><i id="youGoBadge" class="go-count-badge" title="현재 고 횟수" hidden></i><span>내</span><b>0점</b><i id="youPpeokCountBadge" class="ppeok-count" title="이번 판 누적 뻑 횟수" hidden></i></div>
 <div id="cpuEat" class="capture" aria-label="상대가 먹은 패"></div>
 <section class="shared" aria-label="공동 구역">
-<div class="board-with-special"><div id="drawPile" aria-label="뒤집을 바닥패 더미"><div id="drawPileCards" aria-hidden="true"></div><span id="deckCount"></span></div><div id="openingOrder" hidden><div class="opening-head"><h2 id="openingTitle">선공 결정</h2><p class="opening-line2">높은 패를 뽑으면 선공</p><p class="opening-line3">덮인 패 12장에서</p></div><p id="openingOrderStatus" role="status">한 장을 고르세요.</p><div id="openingCards" aria-label="선공을 정하는 카드 12장"></div></div><div id="board" class="row board" aria-label="바닥패"></div><div id="boardGuidance"><div class="guidance-box"><div id="phase" aria-live="polite"></div>
-<div id="specialPickGuide" hidden><strong role="status">스페셜 히든패 3피 · 상대가 먹은 패를 눌러 한 장을 가져오세요.</strong> <span id="specialPickSeconds" role="timer" aria-live="off"></span></div>
-<div id="doubleRound" class="double-round" hidden>이번 판 승리 정산 ×2</div><p id="status" class="status" role="status"></p>
-<aside id="capturePrompt" class="capture-prompt" hidden role="status" aria-atomic="true"><strong>먹을 패를 선택해 주세요</strong><span id="captureOptions"></span><small><b id="captureSeconds" class="capture-seconds" role="timer" aria-live="off">7초</b> 안에 테두리가 빛나는 두 장 중 한 장을 누르세요.</small></aside></div></div></div>
+<div class="board-with-special"><div id="drawPile" aria-label="뒤집을 바닥패 더미"><div id="drawPileCards" aria-hidden="true"></div></div><div id="openingOrder" hidden><div class="opening-head"><h2 id="openingTitle">선공 결정</h2><p class="opening-line2">높은 패를 뽑으면 선공</p><p class="opening-line3">덮인 패 12장에서</p></div><p id="openingOrderStatus" role="status">한 장을 고르세요.</p><div id="openingCards" aria-label="선공을 정하는 카드 12장"></div></div><div id="board" class="row board" aria-label="바닥패"></div><div id="boardGuidance"><div class="guidance-box"><div id="phase" aria-live="polite"></div>
+<div id="specialPickGuide" hidden class="alarm-wrap"><strong role="status">가져올 패 선택</strong><span id="specialPickSeconds" role="timer" aria-live="off"></span></div>
+<div id="doubleRound" class="double-round" hidden>승리 정산 ×2</div><p id="status" class="status" role="status"></p></div></div>
+<div id="promptSlot"><aside id="capturePrompt" class="capture-prompt alarm-wrap" hidden role="status" aria-atomic="true"><span class="alarm-clock" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="13" cy="15" r="6.5" fill="#FFD24A" stroke="#F2A93B" stroke-width="2.5"/><circle cx="51" cy="15" r="6.5" fill="#FFD24A" stroke="#F2A93B" stroke-width="2.5"/><path d="M17 54l-5 6M47 54l5 6" stroke="#F08A7A" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="35" r="22" fill="#FFF9EE" stroke="#FF8A7A" stroke-width="5"/><circle cx="32" cy="35" r="16.5" fill="#FFF3C4" stroke="#FFE08A" stroke-width="2"/><path d="M32 24v11l8 5" fill="none" stroke="#FF4B3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="35" r="2.6" fill="#FF4B3E"/></svg></span><strong>먹을 패를 고르세요</strong><span id="captureOptions"></span><b id="captureSeconds" class="capture-seconds" role="timer" aria-live="off">7초</b></aside></div></div>
 </section>
 <div id="youEat" class="capture" aria-label="내가 먹은 패"></div>
 </div>
@@ -5057,6 +5322,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <div id="youProfile" class="player-profile" aria-label="내 계정">
 <span class="avatar char-avatar" id="youAvatar" role="img" aria-label="내 캐릭터"><img id="youAvatarImg" alt="" src="./assets/v0.2.0/chars/char-01-nari.webp"></span>
 <div class="who"><button id="account" class="control" type="button"></button><small id="youCharName" class="char-name"></small></div>
+<div id="youChips" class="profile-chips" aria-live="polite"></div>
 <span id="wallet" class="bank" aria-live="polite"><span class="bank-label">보유 코인</span><strong></strong></span>
 <div class="level-progress"><div class="level-line"><span id="youLevel" class="level-number">Lv. 1</span><span id="youLevelPoints" class="level-points">0 / 1,000</span></div><progress id="youLevelMeter" class="level-meter" value="0" max="1000" aria-label="내 레벨 승점"></progress></div>
 <div class="records"><span id="record" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span><span id="versus" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span><span id="streakRecord" class="streak-record" aria-live="polite"></span></div>
@@ -5068,8 +5334,10 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <button class="control" id="scan" type="button">스캔</button>
 <button class="control" id="hide" type="button">히든</button>
 <button class="control gold" id="start" type="button">한 판 시작</button>
+<button class="control" id="sound" type="button" aria-pressed="true">소리 켜짐</button>
+<button class="control" id="settingsButton" type="button">설정</button>
 </div>
-<div class="info-actions"><button class="control" id="sound" type="button" aria-pressed="true">소리 켜짐</button><button class="control" id="rulesButton" type="button">게임 방법</button><button class="control" id="characterButton" type="button">캐릭터</button><button class="control" id="settingsButton" type="button">설정</button><button class="control" id="fullscreenButton" type="button" aria-pressed="false">전체 화면</button></div>
+<div class="info-actions"><button class="control" id="rulesButton" type="button" aria-label="게임 방법">게임 방법</button><button class="control" id="characterButton" type="button" aria-label="캐릭터">캐릭터</button><button class="control" id="fullscreenButton" type="button" aria-pressed="false" aria-label="전체 화면">전체 화면</button></div>
 <div id="youLine" class="line scores"><div class="score-stack"><strong id="youScore"></strong><span id="youPpeokCount" class="ppeok-count" title="이번 판 누적 뻑 횟수. 쓰리뻑은 첫 세 차례 연속일 때만 적용." hidden></span></div><span id="round" class="sub"></span></div>
 </footer>
 
@@ -5085,7 +5353,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <div id="charSelect" class="char-select" hidden>
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v3.0.00 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v3.0.01 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -5104,16 +5372,15 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 
 <dialog id="rulesDialog" aria-labelledby="rulesTitle">
 <h2 id="rulesTitle">게임 방법</h2>
-<div class="hidden-guide-rules">
-<section class="guide-hidden"><h3>히든 | 내 패 숨기기</h3><ul><li>두 번째 내 차례부터 한 판에 <strong>딱 한 번만</strong> 쓸 수 있어요</li><li>히든 버튼을 누르면 상대방 몰래 먹거나 버리고 뒤집은 패까지 상대방에게 보이지 않아요</li><li>다음 상대가 먹거나 버리면 히든 결과가 공개돼요</li><li>사용할지 말지는 선택사항이에요</li></ul></section>
-<section class="guide-scan"><h3>스캔 | 상대 히든 찾기</h3><ul><li>상대 히든이 공개되기 전, 스캔을 누르고 의심되는 바닥패나 빈자리를 선택하세요</li><li>성공하면 <strong style="color:#adf9b8">상대 피 1장</strong>을 뺏어오고 실패하면 <strong style="color:#ffb3b9">내 피 1장</strong>을 뺏기게 돼요</li><li>사용할지 말지는 선택사항이에요</li></ul></section>
-<section class="guide-rainbow"><h3>무지개 히든패</h3><ul><li>랜덤으로 <strong>1~3피</strong>가 결정돼요</li><li>획득하면 상대 <strong>피 1장</strong>을 자동으로 뺏어와요</li></ul></section>
-<section class="guide-special"><h3>스페셜 히든패</h3><ul><li>기본 <strong>3피</strong>가 적용돼요</li><li>획득하면 상대방이 먹은 패들 중에 원하는 <strong class="guide-reward">1장</strong>을 뺏어올 수 있어요</li><li><strong>7초</strong>가 지나면 랜덤으로 <strong class="guide-reward">1장</strong>을 뺏어오게 돼요</li></ul></section>
-<section class="guide-september">
-<h3>9월 열끗 | 자유로운 용도 변경</h3>
-<ul><li>획득할 때 <strong>열끗(십짜리) 또는 쌍피</strong>로 선택해요.</li><li><strong>9월 열끗(국진)은 고정되지 않고, 점수가 나는 상황마다 제한 없이 열끗 ↔ 쌍피로 자유롭게 전환</strong>할 수 있어요. 몇 번이든 반복 가능!</li><li>내 차례에 9월 패를 누르거나 고/스톱 창의 <strong>9월 열끗 → 쌍피 전환 / 쌍피 → 9월 열끗 전환</strong> 버튼을 누르면 즉시 다시 계산돼요.</li></ul>
-</section>
-<section class="guide-ppeok"><h3>히든 뻑 회수 보상 · 히든 보너스 +1장</h3><ul><li>히든으로 성립한 특수 보너스에는 <strong>피 +1장</strong>이 더 붙어요!</li><li><strong>히든 자뻑</strong>(히든으로 싼 뻑을 내가 회수) <span class="guide-big">상대 피 3장</span> · 일반 자뻑은 상대 피 2장</li><li>히든 뻑을 상대가 회수하면 내 피 2장 · 일반 뻑을 상대가 회수하면 내 피 1장</li><li><strong>히든 따닥</strong> 2장 <small>(일반 1장)</small> · <strong>히든 쪽</strong> 2장 <small>(일반 1장)</small> · <strong>히든 판쓸(싹쓸이)</strong> 2장 <small>(일반 1장)</small></li><li><strong>히든 쪽쓸</strong>(쪽+쓸): <span class="guide-big">3장</span> = 쪽 1 + 쓸 1 + 히든 1 <small>(일반 쪽쓸 2장)</small></li><li>세 번째 연속 뻑(쓰리뻑)은 <strong>7점 즉시 승리</strong>예요</li></ul></section>
+<div class="hidden-guide-rules v301-rules">
+<div class="v301-rule-grid">
+<div class="v301-rule mint"><b>🔮 히든</b><span>내 패 숨기기 · 판당 1번</span></div>
+<div class="v301-rule sky"><b>🔎 스캔</b><span>상대 히든 찾기 · 성공 +피1 / 실패 -피1</span></div>
+<div class="v301-rule lemon"><b>🌈 무지개 히든패</b><span>1~3피 + 상대 피 1장</span></div>
+<div class="v301-rule lav"><b>✨ 스페셜 히든패</b><span>3피 + 상대 패 1장 뺏기</span></div>
+<div class="v301-rule peach"><b>🎴 9월 열끗</b><span>열끗 ↔ 쌍피 무제한 전환</span></div>
+<div class="v301-rule pink"><b>💥 히든 보너스</b><span>+피 1장 · 쓰리뻑 = 7점 즉시 승리</span></div>
+</div>
 </div>
 <button id="streakGuideButton" class="streak-guide-trigger" type="button" aria-label="연승 보너스 · 묻고 더블 도전">
 <span class="streak-click left" aria-hidden="true"><span class="click-word">클릭~</span><span class="point-icon"></span></span>
@@ -5125,29 +5392,19 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <dialog id="streakGuide" aria-labelledby="streakGuideTitle">
 <button type="button" class="streak-close" id="streakGuideClose" aria-label="연승 보너스 닫기">×</button>
 <div class="streak-scroll">
-  <header class="streak-hero"><h2 class="streak-title" id="streakGuideTitle">연승의 제왕 — 승리가 계속될수록 커지는 황금빛 보상!</h2></header>
-  <div class="streak-cards">
-    <section class="streak-card"><div class="reward-art coins" role="img" aria-label="황금 동전 더미"></div><div class="card-label"><b>일반판 연승</b><strong>×1</strong></div><div class="card-caption">차곡차곡 쌓이는 보상!</div></section>
-    <section class="streak-card double"><div class="reward-art chest" role="img" aria-label="금은보화가 가득한 보물상자"></div><div class="card-label"><b>묻고 더블 연승</b><strong>2~10</strong></div><div class="card-caption">짜릿한 도전! 매 연승 보상!</div></section>
+  <header class="streak-hero"><h2 class="streak-title" id="streakGuideTitle">🏆 연승 보너스</h2><p class="v301-sub">이길수록 보상이 쏠쏠해져요!</p></header>
+  <div class="v301-streak-cols">
+    <section class="v301-streak-card mint"><h3>🎈 일반판 연승</h3><div class="v301-chips" id="normalStreakRows"></div><p class="v301-tip">∞ 무제한 · 5연승마다 보너스</p></section>
+    <section class="v301-streak-card lemon"><h3>💰 묻고 더블</h3><div class="v301-chips" id="doubleStreakRows"></div><p class="v301-tip">2~10연승 · 최고 보상은 10연승!</p></section>
   </div>
-  <p class="stake-caption">점당 기본 판돈 10만 코인 기준</p>
-  <div class="reward-grid">
-    <section class="reward-column"><table class="reward-table" aria-label="일반판 연승 보상"><thead><tr><th scope="col">연승</th><th scope="col">일반판 보상</th></tr></thead><tbody id="normalStreakRows"></tbody></table>
-      <div class="reward-policy"><strong>∞ 무제한 도전!</strong><span>45연승 이후도 5연승마다 지급</span></div>
-    </section>
-    <section class="reward-column double"><table class="reward-table" aria-label="더블판 연승 보상"><thead><tr><th scope="col">연승</th><th scope="col">더블판 보상</th></tr></thead><tbody id="doubleStreakRows"></tbody></table>
-      <div class="reward-policy"><strong>10연승 최종 보상!</strong><span>11연승부터 추가 보상 없이 기록 유지</span></div>
-    </section>
-  </div>
-  <p class="streak-warning">※ 묻고 더블 선택 시 일반판 연승 초기화! 더블판 2연승 도전!</p>
-  <p class="streak-notes">한 판 승리당 +1연승 · 기본 판돈 기준 · 일반판과 더블판 별도 기록<br>더블판을 정산하고 일반판으로 돌아오면 일반판 1연승부터 도전합니다.</p>
+  <p class="v301-tip">점당 판돈 10만 코인 기준 · 더블 도전을 정산하면 일반 연승은 다시 1부터!</p>
 </div>
 </dialog>
 <dialog id="cupEditDialog" aria-labelledby="cupEditTitle"><h2 id="cupEditTitle">9월 열끗 용도 바꾸기</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="cupEditScore"></p><div id="cupEditCard" class="row"></div><form method="dialog"><button class="control" value="cancel" data-cup-cancel>그대로 두기</button><button class="control gold" value="double" data-cup-convert>9월 열끗 → 쌍피 전환</button></form></dialog>
 <dialog id="cupMoveDialog" aria-labelledby="cupMoveTitle"><h2 id="cupMoveTitle">9월 열끗을 쌍피로 옮길까요?</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="cupMoveScore"></p><div id="cupMoveCard" class="row"></div><form method="dialog"><button class="control" value="animal" data-cup-keep>열끗 유지</button><button class="control gold" value="double" data-cup-convert>쌍피로 전환</button></form></dialog>
 <dialog id="septemberDialog" aria-labelledby="septemberTitle"><h2 id="septemberTitle">9월 열끗 사용 선택</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p>이번 판에 이 패를 열끗 또는 피 두 장으로 계산할 수 있어요.</p><div id="septemberCard" class="row"></div><form method="dialog"><button class="control gold" value="animal">열끗으로 쓰기</button><button class="control" value="double">쌍피로 쓰기</button></form></dialog>
 <dialog id="shakeDialog" aria-labelledby="shakeTitle"><h2 id="shakeTitle">흔들기</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="shakeInfo"></p><div id="shakeCards" class="row"></div><form method="dialog"><button class="control gold" value="shake">흔들기</button><button class="control" value="pass">그냥 버리기</button></form></dialog>
-<dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle">설정</h2><fieldset class="speed-options"><legend>게임 속도</legend><label><input type="radio" name="gameSpeed" value="normal"> <strong>보통</strong><small>기본 진행</small></label><label><input type="radio" name="gameSpeed" value="fast"> <strong>빠르게</strong><small>일반 대기 약 30% 단축</small></label><label><input type="radio" name="gameSpeed" value="rapid"> <strong>초고속</strong><small>일반 대기 약 55% 단축</small></label></fieldset><p class="sub">음성 안내 중에도 진행되며 특수패 선택 시간은 그대로입니다.</p><label class="hs-voice-toggle" for="muteHiddenScan"><input type="checkbox" id="muteHiddenScan" role="switch" aria-checked="false"><span class="hs-toggle-track" aria-hidden="true"><i></i></span><span class="hs-toggle-copy"><strong>히든·스캔 안내 음성 끄기</strong><small>반복되는 히든·스캔 안내 멘트와 음성만 조용히 꺼져요</small></span></label><form method="dialog"><button class="control gold">닫기</button></form></dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle">설정</h2><fieldset class="speed-options"><legend>게임 속도</legend><label><input type="radio" name="gameSpeed" value="normal"> <strong>보통</strong><small>기본 진행</small></label><label><input type="radio" name="gameSpeed" value="fast"> <strong>빠르게</strong><small>일반 대기 약 30% 단축</small></label><label><input type="radio" name="gameSpeed" value="rapid"> <strong>초고속</strong><small>일반 대기 약 55% 단축</small></label></fieldset><p class="sub">음성 안내 중에도 게임은 계속 진행돼요!</p><label class="hs-voice-toggle" for="muteHiddenScan"><input type="checkbox" id="muteHiddenScan" role="switch" aria-checked="false"><span class="hs-toggle-track" aria-hidden="true"><i></i></span><span class="hs-toggle-copy"><strong>히든·스캔 안내 음성 끄기</strong><small>반복되는 히든·스캔 안내 멘트와 음성만 조용히 꺼져요</small></span></label><form method="dialog"><button class="control gold">닫기</button></form></dialog>
 <dialog id="accountDialog" aria-labelledby="accountTitle"><h2 id="accountTitle">체험판 닉네임</h2><form method="dialog"><input id="nickname" maxlength="20" aria-label="닉네임"><button class="control gold" value="save">저장</button><button class="control" value="cancel">취소</button></form></dialog>
 <dialog id="matchSetup" aria-labelledby="matchSetupTitle"><h2 id="matchSetupTitle">대국 설정</h2><form method="dialog">
 <div class="ai-picker" id="matchAiInfo">
@@ -5165,7 +5422,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 </form></dialog>
 <dialog id="resultDialog" aria-labelledby="resultTitle"><div id="resultFit"><div class="result-heading"><div class="title-celebrate title-celebrate-left" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div><h2 id="resultTitle">대국 결과</h2><div class="title-celebrate title-celebrate-right" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div></div><div class="result-values"><div><span id="pointsLabel">내 획득 점수</span><strong id="resultPoints"></strong></div><div id="resultLevel"><span>승점 획득</span><strong id="resultLevelPoints"></strong><span id="resultLevelLabel"></span></div><div><span id="coinsLabel">획득 코인</span><strong id="resultCoins"></strong></div></div><p id="resultDetail"></p><p id="resultRoom" hidden></p><div id="resultStreak" role="status" hidden><div class="streak-text"><div class="streak-current" id="streakCurrent"></div><div class="streak-bonus" id="streakBonus"></div></div></div><div id="resultAchievement" role="status" hidden></div><div id="resultSettlements"><section class="settlement" aria-labelledby="scoreBreakdownTitle"><h3 id="scoreBreakdownTitle">점수 계산</h3><dl id="scoreLines"></dl></section><section class="settlement" aria-labelledby="coinBreakdownTitle"><h3 id="coinBreakdownTitle">코인 정산</h3><dl id="coinLines"></dl></section></div><form method="dialog"><button class="control" id="resultExit" value="exit" hidden>대국 종료</button><button class="control gold" id="resultNext" value="next">확인</button></form></div></dialog>
 <dialog id="threePpeokDialog" aria-labelledby="threePpeokTitle"><h2 id="threePpeokTitle">쓰리뻑 승리!</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><strong id="threePpeokScore">7점</strong><p id="threePpeokPayout"></p><p id="threePpeokDoubleInfo"></p><form method="dialog"><button class="control" id="threePpeokDouble" value="double">묻고 더블</button><button class="control" value="stop">그만하기</button></form></dialog>
-<dialog id="fourDialog" aria-labelledby="fourTitle"><h2 id="fourTitle">총통 · 고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="fourInfo">같은 달 패 네 장을 받았어요. 고는 계속 진행, 스톱은 10점 즉시 정산입니다. 선택은 내 화면에만 표시돼요.</p><div id="fourCards" class="row"></div><form method="dialog"><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button></form></dialog>
+<dialog id="fourDialog" aria-labelledby="fourTitle"><h2 id="fourTitle">총통 · 고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="fourInfo">4장 총통! 고는 계속 · 스톱은 10점!</p><div id="fourCards" class="row"></div><form method="dialog"><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button></form></dialog>
 <dialog id="goDialog" aria-labelledby="goTitle"><h2 id="goTitle">고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="goCountLabel"></p><div class="popup-scores"><div>내 현재 점수<strong id="goYouPoints"></strong></div><div>상대 현재 점수<strong id="goCpuPoints"></strong></div></div><div class="stop-summary"><h3>지금 스톱하면</h3><p id="stopFormula"></p><strong id="stopCoin"></strong><small id="stopLimit"></small></div><p id="goDoubleInfo"></p><form method="dialog"><button class="control" id="goCupButton" value="cup" hidden>9월 열끗 바꾸기</button><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button><button class="control" id="goDoubleButton" value="double">묻고 떠블</button></form></dialog>
 
 <dialog id="eatDialog" class="eat-dialog" aria-labelledby="eatDialogTitle">
@@ -5177,7 +5434,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <dialog id="stealDialog" class="steal-dialog" aria-labelledby="stealDialogTitle">
 <div class="steal-panel">
 <header class="steal-head"><h2 id="stealDialogTitle">가져올 상대 피 선택</h2><span class="steal-timer">남은 시간 <b id="stealSeconds" role="timer" aria-live="off">7초</b></span></header>
-<p class="steal-sub">상대가 먹은 패 중 한 장을 골라 바로 가져와요. 시간이 지나면 무작위로 한 장을 가져와요.</p>
+<p class="steal-sub">가져올 패를 고르세요 · 시간이 지나면 무작위로!</p>
 <div id="stealGrid" class="steal-grid" role="group" aria-label="가져올 수 있는 상대 패"></div>
 <p class="steal-foot">카드를 누르면 그 패를 바로 가져옵니다 · 총 <b id="stealCount"></b></p>
 </div>
@@ -6084,8 +6341,67 @@ function setGuidanceOwner(owner){
   g.classList.toggle('guide-bottom',guidanceOwner===0);
   g.dataset.owner=guidanceOwner===1?'cpu':'you';
 }
-function message(value,owner){el('status').textContent=value; if(owner===0||owner===1)setGuidanceOwner(owner);}
-function phase(value,owner){el('phase').textContent=value; if(owner===0||owner===1)setGuidanceOwner(owner);}
+/* v3.0.01: 안내줄 최소화 — 긴 설명은 숨기고(음성 안내 위주), 사용자가 지금 할 행동만 짧게 보여 준다 */
+const V301_GUIDE_RULES=[
+  [/먹을 패|같은 달 패 2장/, '먹을 패를 고르세요'],
+  [/숨길|히든[^·]{0,8}(고르|선택)/, '숨길 패를 고르세요'],
+  [/가져올|뺏|훔쳐/, '가져올 패를 고르세요'],
+  [/손패를\s*(골라|고르|내|선택)|낼\s*패|바닥에\s*낼/, '낼 패를 고르세요'],
+  [/스캔할|스캔하거나|스캔[^·]{0,6}(고르|선택)/, '스캔할 패를 고르세요'],
+  [/고르세요|선택하세요|눌러\s*주세요|눌러서/, '']
+];
+function v301ShortGuide(value){
+  const raw=String(value??'').replace(/\s+/g,' ').trim();
+  if(!raw)return '';
+  for(const [re,fixed] of V301_GUIDE_RULES){
+    if(re.test(raw)){
+      if(fixed)return fixed;
+      const first=raw.split(/[.。!·]/)[0].trim();
+      return first.length<=14?first:'';
+    }
+  }
+  return '';
+}
+function v301ShortPhase(value){
+  const raw=String(value??'').replace(/\s+/g,' ').trim();
+  if(!raw)return '';
+  if(/고르세요|선택하세요|눌러/.test(raw))return '';
+  const first=raw.split('·')[0].trim();
+  return first.length<=14?first:'';
+}
+function v301ShortFxLabel(kind,label){
+  const t=String(label??'');
+  switch(kind){
+    case 'go':{ const m=/(\d+)\s*고/.exec(t); return (m?m[1]:'')+'고!'; }
+    case 'stop': return '스톱!';
+    case 'ppeok': return /쓰리뻑/.test(t)?'쓰리뻑!':/2연속|연속 2뻑/.test(t)?'2연속 뻑!':'뻑!';
+    case 'ttadak': return '따닥!';
+    case 'jjok': return '쪽!';
+    case 'sweep': return '판쓸!';
+    case 'bomb': return '폭탄!';
+    case 'hiddenFx': return '히든!';
+    case 'revealFx': return '히든 공개!';
+    case 'scanFx': return /성공|적중|찾았|찾았다|딱|걸렸|발견|통했|정확/.test(t)?'스캔 성공!':'스캔!';
+    case 'missFx': return '스캔 실패';
+    case 'qualify': return /흔[들듭든]/.test(t)?'흔들기 ×2!':'준비!';
+    case 'missionFx': return 'MISSION!';
+    case 'bonus': return '보너스!';
+    case 'doubleFx': return '더블!';
+    default: return t.length<=8?t:(t.split(/[·.,!?\n]/)[0].trim().slice(0,7)||'');
+  }
+}
+const V301_ALARM_SVG='<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="13" cy="15" r="6.5" fill="#FFD24A" stroke="#F2A93B" stroke-width="2.5"/><circle cx="51" cy="15" r="6.5" fill="#FFD24A" stroke="#F2A93B" stroke-width="2.5"/><path d="M17 54l-5 6M47 54l5 6" stroke="#F08A7A" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="35" r="22" fill="#FFF9EE" stroke="#FF8A7A" stroke-width="5"/><circle cx="32" cy="35" r="16.5" fill="#FFF3C4" stroke="#FFE08A" stroke-width="2"/><path d="M32 24v11l8 5" fill="none" stroke="#FF4B3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="35" r="2.6" fill="#FF4B3E"/></svg>';
+function v301InjectAlarmClocks(){
+  const add=host=>{
+    if(!host||host.querySelector('.alarm-clock'))return;
+    const span=document.createElement('span'); span.className='alarm-clock'; span.setAttribute('aria-hidden','true'); span.innerHTML=V301_ALARM_SVG;
+    host.insertBefore(span,host.firstChild);
+  };
+  document.querySelectorAll('dialog .choice-timer, #stealDialog .steal-timer, #specialPickGuide').forEach(host=>{add(host);host.classList.add('alarm-wrap');});
+  document.querySelectorAll('#capturePrompt').forEach(host=>host.classList.add('alarm-wrap'));
+}
+function message(value,owner){el('status').textContent=v301ShortGuide(value); if(owner===0||owner===1)setGuidanceOwner(owner);}
+function phase(value,owner){el('phase').textContent=v301ShortPhase(value); if(owner===0||owner===1)setGuidanceOwner(owner);}
 setGuidanceOwner(0);
 /* ============================================================
    v0.3.8(항목4): 음성·팝업이 게임 진행을 막지 않는다(Non-blocking)
@@ -6173,7 +6489,7 @@ function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,soundEnab
   overlay.className='overlay '+kind;
   overlay.dataset.seat=owner===1?'cpu':'you';
   /* v3.0.00: 글자 길이 버킷(fx-xs/sm/md/lg) + 사건별 색 클래스(ev-*) */
-  { const v3text=String(label??''); const v3len=v3text.length;
+  { const v3text=v301ShortFxLabel(kind,label); const v3len=v3text.length;
     overlay.classList.toggle('fx-xs',v3len<=4);
     overlay.classList.toggle('fx-sm',v3len>4&&v3len<=9);
     overlay.classList.toggle('fx-md',v3len>9&&v3len<=18);
@@ -6183,7 +6499,7 @@ function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,soundEnab
   if(['ttadak','jjok','ppeok','bomb','sweep','bonus'].includes(kind))overlay.classList.add('combo');
   if(['hiddenFx','revealFx'].includes(kind))overlay.classList.add('celebration');
   overlay.style.setProperty('--duration',display+'ms');
-  overlay.firstElementChild.textContent=label;
+  overlay.firstElementChild.textContent=v301ShortFxLabel(kind,label);
   void overlay.offsetWidth;
   overlay.hidden=false;
   const seq=++overlaySeq;
@@ -7218,6 +7534,8 @@ async function chooseSpecialCapture(pool){
       if(remaining>0){
         seconds.textContent=remaining+'초';
         if(dialogSeconds)dialogSeconds.textContent=remaining+'초';
+        guide.classList.toggle('urgent',remaining<=3);
+        el('stealDialog')?.querySelector('.steal-timer')?.classList.toggle('urgent',remaining<=3);
         countdownVoiceTick(session,remaining);
         return;
       }
@@ -7261,7 +7579,7 @@ async function coinCardReward(owner,kind,points,card){
   triggerShake(golden?3:2);
   /* v0.3.6: 상대 계정 박스 → 내 계정 박스(또는 반대)로 황금 동전이 촤르르 날아가는 연출 */
   try{animateCoinsTransfer(1-owner,owner,golden?10:8);}catch{}
-  fxPop((golden?'황금패 +':'돼지패 +')+amount.toLocaleString('ko-KR')+' 코인',{cls:golden?'neon':'',color:golden?'#ffd23f':'#ff8da5',y:30});
+  fxPop((golden?'황금패!':'돼지패!'),{cls:golden?'neon':'',color:golden?'#ffd23f':'#ff8da5',y:30});
   const overlay=el('overlay');
   const row=document.createElement('div');
   row.className='reveal-cards';
@@ -7913,8 +8231,8 @@ function renderDrawPile(){
       return card;
     }));
   }
-  const label=game?'더미\n'+remaining+'장':'더미';
-  el('deckCount').textContent=label;
+  /* v3.0.01: 더미 장수 배지 삭제 — 두께감 있는 3D 더미만 표시 */
+  const count=el('deckCount'); if(count)count.textContent='';
 }
 let shownCpuScore=null, shownYouScore=null;
 function updateScoreBadges(cpu,you,active){
@@ -7930,7 +8248,7 @@ function updateScoreBadges(cpu,you,active){
   for(const [id,value,prev] of [['cpuScoreBadge',cpu,prevCpu],['youScoreBadge',you,prevYou]]){
     const node=el(id); if(!node)continue;
     const name=node.querySelector('span'); if(name)name.textContent=id==='cpuScoreBadge'?cpuName():(profile.name||'나');
-    const num=node.querySelector('b'); if(num)num.textContent=value+'점';
+    const num=node.querySelector('b'); if(num){num.textContent=value+'점';num.hidden=!(value>0);}
     pulse(node,value,prev);
   }
   for(const [id,value,prev] of [['cpuProfileScore',cpu,prevCpu],['youProfileScore',you,prevYou]]){
@@ -8412,7 +8730,11 @@ function render(){
     const cards=game?visibleCaptures(owner):[];
     /* v0.3.1: '상대 패'·'내 패' 라벨 텍스트/헤더 완전 삭제 (먹은 패 박스 자체를 탭하면 전체 모달) */
     const scoreBadge=el(owner===1?'cpuScoreBadge':'youScoreBadge');
-    el(id).replaceChildren(...(scoreBadge?[scoreBadge]:[]),...captureTypes.map(type=>{
+    const chipsHost=el(owner===1?'cpuChips':'youChips');
+    /* v3.0.01: 가로형은 계정(얼굴+닉네임) 아래 조건부 세로 스택(점수·고·뻑)으로 이동 */
+    const isPortraitLayout=matchMedia('(max-width:849px) and (orientation:portrait)').matches;
+    if(scoreBadge&&chipsHost&&!isPortraitLayout)chipsHost.append(scoreBadge);
+    el(id).replaceChildren(...(scoreBadge&&isPortraitLayout?[scoreBadge]:[]),...captureTypes.map(type=>{
       const group=document.createElement('div');
       group.className='capture-group '+(type==='피'?'cap-pi':'cap-small');
       const title=document.createElement('h3');
@@ -8564,8 +8886,8 @@ function choiceCountdown(secondsEl,deadline,session){
   if(secondsEl){
     const text=remaining+'초';
     if(secondsEl.textContent!==text)secondsEl.textContent=text;
-    const box=secondsEl.closest('.choice-timer');
-    if(box)box.classList.toggle('urgent',remaining<=3);
+    const box=secondsEl.closest('.choice-timer,.alarm-wrap,#capturePrompt');
+    if(box){ box.classList.toggle('urgent',remaining<=3); box.classList.toggle('is-ticking',remaining>0); }
   }
   /* v0.3.8: 매 초 카운트다운 숫자 음성("7"…"1") */
   if(session!==undefined)countdownVoiceTick(session,remaining);
@@ -9800,7 +10122,7 @@ function fxImpact(kind,label,owner=0){
   else if(kind==='missFx'){ fxPop('스캔 실패',{cls:'ev-miss',color:'#8baebd',y:36}); }
   else if(V28_COMBO[kind]){ if(portraitStageMQ.matches)v28ComboVfx(kind,label,owner); else legacyComboFx(kind,label,owner); }
   else if(kind==='go'){ const m=/^(\d+)고/.exec(label||''); v28GoCall((m?m[1]:'')+'고!',owner); }
-  else if(kind==='stop'){ triggerShake(2); fxPop(owner===0?'스톱!':cpuName()+' 스톱',{cls:(owner===0?'neon ':'')+'ev-stop',color:owner===0?'#ff9aa8':'#ff9d7e',y:34}); }
+  else if(kind==='stop'){ triggerShake(2); fxPop('스톱!',{cls:(owner===0?'neon ':'')+'ev-stop',color:owner===0?'#ff9aa8':'#ff9d7e',y:34}); }
   else if(kind==='qualify'){ if(/흔[들듭든]/.test(label||'')){ fxPop('흔들기 ×2',{cls:'neon ev-shake',color:'#eab4ff',y:36}); } }
   else if(kind==='missionFx'){ triggerShake(2); fxPop('MISSION!',{cls:'neon ev-mission',color:'#ffe48e',y:30}); }
 }
@@ -10315,12 +10637,13 @@ const doubleGuideMilestones=Object.keys(doubleStreakMultipliers).map(Number);
 const amountInMan=n=>n>=100000000&&n%100000000===0?(n/100000000).toLocaleString('ko-KR')+'억':(n/10000).toLocaleString('ko-KR')+'만';
 for(const [mode,rows,milestones] of [['normal','normalStreakRows',normalGuideMilestones],['double','doubleStreakRows',doubleGuideMilestones]]){
   for(const n of milestones){
-    const tr=document.createElement('tr');
-    if(n%10===0)tr.dataset.major='';
-    for(const value of [n+'연승',amountInMan(streakBonusFor(n-1,n,100000,mode).bonus)]){
-      const td=document.createElement('td');td.textContent=value;tr.append(td);
-    }
-    el(rows).append(tr);
+    /* v3.0.01: 도표 대신 파스텔 칩 — N연승 + 보너스 금액만 한눈에 */
+    const chip=document.createElement('span');
+    chip.className='v301-chip'+(n%10===0||mode==='double'&&n===10?' major':'');
+    const b=document.createElement('b'); b.textContent=n+'연승';
+    const i=document.createElement('i'); i.textContent='+'+amountInMan(streakBonusFor(n-1,n,100000,mode).bonus);
+    chip.append(b,i);
+    el(rows).append(chip);
   }
 }
 el('streakGuideButton').onclick=()=>{
@@ -10368,6 +10691,24 @@ if(fullscreenButton){
   document.addEventListener('webkitfullscreenchange',syncFullscreenButton);
   syncFullscreenButton();
 }
+/* v3.0.01: 가로 고정 + 전체화면 — 첫 사용자 터치 때 조용히 시도(지원 브라우저에서만, 거절 시 무음 폴백) */
+let v301AutoFsTried=false;
+function v301TryLandscapeFullscreen(){
+  if(v301AutoFsTried)return; v301AutoFsTried=true;
+  try{
+    const root=document.documentElement;
+    if(!fullscreenElement()){
+      const request=root.requestFullscreen||root.webkitRequestFullscreen;
+      if(request){ const p=request.call(root,{navigationUI:'hide'}); if(p&&typeof p.catch==='function')p.catch(()=>{}); }
+    }
+  }catch{}
+  try{
+    const so=screen.orientation;
+    if(so&&typeof so.lock==='function'){ const p=so.lock('landscape'); if(p&&typeof p.catch==='function')p.catch(()=>{}); }
+  }catch{}
+}
+document.addEventListener('pointerdown',v301TryLandscapeFullscreen,{capture:true,once:true});
+document.addEventListener('touchend',v301TryLandscapeFullscreen,{capture:true,once:true});
 const settingsDialog=el('settingsDialog');
 /* v0.3.3: 히든·스캔 안내 음성 토글 */
 function syncHiddenScanToggle(){
@@ -10940,24 +11281,47 @@ function scheduleCardFit(){
     const portrait=portraitStageMQ.matches;
     const phoneLandscape=matchMedia('(max-height:520px) and (orientation:landscape) and (max-width:1000px)').matches;
     const previewActive=Boolean(el('board').querySelector('.stack-play,.discard-play,.placement-target'));
-    if(portrait||previewActive){gameTable.style.removeProperty('--fit-play-card');gameTable.style.removeProperty('--fit-hand-card');gameTable.style.removeProperty('--fit-board-card');}
+    if(portrait){gameTable.style.removeProperty('--fit-play-card');gameTable.style.removeProperty('--fit-hand-card');gameTable.style.removeProperty('--fit-board-card');}
     else{v3FitCardTiers();}
     for(const id of ['cpuEat','youEat']){
       const captured=el(id);
       if(portrait||phoneLandscape)captured.style.removeProperty('--fit-taken-card');
-      else fitCards(captured,'--fit-taken-card',[captured],47);
+      else { captured.style.setProperty('--fit-taken-card','47px'); fitCards(captured,'--fit-taken-card',[captured],47); }
     }
     fitPlayerPopups();
     try{placeTurnChips();}catch{}
   });
 }
 function v3FitCardTiersNow(){
-  /* v3.0.00: 손패(--fit-hand-card) · 바닥패(--fit-board-card)를 따로 맞춤 — 손패 > 바닥 위계(1.4~1.7×) */
+  /* v3.0.01: 가로형 전용 — 컨테이너 실제 크기로 손패 10장·바닥패 4×2의 최대 크기를 직접 계산한다.
+     미리보기 카드(stack-play/discard-play)가 끼어도 계산이 흔들리지 않는다. 세로형은 기존 로직 유지. */
+  if(portraitStageMQ.matches)return;
   const t=gameTable;
-  t.style.removeProperty('--fit-hand-card');
-  fitCards(t,'--fit-hand-card',[el('hand')],124);
-  t.style.removeProperty('--fit-board-card');
-  fitCards(t,'--fit-board-card',[el('board')],84);
+  const boardEl=el('board');
+  if(boardEl&&boardEl.offsetParent!==null){
+    /* 버리기 미리보기(.discard-play)도 실제 카드 자리를 차지하므로 함께 센다(겹침 0 보장) */
+    const count=boardEl.children.length;
+    if(count){
+      const cs=getComputedStyle(boardEl);
+      const gapX=parseFloat(cs.columnGap)||0, gapY=parseFloat(cs.rowGap)||0;
+      const W=boardEl.clientWidth, H=boardEl.clientHeight;
+      const rows=Math.ceil(count/4);
+      const wW=(W-3*gapX)/4;
+      const wH=((H-(rows-1)*gapY)/rows)*8/13;
+      const w=Math.max(12,Math.floor(Math.min(124,wW,wH)));
+      t.style.setProperty('--fit-board-card',w+'px');
+    }
+  }
+  const handEl=el('hand');
+  if(handEl&&handEl.offsetParent!==null&&handEl.children.length){
+    const cs=getComputedStyle(handEl);
+    const gap=parseFloat(cs.columnGap)||0;
+    const padX=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);
+    /* 손패는 기본 10장 기준 — 카드를 내고 새로 받는 순간(장수 변동)에도 크기가 출렁이지 않게 한다 */
+    const n=Math.max(10,handEl.children.length);
+    const w=Math.max(12,Math.floor(Math.min(130,(handEl.clientWidth-padX-(n-1)*gap)/n)));
+    t.style.setProperty('--fit-hand-card',w+'px');
+  }
 }
 let v3FitRetry=0;
 function v3FitCardTiers(){
@@ -10977,19 +11341,21 @@ function fitCardLayout(){
   const phoneLandscape=matchMedia('(max-height:520px) and (orientation:landscape) and (max-width:1000px)').matches;
   const previewActive=Boolean(el('board').querySelector('.stack-play,.discard-play,.placement-target'));
   if(portrait){gameTable.style.removeProperty('--fit-play-card');gameTable.style.removeProperty('--fit-hand-card');gameTable.style.removeProperty('--fit-board-card');}
-  else if(!previewActive)v3FitCardTiers();
+  else v3FitCardTiers();
   for(const id of ['cpuEat','youEat']){
     const captured=el(id);
     if(portrait||phoneLandscape)captured.style.removeProperty('--fit-taken-card');
-    else fitCards(captured,'--fit-taken-card',[captured],47);
+    else { captured.style.setProperty('--fit-taken-card','47px'); fitCards(captured,'--fit-taken-card',[captured],47); }
   }
 }
 window.addEventListener('resize',()=>{resetCardFit();scheduleCardFit();});
 new ResizeObserver(scheduleCardFit).observe(gameTable);
+try{const v301RO=new ResizeObserver(scheduleCardFit);for(const sel of ['.shared','#boardGuidance','#promptSlot','#hand','.board-with-special','#board']){const n=document.querySelector('#gameStage '+sel);if(n)v301RO.observe(n);}}catch{}
 new MutationObserver(scheduleCardFit).observe(gameTable,{childList:true,subtree:true});
 window.addEventListener('resize',scheduleCardFit);
 window.addEventListener('orientationchange',()=>setTimeout(scheduleCardFit,120));
 portraitStageMQ.addEventListener?.('change',()=>{syncPortraitProfileParent();resetCardFit();scheduleCardFit();});
+v301InjectAlarmClocks();
 scheduleCardFit();
 /* v0.2.8: 콤보 VFX·SFX 검증용 핸들 */
 globalThis.__hiddenMatgoV28={fx:(kind,owner=0)=>v28ComboVfx(kind,'',owner),go:(text,owner=0)=>v28GoCall(text,owner),sfx:kind=>sound(kind),audioState:()=>context?context.state:'none'};

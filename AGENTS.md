@@ -1,4 +1,22 @@
-# Hidden Matgo (히든 맞고) v3.0.00 리마스터 1단계 작업 메모
+# Hidden Matgo (히든 맞고) v3.0.01 작업 메모
+
+## v3.0.01 (2026-12-23) — 가로 고정 · 전체화면 · 파스텔 캐주얼 리디자인
+
+- 버전: `<title>히든맞고 v3.0.01</title>` / `.version` `v3.0.01 · 체험판` / eyebrow `HIDDEN MATGO v3.0.01 · CHARACTER SELECT`. manifest `display: standalone`, `orientation: landscape`, 테마 `#8FE3B2`. viewport `viewport-fit=cover`.
+- **세로(portrait)는 `#rotateOverlay`만 표시**(가로로 돌려 주세요 안내, z 99999, `@media (orientation:portrait)`). 게임판 CSS는 가로형 `@media (orientation:landscape)` 블록이 전담(구 v3.0.00 가로 블록 2개는 v3.0.01 블록으로 교체). 첫 사용자 터치 때 `requestFullscreen`·`screen.orientation.lock('landscape')` 무음 시도(`v301TryLandscapeFullscreen`), 실패는 무시. 전체화면 토글은 우상단 원형 아이콘(`#fullscreenButton` ⛶).
+- **격자**: `.table` = 3열(`--p-left` 계정 열 | `1fr` | `--p-side` 미션·도크 열) × 4행(`--p-top`, `1fr`, `--p-bot`, `--p-handrow`), areas `"cpu cpuEat info" "cpu shared mission" "you youEat dock" "you hand dock"`. `.top-band/.arena/.bottom-band`는 같은 격자의 오버레이 그리드(`position:static!important;align-self:stretch!important`).
+- **계정**: 원형 얼굴 + 닉네임만. 전적·은행·레벨 등은 가로형에서 숨김. `#cpuChips/#youChips`에 점수(`b`, >0만)·`고`(`.go-count-badge`)·`뻑`(`.ppeok-count`)이 조건부 세로 3줄 알약 스택으로 표시(`render()`가 `#cpuScoreBadge/#youScoreBadge`를 가로형에서 칩 호스트로 이동, `updateScoreBadges`가 점수 0이면 `b.hidden`).
+- **공용 구역 `.shared`**: `.board-with-special` 그리드 `"draw board" "guide guide" "prompt prompt"`.
+  - 좌측 존 `#drawPile`(3D 두께 더미, `#deckCount` 삭제) / 우측 존 `#board` = CSS Grid 4열(`repeat(4,var(--fit-board-card))`).
+  - `#boardGuidance`=진행 한 줄 전용 슬롯(알약, 내용 없으면 `visibility:hidden`), `#promptSlot`=선택 안내 전용 슬롯(`#capturePrompt`를 `#boardGuidance` 밖으로 분리). `capturePrompt`가 뜨면 그동안 `#boardGuidance`는 표시하지 않아 바닥패가 커진다.
+  - `#openingOrder`(선공 뽑기)는 `.shared` 위 절대 오버레이, 밝은 파스텔.
+- **카드 크기**: `v3FitCardTiersNow()`가 가로형에서 컨테이너 실제 크기로 손패(10장 기준, 최대 130px)·바닥패(4×2, 최대 124px)를 직접 계산해 `--fit-hand-card/--fit-board-card` 설정(JS 이진 탐색·미리보기 예외 제거). 먹은 패는 `fitCards(...,'--fit-taken-card',47)`(47px에서 시작해 줄임). 측정: 1280×720 손패 94×153·바닥패 93×151·더미 100×163 (v3.0.00 89×145·58×95·58×95), 844×390 손패 62×101·바닥패 39~42×63~68·더미 42×68 (47×77·30×49·30×49).
+- **메뉴 도크**(우하단 `.actions`): 2열×3행 원형 그래픽 버튼 — `스캔`(돋보기)·`히든`(눈)·`다시 시작`(새로고침, 2칸 스팬)·`소리 켜짐`(스피커)·`설정`(톱니). 아이콘은 `button::before` data-URI SVG. `#rulesButton/#characterButton/#fullscreenButton`은 `.info-actions`로 우상단 작은 원형 아이콘.
+- **알람시계 카운트다운**: `.alarm-clock` SVG(알람맞고 빨간 초침)를 `v301InjectAlarmClocks()`가 모든 `dialog .choice-timer`, `.steal-timer`, `#specialPickGuide`, `#capturePrompt`에 주입. `choiceCountdown()`이 `.urgent`(3초 이하) 토글 → `v31-alarm-shake .42s` 흔들림, 숫자는 `#FF2D20` 빨간색. 음성 카운트다운(`7…1`)·0초 자동 선택 로직 유지.
+- **안내 최소화(#11)**: `message()/phase()` → `v301ShortGuide/v301ShortPhase` (긴 설명 제거, 행동 유도만 `낼 패를 고르세요`·`먹을 패를 고르세요`·`스캔할 패를 고르세요`·`숨길 패를 고르세요`·`가져올 패를 고르세요`). `playEffect`의 대형 타이틀은 `v301ShortFxLabel`로 한 단어(`고!`·`스톱!`·`뻑!`·`따닥!`·`쪽!`·`폭탄!`·`히든!`·`히든 공개!`·`스캔 성공!`·`MISSION!`·`보너스!`·`더블!`), 음성 판정·TTS·대사는 원래 `label` 그대로 사용. 캐릭터 말풍선(`.char-bubble`)은 가로형에서 숨김(음성만). `fxPop` 코인 문구는 `황금패!/돼지패!`. 히든 무장 안내·선택 팝업(고/스톱·총통·흔들기·9월·먹을 패·가져오기·쓰리뻑·결과)은 유지.
+- **파스텔 캐주얼(#12)**: 모든 `dialog` 공통 파스텔(크림 `#FFF9EE`, 민트 버튼, 골드/코랄/라벤더 포인트, 라운드 24~32px) + 팝업별 세부(goDialog·four·shake·september·cup·threePpeok·steal·eat·settings·matchSetup·account). 결과창 `#resultDialog`은 크림·민트 배경, 리본 제목, 큰 점수/코인 색상 구분, 점선 카드, `👉` 손가락 바운스 `#resultNext`. `#rulesDialog`는 6개 핵심 칩(히든·스캔·무지개·스페셜·9월·히든 보너스 +1피·쓰리뻑 7점), `#streakGuide`는 표 대신 파스텔 칩(`v301-chips`), 캐릭터 선택(`.char-select`)도 파스텔 카드. 짧은 가로 화면(`max-height:480px`)용 팝업 컴팩트 규칙 포함.
+- **주의**: `portraitStageMQ`는 `render()` 등 초기 호출에서 TDZ가 나므로 `matchMedia(...)` 인라인 사용. 미리보기(`.stack-play/.discard-play`) 포함해 `#board.children.length`로 행 수를 센다(겹침 0).
+- 검증: Playwright 자동 대국 완주(844×390·780×360·915×412·1280×720·1280×590) 겹침·잘림·긴 팝업 0, 콘솔 에러 0. 390×844에서 `#rotateOverlay` 표시.
 
 ## v3.0.00 (2026-12-23) — 가로형 4단 미니멀 리마스터 1단계
 

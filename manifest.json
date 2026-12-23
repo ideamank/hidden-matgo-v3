@@ -5,10 +5,10 @@
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
-  "orientation": "any",
-  "background_color": "#0b241c",
-  "theme_color": "#0b241c",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#8FE3B2",
+  "theme_color": "#8FE3B2",
   "icons": [
     {
       "src": "assets/v0.2.0/chars/char-01-nari.webp",
