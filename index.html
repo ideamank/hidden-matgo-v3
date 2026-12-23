@@ -11479,6 +11479,7 @@ for(const [id,owner] of [['cpuEat',1],['youEat',0]]){
   panel.addEventListener('click',event=>{
     if(event.target.closest('.capture-head'))return;
     if(event.target.closest('button.cup-editable,.special-pick-card'))return;
+    if(owner===1&&specialPick)return; /* v3.0.03: 직접 뺏기 중에는 상대 먹은 패 띠에서 바로 고르기만 */
     openEatDialog(owner);
   });
 }
