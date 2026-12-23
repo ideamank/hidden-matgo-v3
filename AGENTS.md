@@ -1,4 +1,18 @@
-# Hidden Matgo (히든 맞고) v3.0.01 작업 메모
+# Hidden Matgo (히든 맞고) v3.0.02 작업 메모
+
+## v3.0.02 (2026-12-23) — 신맞고 스피드 TOP 8 + `히든!` 겹침 수정 통합
+
+- 버전: `<title>히든맞고 v3.0.02</title>` / `.version` `v3.0.02 · 체험판` / eyebrow `HIDDEN MATGO v3.0.02 · CHARACTER SELECT`.
+- **손패 10칸 고정 슬롯 + 고스트 슬롯**: 가로형 `#hand`를 `display:grid;grid-template-columns:repeat(10,var(--fit-hand-card))`로 바꾸고, `render()`가 `game.handSlots[10]`(카드 키/`blank:n`/null)로 자리를 유지한다. 낸 자리는 `.hand-slot.ghost-slot`(옅은 파스텔 백무늬 + H)로 남고 남은 카드 X좌표는 이동하지 않는다(실측 0px). 게임이 없을 때(딜 전)도 고스트 10칸. 세로형(`portraitStageMQ`)은 기존 flex 렌더 그대로.
+- **먹은 패 띠 배지**: 가로형 캡처 그룹에 `.capture-badges` — 피 `N/10` 진행 + `N점`, 광 `n/3` 또는 `N점`, 십/띠 `n/5` 또는 `N점` + `고도리/홍단/초단/청단 N점`(`scoringParts` 재사용). 썸네일 겹침 `-.24`(기존 `-.15`). 총점은 기존 계정 아래 점수 스택 그대로.
+- **`N고` 타이포 3단계**: `playEffect('go')`가 `overlay.dataset.goLevel`·`v302-go`·`go-lv1/2/3`을 붙이고 `.fx-title`을 `fx-go-num`(1/2/3)+`fx-go-char`(고!) 2박자로 분리(자식은 opacity만 애니메이션 — transform 애니메이션은 background-clip:text 렌더를 깨뜨림). 크기 `clamp(54px,16.4cqh,126px)`→`20cqh/150`→`25cqh/190`, 색 골드→코랄→핑크-골드, 3고+는 `.v302-go-swirl` 소용돌이 + `.v302-go-star` 별 14개. 고 효과는 `top:22%` 중앙, 잔상 `::after` 스침. `fxPop`도 `go-lv*` 클래스·같은 크기/위치.
+- **승리 결과 한 방 연출**: `#resultHero`(승리 리본 `승` + 월계수 2 + `.hero-rays` 방사 광선 + 큰 코인 `#resultBigCoins` 카운트업 760ms + `#resultGoRibbon` `N고 N배`)를 승리 시 `.result-heading` 대신 표시(`finish()`). 패배/나가리는 기존 파스텔 그대로. `👉 다음 판` 버튼 유지.
+- **피박/광박 스티키 3D 배지**: `render()`→`renderPenaltyBadges()`·`livePenaltyRisk()`. 한쪽이 `roundScore>=7||go>0`이고 상대 피<6이면 피박, 내 광 점수 있고 상대 광이 없으면 광박 — 조건이 사라지면 제거. 상대가 위험(내가 이기면 ×2)이면 `#cpuPenalties`, 내가 위험이면 `#youPenalties`(계정 카드 우상단, `.penalty-badge` 파스텔 3D).
+- **딜링 1.2초 + 선공 공개**: `begin()`에서 `v302DealSequence()`(보드 8장 더미→자리 비행·플립, 손패 10장 아래에서 등장, `waitPresentation(1200)` — 터치로 스킵, 실측 300ms 터치→313ms 해제). `decideOpeningOrder()`: 공개 카드에 `.opening-month-tag`(오렌지=내 패/파랑=상대 패) 말풍선, `#openingOrder`에 `.opening-first-flash`(“OO님 先” 방사 섬광).
+- **바닥패 배치**: `#board`를 flex-wrap 4열 + `column-gap:calc((100% - 4*var(--fit-board-card))/3.5)`로 .shared 폭을 가득 채움. `--p-top` 10.2cqh·`--p-bot` 9.4cqh·`--p-pad .8cqh`·`--p-gap .8cqh`·handrow `+10px`, drawPile 열 `calc(card*1.32+10px)`로 축소. 실측 바닥패 오른쪽 여백: 1280×590 300→51px, 1280×720 215→39px, 844×390 207→35px, 915×412 228→38px, 780×360 194→33px. 바닥패 크기 64→70 / 93→102 / 39→43 / 41→45 / 35→37.
+- **손패 힌트 탭 + 바닥패 확대**: `.card.matchable::before` 파란 삼각 탭(`guaranteed`는 민트), 매칭 카드는 `overflow:visible`(탭이 카드 밖 -7px). `.info-actions`에 `#boardZoomButton`(🔍) → `#boardZoomDialog`(바닥패 4열 크게 보기). 자동치기는 안정성 위해 미구현.
+- **대형 글씨 안전 존**: 가로형 `#youSeatEffects`를 전 화면(inset 0) 블록으로 바꾸고 `#overlay`는 `top:calc(var(--p-pad)*.5 + 2px)`·`align-items:flex-start`로 상단 고정, `.fx-pop`도 `top:calc(.56em + 2px)`. `#overlay[hidden]{display:none!important}` 추가(이전엔 hidden이어도 표시되는 캐스케이드 문제 있었음). `fx-xs`/`.fx-pop.neon` 기본 `clamp(44px,12cqh,96px)`로 바닥패를 가리지 않음(실측 히든!↔prompt 겹침 0). 가로형 대형 팝업 표시시간 `min(display, go?950:850)ms`, `pointer-events:none!important`. `#hiddenResults/.profile-bonus`는 46% 중앙 absolute.
+- 검증: 자동 대국 완주 5해상도(844×390·780×360·915×412·1280×720·1280×590) `resultReached`·콘솔 에러 0·요청 실패 0·겹침 0, 390×844 `#rotateOverlay` 표시. 힌트 탭·고스트 0px·배지·결과 히어로·돋보기 팝업 실측.
 
 ## v3.0.01 (2026-12-23) — 가로 고정 · 전체화면 · 파스텔 캐주얼 리디자인
 
