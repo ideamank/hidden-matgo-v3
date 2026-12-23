@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8FE3B2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v3.0.04</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8FE3B2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v3.0.05</title>
 <script>/* v0.2.6: 화투패 이미지 사전 로드·디코드(0ms 즉시 그리기) */
 (function(){var b='./assets/v3.0.00/cards/',u=[];for(var i=0;i<48;i++)u.push(b+i+'.png');u.push('./assets/v0.1.9/joker.svg','./assets/v0.1.9/hidden.webp');var c=window.__cardArtCache={};u.forEach(function(s){var im=new Image();im.decoding='sync';im.loading='eager';im.src=s;var p=typeof im.decode==='function'?im.decode().catch(function(){}):Promise.resolve();c[s]={img:im,ready:p};});})();
 </script>
@@ -5793,6 +5793,40 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
     padding:0 1px calc(var(--p-btn) * .12)!important;
   }
 }
+
+/* ============================================================
+   v3.0.05: GPT v0.1.127~132 규칙 통합 — 스톱 '올인!' 배지 · 특수패/히든 안내 배너 안전 위치
+   ============================================================ */
+#goDialog [value=stop]{display:flex!important;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+#goDialog [value=stop].all-in{
+  background:linear-gradient(130deg,#FFE7A8 0%,#FFB347 55%,#F08A2C 100%)!important;
+  border-color:#fff!important;color:#5B2E00!important;
+  box-shadow:0 4px 0 #D9801F,0 0 18px #FFC94Aaa,0 6px 14px rgba(230,150,60,.35)!important;
+}
+#stopAllIn{
+  display:inline-block;border-radius:999px;
+  background:linear-gradient(180deg,#FFF8CC,#FFD24A);color:#7A2E00;
+  border:1.5px solid #fff;padding:1px 7px;margin-left:2px;
+  font-size:clamp(11px,1.35vw,17px);line-height:1.15;font-weight:950;letter-spacing:-.02em;
+  box-shadow:0 1px 0 #E39A1F;white-space:nowrap;
+}
+#stopAllIn[hidden]{display:none!important}
+#stopLimit.all-in{color:#B4540F!important;font-weight:900!important}
+@media (max-height:400px) and (orientation:landscape){
+  #goDialog [value=stop]{gap:3px}
+  #stopAllIn{padding:1px 4px;font-size:11px}
+}
+@media (orientation:landscape){
+  /* v3.0.05: 특수패/히든 안내 배너(.profile-bonus·#hiddenResults)가 내 먹은 패 띠를 덮지 않도록
+     바닥패 공용 존(shared) 중앙에만 배치한다. 좌표(--v305-safe-cy/maxh)는 fitPlayerPopups()가 실측 설정 */
+  #gameViewport #gameStage .seat-effects .profile-bonus,
+  #gameViewport #gameStage .seat-effects #hiddenResults{
+    top:var(--v305-safe-cy,44%)!important;
+    max-height:var(--v305-safe-maxh,none)!important;
+    transform:translate(-50%,-50%)!important;
+  }
+  #gameViewport #gameStage .seat-effects .profile-bonus{overflow:visible!important}
+}
 </style></head><body><div id="gameViewport">
 
 <div id="rotateOverlay" role="dialog" aria-label="화면을 가로로 돌려 주세요">
@@ -5815,7 +5849,7 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
 <div id="gameStage"><main>
 <div class="table">
 <div class="top-band">
-<header id="gameInfo"><div><span class="version">v3.0.04 · 체험판</span><h1>히든맞고</h1></div></header>
+<header id="gameInfo"><div><span class="version">v3.0.05 · 체험판</span><h1>히든맞고</h1></div></header>
 <div id="cpuProfile" class="player-profile" aria-label="상대 계정">
 <span class="avatar char-avatar" id="cpuAvatar" role="img" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-06-marcus.webp"></span>
 <div class="who"><strong id="cpuCharName" class="char-name">마커스</strong><small id="cpuCharRole" class="char-role">흑인 · 남 · 카리스마</small></div>
@@ -5886,7 +5920,7 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
 <div id="charSelect" class="char-select" hidden>
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v3.0.04 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v3.0.05 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -5911,7 +5945,7 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
 <div class="v301-rule sky"><b>🔎 스캔</b><span>상대 히든 찾기 · 성공 +피1 / 실패 -피1</span></div>
 <div class="v301-rule lemon"><b>🌈 무지개 히든패</b><span>1~3피 + 상대 피 1장</span></div>
 <div class="v301-rule lav"><b>✨ 스페셜 히든패</b><span>3피 + 상대 패 1장 뺏기</span></div>
-<div class="v301-rule peach"><b>🎴 9월 열끗</b><span>열끗 ↔ 쌍피 무제한 전환</span></div>
+<div class="v301-rule peach"><b>🎴 9월 열끗</b><span>열끗 ↔ 쌍피 무제한 · 총점 증가·7점 이상 자동 안내</span></div>
 <div class="v301-rule pink"><b>💥 히든 보너스</b><span>+피 1장 · 쓰리뻑 = 7점 즉시 승리</span></div>
 </div>
 </div>
@@ -5935,7 +5969,7 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
 </dialog>
 <dialog id="cupEditDialog" aria-labelledby="cupEditTitle"><h2 id="cupEditTitle">9월 열끗 용도 바꾸기</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="cupEditScore"></p><div id="cupEditCard" class="row"></div><form method="dialog"><button class="control" value="cancel" data-cup-cancel>그대로 두기</button><button class="control gold" value="double" data-cup-convert>9월 열끗 → 쌍피 전환</button></form></dialog>
 <dialog id="cupMoveDialog" aria-labelledby="cupMoveTitle"><h2 id="cupMoveTitle">9월 열끗을 쌍피로 옮길까요?</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="cupMoveScore"></p><div id="cupMoveCard" class="row"></div><form method="dialog"><button class="control" value="animal" data-cup-keep>열끗 유지</button><button class="control gold" value="double" data-cup-convert>쌍피로 전환</button></form></dialog>
-<dialog id="septemberDialog" aria-labelledby="septemberTitle"><h2 id="septemberTitle">9월 열끗 사용 선택</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p>이번 판에 이 패를 열끗 또는 피 두 장으로 계산할 수 있어요.</p><div id="septemberCard" class="row"></div><form method="dialog"><button class="control gold" value="animal">열끗으로 쓰기</button><button class="control" value="double">쌍피로 쓰기</button></form></dialog>
+<dialog id="septemberDialog" aria-labelledby="septemberTitle"><h2 id="septemberTitle">9월 열끗 사용 선택</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="septemberScore"></p><div id="septemberCard" class="row"></div><form method="dialog"><button class="control gold" value="animal">열끗으로 쓰기</button><button class="control" value="double">쌍피로 쓰기</button></form></dialog>
 <dialog id="shakeDialog" aria-labelledby="shakeTitle"><h2 id="shakeTitle">흔들기</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="shakeInfo"></p><div id="shakeCards" class="row"></div><form method="dialog"><button class="control gold" value="shake">흔들기</button><button class="control" value="pass">그냥 버리기</button></form></dialog>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle">설정</h2><fieldset class="speed-options"><legend>게임 속도</legend><label><input type="radio" name="gameSpeed" value="normal"> <strong>보통</strong><small>기본 진행</small></label><label><input type="radio" name="gameSpeed" value="fast"> <strong>빠르게</strong><small>일반 대기 약 30% 단축</small></label><label><input type="radio" name="gameSpeed" value="rapid"> <strong>초고속</strong><small>일반 대기 약 55% 단축</small></label></fieldset><p class="sub">음성 안내 중에도 게임은 계속 진행돼요!</p><label class="hs-voice-toggle" for="muteHiddenScan"><input type="checkbox" id="muteHiddenScan" role="switch" aria-checked="false"><span class="hs-toggle-track" aria-hidden="true"><i></i></span><span class="hs-toggle-copy"><strong>히든·스캔 안내 음성 끄기</strong><small>반복되는 히든·스캔 안내 멘트와 음성만 조용히 꺼져요</small></span></label><form method="dialog"><button class="control gold">닫기</button></form></dialog>
 <dialog id="accountDialog" aria-labelledby="accountTitle"><h2 id="accountTitle">체험판 닉네임</h2><form method="dialog"><input id="nickname" maxlength="20" aria-label="닉네임"><button class="control gold" value="save">저장</button><button class="control" value="cancel">취소</button></form></dialog>
@@ -5955,8 +5989,8 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
 </form></dialog>
 <dialog id="resultDialog" aria-labelledby="resultTitle"><div id="resultFit"><div class="result-hero" id="resultHero" hidden><i class="hero-rays" aria-hidden="true"></i><span class="hero-laurel left" aria-hidden="true">🌿</span><div class="hero-mid"><div class="hero-ribbon"><span class="hero-seung">승</span></div><div class="hero-coins"><small>이번 판 획득</small><strong id="resultBigCoins">+0</strong><span class="hero-go" id="resultGoRibbon" hidden></span></div></div><span class="hero-laurel right" aria-hidden="true">🌿</span></div><div class="result-heading"><div class="title-celebrate title-celebrate-left" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div><h2 id="resultTitle">대국 결과</h2><div class="title-celebrate title-celebrate-right" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div></div><div class="result-values"><div><span id="pointsLabel">내 획득 점수</span><strong id="resultPoints"></strong></div><div id="resultLevel"><span>승점 획득</span><strong id="resultLevelPoints"></strong><span id="resultLevelLabel"></span></div><div><span id="coinsLabel">획득 코인</span><strong id="resultCoins"></strong></div></div><p id="resultDetail"></p><p id="resultRoom" hidden></p><div id="resultStreak" role="status" hidden><div class="streak-text"><div class="streak-current" id="streakCurrent"></div><div class="streak-bonus" id="streakBonus"></div></div></div><div id="resultAchievement" role="status" hidden></div><div id="resultSettlements"><section class="settlement" aria-labelledby="scoreBreakdownTitle"><h3 id="scoreBreakdownTitle">점수 계산</h3><dl id="scoreLines"></dl></section><section class="settlement" aria-labelledby="coinBreakdownTitle"><h3 id="coinBreakdownTitle">코인 정산</h3><dl id="coinLines"></dl></section></div><form method="dialog"><button class="control" id="resultExit" value="exit" hidden>대국 종료</button><button class="control gold" id="resultNext" value="next">확인</button></form></div></dialog>
 <dialog id="threePpeokDialog" aria-labelledby="threePpeokTitle"><h2 id="threePpeokTitle">쓰리뻑 승리!</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><strong id="threePpeokScore">7점</strong><p id="threePpeokPayout"></p><p id="threePpeokDoubleInfo"></p><form method="dialog"><button class="control" id="threePpeokDouble" value="double">묻고 더블</button><button class="control" value="stop">그만하기</button></form></dialog>
-<dialog id="fourDialog" aria-labelledby="fourTitle"><h2 id="fourTitle">총통 · 고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="fourInfo">4장 총통! 고는 계속 · 스톱은 10점!</p><div id="fourCards" class="row"></div><form method="dialog"><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button></form></dialog>
-<dialog id="goDialog" aria-labelledby="goTitle"><h2 id="goTitle">고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="goCountLabel"></p><div class="popup-scores"><div>내 현재 점수<strong id="goYouPoints"></strong></div><div>상대 현재 점수<strong id="goCpuPoints"></strong></div></div><div class="stop-summary"><h3>지금 스톱하면</h3><p id="stopFormula"></p><strong id="stopCoin"></strong><small id="stopLimit"></small></div><p id="goDoubleInfo"></p><form method="dialog"><button class="control" id="goCupButton" value="cup" hidden>9월 열끗 바꾸기</button><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button><button class="control" id="goDoubleButton" value="double">묻고 떠블</button></form></dialog>
+<dialog id="fourDialog" aria-labelledby="fourTitle"><h2 id="fourTitle">총통 · 고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="fourInfo">4장 총통! 고를 선택하면 첫 장을 낼 때 자동 흔들기, 나머지 세 장 폭탄 성공 시 승리 점수 4배! 스톱은 10점 즉시 정산입니다.</p><div id="fourCards" class="row"></div><form method="dialog"><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button></form></dialog>
+<dialog id="goDialog" aria-labelledby="goTitle"><h2 id="goTitle">고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="goCountLabel"></p><div class="popup-scores"><div>내 현재 점수<strong id="goYouPoints"></strong></div><div>상대 현재 점수<strong id="goCpuPoints"></strong></div></div><div class="stop-summary"><h3>지금 스톱하면</h3><p id="stopFormula"></p><strong id="stopCoin"></strong><small id="stopLimit"></small></div><p id="goDoubleInfo"></p><form method="dialog"><button class="control" id="goCupButton" value="cup" hidden>9월 열끗 바꾸기</button><button class="control gold" value="go">고</button><button class="control" value="stop"><span>스톱</span><span id="stopAllIn" hidden>올인!</span></button><button class="control" id="goDoubleButton" value="double">묻고 떠블</button></form></dialog>
 
 <dialog id="eatDialog" class="eat-dialog" aria-labelledby="eatDialogTitle">
 <div class="eat-panel">
@@ -6069,6 +6103,8 @@ function stopCountdownVoice(){
 function countdownVoiceTick(session,remaining){
   if(!countdownVoice.active||session!==countdownVoice.session)return;
   if(!(remaining>=1&&remaining<=9))return;
+  /* v3.0.05: 9월 열끗 점수 TTS가 재생 중이면 카운트다운 숫자 발성을 잠시 양보(시각 타이머·0초 랜덤 자동 선택은 그대로) */
+  if(activeVoiceItem?.cupScore)return;
   if(countdownVoice.second===remaining)return;
   countdownVoice.second=remaining;
   if(muted)return;
@@ -6238,6 +6274,18 @@ function announceHiddenUse(){
   if(koreanVoice&&typeof SpeechSynthesisUtterance==='function'){
     enqueueVoices([{...item,text:'히든을 사용합니다.',voice:koreanVoice,timeout:item.timeout??3600,fallbackOnStall:true,ttsStartTimeout:800}],true);
   }else enqueueVoices([item],true);
+}
+/* v3.0.05 (GPT v0.1.131~132): 9월 열끗 자동 안내 — 다이얼로그에 표시한 실제 점수를 한국어 기기 음성으로 말하고,
+   한국어 음성이 없으면 숫자 없는 기존 열끗/쌍피 녹음으로 폴백 */
+function announceCupScore(text,kind){
+  if(muted)return;
+  const fallback=voiceItem(kind,true,false);
+  if(!fallback)return;
+  let koreanVoice=null;
+  try{ koreanVoice=canSpeech()?pickKoVoice():null; }catch{}
+  if(koreanVoice&&typeof SpeechSynthesisUtterance==='function'){
+    enqueueVoices([{...fallback,text,voice:koreanVoice,timeout:8000,cupScore:true,fallbackOnStall:true,ttsStartTimeout:900}],true);
+  }else enqueueVoices([{...fallback,cupScore:true}],true);
 }
 /* v0.3.8(항목3): 스캔 성공/실패 명확 안내 음성 + 다양한 멘트 — 주체(나/상대)×결과(성공/실패) 4조합 전용 풀(반대 멘트 0건) */
 const SCAN_RESULT_VOICE_POOLS={
@@ -7612,7 +7660,10 @@ async function begin(firstPlayer,stake=series.stake,setup=null){
   const mission=makeMission(pile,stake);
   game={openingPlayer,stake,pigAwarded:false,coinBonuses:[],autoRecharges:[],doubleRound:profile.nextDouble===true,streakMode:roundStreakMode,openingBalance:profile.balance,openingPpeok:[[],[]],ppeokCount:[0,0],mission,missionPoints:[0,0],pile,you:pile.splice(0,handSizes[0]),cpu:pile.splice(0,handSizes[1]),board:pile.splice(0,8),bonuses,bonusHands,drawsLeft:20,debt:[0,0],
     captured:[[],[]], ppeokGroups:new Map(), pending:null, turns:[0,0], go:[0,0], lastGoScore:[0,0], goRecovery:[false,false],
-    busy:false, cupOfferDeclined:false, cupAutoOfferedTurn:'', scanChoosing:false, ended:false, hideUsed:[false,false], armed:false, shakeOffered:new Set(), shaken:false, cpuShaken:false, hiddenShake:[false,false], fourCombo:null, doubleShake:false};
+    busy:false, cupOfferDeclined:false, cupAutoOfferedTurn:'', scanChoosing:false, ended:false, hideUsed:[false,false], armed:false, shakeOffered:new Set(), shaken:false, cpuShaken:false, hiddenShake:[false,false], fourCombo:null, doubleShake:false, cpuDoubleShake:false};
+  /* v3.0.05 (GPT v0.1.127): 초기 손패 총통 — 첫 장 자동 흔들기 후 나머지 3장 폭탄 시 4배 */
+  game.openingHandTong=[game.you,game.cpu].map(hand=>new Set(openingTableTongCards(hand).map(card=>card.month)));
+  game.openingTongShaken=[new Set(),new Set()];
   game.chars=pendingChars??matchChars??defaultChars(); matchChars=game.chars; pendingChars=null; refreshCharacterVisuals();
   phase((openingPlayer===0?'내가 선공':cpuName()+' 선공')+' · 첫 턴에는 히든을 쓸 수 없어요',openingPlayer);
   el('start').textContent='다시 시작';
@@ -7621,7 +7672,7 @@ async function begin(firstPlayer,stake=series.stake,setup=null){
   bgmStart();
   charSay(0,'greet',{force:true});
   setTimeout(()=>charSay(1,'greet',{force:true,silent:true}),1800);
-  const fourMonth=game.you.find(card=>game.you.filter(item=>item.month===card.month).length===4)?.month;
+  const fourMonth=game.openingHandTong[0].values().next().value;
   game.busy=true;
   render();
   await v302DealSequence();
@@ -7824,28 +7875,43 @@ async function selectCapture(matches,owner){
     },50);
   });
 }
+/* v3.0.05 (GPT v0.1.131~132): 실제 총점 기준으로 9월 열끗/쌍피 선택지를 비교한다 */
+function septemberScores(owner,card,cards=game.captured[owner]){
+  const without=cards.filter(item=>item!==card);
+  const potential=use=>roundScore(owner,cards.map(item=>item===card?{...item,cupUse:use}:item));
+  return {before:roundScore(owner,without),animal:potential('animal'),double:potential('double')};
+}
 async function chooseSeptember(owner){
-  const card=game.captured[owner].find(item=>isSeptemberCup(item)&&!item.cupUse);
+  const cards=game.captured[owner];
+  const card=cards.find(item=>isSeptemberCup(item)&&!item.cupUse);
   if(!card)return;
-  if(owner===0){
-    el('septemberCard').replaceChildren(face(card));
-    /* 0초 자동 선택: 현재 점수가 더 높아지는 쪽(CPU와 같은 합리적 정책, 동점이면 열끗) */
-    const auto=typeof scoring==='function'&&game?.captured?.[owner]?(()=>{
-      const before=card.cupUse; const cards=game.captured[owner];
-      card.cupUse='animal'; const a=scoring(cards);
-      card.cupUse='double'; const d=scoring(cards);
-      card.cupUse=before;
-      return d>a?'double':'animal';
-    })():'animal';
-    /* v0.3.8(항목1): 플레이어가 이번 턴에 9월 역할을 직접 골랐으므로 같은 턴의 offerCupSwitch 자동 팝업 중복 금지 */
-    if(game)game.cupAutoOfferedTurn=cupTurnKey();
-    card.cupUse=await chooseTimed(el('septemberDialog'),'animal',auto);
-  }else{
-    card.cupUse='animal';
-    const animalScore=scoring(game.captured[owner]);
-    card.cupUse='double';
-    if(scoring(game.captured[owner])<=animalScore)card.cupUse='animal';
+  const scores=septemberScores(owner,card,cards);
+  const animalGain=scores.animal-scores.before, doubleGain=scores.double-scores.before;
+  /* AI는 유리한 분류를 그대로 선택 */
+  if(owner!==0){
+    card.cupUse=scores.double>scores.animal?'double':'animal';
+    return;
   }
+  /* 최초 획득도 실제 총점이 증가하고 변경 후 총점이 7점 이상일 때만 자동 선택창·음성 안내.
+     6점 이하이거나 총점이 늘지 않으면 자동 열끗 처리(이미 고른 패는 유지) */
+  const animalEligible=animalGain>0&&scores.animal>=7;
+  const doubleEligible=doubleGain>0&&scores.double>=7;
+  if(!animalEligible&&!doubleEligible){
+    card.cupUse='animal';
+    return;
+  }
+  const describe=(points,gain)=>points+'점'+(gain>0?' (+'+gain+'점)':' (추가 점수 없음)');
+  el('septemberScore').textContent='열끗 '+describe(scores.animal,animalGain)+' · 쌍피 '+describe(scores.double,doubleGain);
+  el('septemberCard').replaceChildren(face(card));
+  const preferred=doubleEligible&&(!animalEligible||scores.double>scores.animal)?'double':'animal';
+  /* v0.3.8(항목1): 플레이어가 이번 턴에 9월 역할을 직접 골랐으므로 같은 턴의 offerCupSwitch 자동 팝업 중복 금지 */
+  if(game)game.cupAutoOfferedTurn=cupTurnKey();
+  announceCupScore('9월 패입니다. 열끗으로 쓰면 '+scores.animal+'점, 쌍피로 쓰면 '+scores.double+'점입니다.',doubleEligible&&(!animalEligible||doubleGain>animalGain)?'double':'animal');
+  const choice=chooseTimed(el('septemberDialog'),'animal',preferred);
+  card.cupUse=await choice;
+  /* 방금 선택한 열끗은 같은 점수 상태에서 다시 자동 안내하지 않는다 */
+  if(card.cupUse==='animal')game.cupOfferKey='animal|'+scores.animal+'|'+scores.double;
+  else game.cupOfferKey='';
 }
 function ownCup(){
   return game.captured[0].find(card=>isSeptemberCup(card)&&card.cupUse);
@@ -7905,12 +7971,17 @@ async function offerCupSwitch(){
     return false;
   }
   const cards=game.captured[0];
-  const before=roundScore(0,cards);
-  const other='double';
-  const after=roundScore(0,cards.map(item=>item===card?{...card,cupUse:other}:item));
-  /* 점수가 성립(0→양수)/증가할 때만, 같은 점수 상태에서는 한 번만 자동 오픈(거절 시 같은 상태 재팝업 금지,
-     점수 상태가 바뀌면 다시 물어본다) */
-  if(after<=before){
+  const converted=cards.map(item=>item===card?{...item,cupUse:'double'}:item);
+  /* v3.0.05 (GPT v0.1.131~132): 피 점수가 늘고, 실제 총점이 증가하며 변경 후 총점이 7점 이상일 때만 자동 안내 */
+  const currentPi=Math.max(0,piTotal(cards)-9);
+  const convertedPi=Math.max(0,piTotal(converted)-9);
+  if(convertedPi<=currentPi){
+    game.cupOfferDeclined=false; game.cupOfferKey='';
+    return false;
+  }
+  const before=roundScore(0,cards),after=roundScore(0,converted);
+  const gain=after-before;
+  if(gain<=0||after<7){
     game.cupOfferDeclined=false; game.cupOfferKey='';
     return false;
   }
@@ -7925,18 +7996,17 @@ async function offerCupSwitch(){
     return false;
   }
   game.cupAutoOfferedTurn=turnKey;
-  const curLabel=card.cupUse==='double'?'쌍피':'열끗';
-  const nextLabel=other==='double'?'쌍피':'열끗';
+  const curLabel='열끗', nextLabel='쌍피';
   el('cupMoveTitle').textContent='9월 '+curLabel+'을 '+nextLabel+'로 바꿀까요?';
-  el('cupMoveScore').textContent='현재 '+before+'점 · '+nextLabel+'로 바꾸면 '+after+'점이 됩니다.';
+  el('cupMoveScore').textContent='현재 '+before+'점 · '+nextLabel+'로 옮기면 '+after+'점 (+'+gain+'점)';
   el('cupMoveCard').replaceChildren(face(card));
   const form=el('cupMoveDialog').querySelector('form');
   const keep=form.querySelector('[data-cup-keep]'), convert=form.querySelector('[data-cup-convert]');
   if(keep){ keep.value=card.cupUse; keep.textContent=curLabel+' 유지'; }
-  if(convert){ convert.value=other; convert.textContent=nextLabel+'로 전환'; }
-  speak('cup');
-  if(await chooseTimed(el('cupMoveDialog'),card.cupUse,other)===other){
-    card.cupUse=other;
+  if(convert){ convert.value='double'; convert.textContent=nextLabel+'로 전환'; }
+  announceCupScore('쌍피로 옮기면 '+gain+'점 추가되어, 총 '+after+'점이 됩니다.','double');
+  if(await chooseTimed(el('cupMoveDialog'),card.cupUse,'double')==='double'){
+    card.cupUse='double';
     game.cupOfferKey=''; game.cupOfferDeclined=false;
     render();
     message('9월 패를 '+nextLabel+'로 바꿨어요. 현재 '+roundScore(0)+'점. '+pickPhrase('lbl:cupAppeal',V038_APPEAL.cup),0);
@@ -8015,7 +8085,7 @@ const V035_POOLS={
 };
 function awardEffectLabel(kind,moved,owner){
   if(kind==='bomb'){
-    const mult=owner===0?shakeMultiplier():2;
+    const mult=shakeMultiplier(owner);
     return pickPhrase('lbl:bomb',V035_POOLS.bomb)+' + 자동 흔들기 ×'+mult+(moved?' · 피 1장 이동':'');
   }
   const pool=AWARD_PHRASES[kind];
@@ -8226,15 +8296,19 @@ async function coinCardReward(owner,kind,points,card){
   try{await effect;}finally{sparks.remove();}
 }
 async function settlePig(){
-  if(game.pigAwarded)return;
+  if(game.pigAwarded||game.ended)return;
+  const isPig=card=>!card.bonus&&card.month===6&&card.art===2;
+  /* v3.0.05 (GPT v0.1.127): 실제 획득자에게만 1회 지급 — 뻑/바닥/손패/더미에 남아 있으면 아직 획득 전이므로 미지급,
+     회수(획득) 시 다음 settlePig 호출에서 지급한다 */
+  if(game.ppeokGroups?.has(6)||[game.board,game.you,game.cpu,game.pile].some(cards=>cards.some(isPig)))return;
   for(const owner of [0,1]){
-    const cards=game.pending?.owner===owner?game.pending.capturedBefore:game.captured[owner];
-    const pig=cards.find(card=>card.month===6&&card.art===2);
-    if(pig){
-      game.pigAwarded=true;
-      await coinCardReward(owner,'pig',7,pig);
-      return;
-    }
+    const pig=game.captured[owner].find(isPig);
+    if(!pig)continue;
+    /* 스냅샷은 표시 가드일 뿐 — 오래된 스냅샷으로 지급하지 않는다 */
+    if(game.pending?.owner===owner&&!game.pending.capturedBefore.includes(pig))continue;
+    game.pigAwarded=true;
+    await coinCardReward(owner,'pig',7,pig);
+    return;
   }
 }
 async function bonusEffect(bonus,owner,action='발견'){
@@ -8361,6 +8435,7 @@ async function useHandBonus(bonus){
   await redeemBonus(bonus,0);
   if(!game.pending)await checkScore(0);
   else{
+    await offerCupSwitch();
     phase('내 차례',0);
     message('상대 히든 유지 · 스캔하거나 바닥에 낼 손패를 선택하세요.',0);
   }
@@ -9652,15 +9727,17 @@ function scan(){
   render();
   el('board').querySelector('button')?.focus();
 }
-function transferPi(from,to,pending,excludedCard){
+function transferPi(from,to,pending,foundCard){
   const source=game.captured[from];
-  const eligible=source.filter(card=>card!==excludedCard&&piValue(card)>0);
-  const pi=eligible.find(card=>piValue(card)===1)
-    ??eligible.find(card=>piValue(card)===2)
-    ??eligible.find(card=>piValue(card)===3)
-    ??eligible[0];
-  if(!pi)return false;
-  transferCaptured(pi,from,to,pending);
+  const eligible=source.filter(card=>piValue(card)>0);
+  /* v3.0.05 (GPT v0.1.128): 실제 보유패 중 1피 → 없으면 쌍피(2피) → 3피 순.
+     스캔으로 찾은 패도 피 보상 후보에 포함하되, 같은 가치일 때만 별도 패를 우선한다 */
+  const pi=eligible.reduce((best,card)=>{
+    if(!best||piValue(card)<piValue(best))return card;
+    if(piValue(card)===piValue(best)&&best===foundCard&&card!==foundCard)return card;
+    return best;
+  },null);
+  if(!pi||!transferCaptured(pi,from,to,pending))return false;
   return pi;
 }
 function transferCaptured(card,from,to,pending){
@@ -9671,6 +9748,7 @@ function transferCaptured(card,from,to,pending){
   /* v0.3.6: 재렌더 전에 출발지(먹은 패 박스) 좌표를 실시간 측정해 두고, 다음 render 직후 비행 연출을 시작한다 */
   try{queueStealFlight(card,from,to);}catch{}
   source.splice(index,1);
+  if(isSeptemberCup(card)&&(from===0||to===0))game.cupOfferKey='';
   if(before>=7&&roundScore(from)<=6)game.goRecovery[from]=true;
   game.captured[to].push(card);
   if(pending){
@@ -9912,8 +9990,13 @@ function showScanResult(result){
   const blank=result.guess===null;
   const title=(result.scanner===0?'내':'상대')+' 스캔 '+(result.hit?'성공':'실패')+(blank?' · 빈자리 스캔':'');
   const selected=result.hit?result.found:result.guess;
-  return showCardResult([[result.hit?'찾은 패':'선택한 패',selected?[selected]:[]],
-    [result.to===0?'내가 받은 피':'상대가 받은 피',result.transferred?[result.transferred]:[]]],result.scanner,title,
+  /* v3.0.05 (GPT v0.1.128): 찾은 패가 피 보상으로 그대로 넘어갔으면 결과창에 한 번만 표시 */
+  const rewardLabel=result.to===0?'내가 받은 피':'상대가 받은 피';
+  const panels=result.hit&&selected&&selected===result.transferred
+    ?[['찾은 패 = '+rewardLabel,[selected]]]
+    :[[result.hit?'찾은 패':'선택한 패',selected?[selected]:[]],
+      [rewardLabel,result.transferred?[result.transferred]:[]]];
+  return showCardResult(panels,result.scanner,title,
     '',Math.max(1600,speedMs(2200)));
 }
 function showHiddenResults(captures,discarded,owner,moved){
@@ -10039,7 +10122,7 @@ function settlementQuote(winner,forcedScore,forcedReason){
   const fixedWin=forcedReason==='쓰리뻑';
   const lost=winner===1;
   const baseScore=forcedScore??roundScore(lost?1:0);
-  const shake=fixedWin?1:winner===0?shakeMultiplier():lost&&game.cpuShaken?2:1;
+  const shake=fixedWin||winner===null?1:shakeMultiplier(winner);
   const penalty=winner===null||forcedScore!==undefined||baseScore===0?{pi:false,light:false,go:false}:penaltyFor(winner);
   const goCount=winner===null||fixedWin?0:game.go[winner];
   const go=goReward(goCount);
@@ -10050,8 +10133,14 @@ function settlementQuote(winner,forcedScore,forcedReason){
   const factors=[['피박',penalty.pi?2:1],['광박',penalty.light?2:1],['멍따(열끗 7장 이상)',animalMultiplier],[hiddenShakeActive?'히든 흔들기':'흔들기',shake],['독박(고박)',penalty.go?2:1],[goCount+'고 배수',go.multiplier],['이월 2배판',winner!==null&&!fixedWin&&game.doubleRound?2:1]].filter(([,value])=>value>1);
   const score=factors.reduce((total,[,value])=>total*value,subtotal);
   const computed=winner===null?0:score*coinsPerPoint();
-  const payout=winner===null?0:Math.min(computed,lost?profile.balance:profile.cpuBalance);
-  return {lost,baseScore,goCount,go,subtotal,factors,score,computed,payout};
+  /* v3.0.05 (GPT v0.1.127): 정산 한도 = min(계산액, 승자 현재 잔액, 패자 현재 잔액) — 고/스톱 미리보기와 실제 정산 동일 */
+  const winnerBalance=winner===null?0:Math.max(0,lost?profile.cpuBalance:profile.balance);
+  const loserBalance=winner===null?0:Math.max(0,lost?profile.balance:profile.cpuBalance);
+  const payout=winner===null?0:Math.min(computed,winnerBalance,loserBalance);
+  const winnerLimited=payout<computed&&winnerBalance<=loserBalance;
+  const loserLimited=payout<computed&&loserBalance<=winnerBalance;
+  const allIn=winner!==null&&loserBalance>0&&payout===loserBalance;
+  return {lost,baseScore,goCount,go,subtotal,factors,score,computed,payout,winnerBalance,loserBalance,winnerLimited,loserLimited,allIn};
 }
 // All reward amounts use the initial room stake, not the doubled live stake.
 const doubleStreakMultipliers=Object.freeze({2:10,3:20,4:30,5:40,6:50,7:100,8:250,9:500,10:1000});
@@ -10172,7 +10261,7 @@ async function v302DealSequence(){
 }
 function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   if(game.ended)return;
-  const {lost,baseScore,goCount,go,subtotal,factors,score,computed,payout:quotedPayout}=settlementQuote(winner,forcedScore,forcedReason);
+  const {lost,baseScore,goCount,go,subtotal,factors,score,computed,payout:quotedPayout,winnerLimited,loserLimited,allIn}=settlementQuote(winner,forcedScore,forcedReason);
   const payout=deferPayout?0:quotedPayout;
   const nextStake=deferPayout?coinsPerPoint()*2:series.stake;
   const deferredLabel=deferPayout?(winner===1?currentAI().name+' 묻고 더블! · ':'묻고 더블! · ')+'이번 판 정산 0코인 · 다음 판 점당 '+nextStake.toLocaleString('ko-KR')+'코인':'';
@@ -10265,7 +10354,10 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   const coinRows=[];
   if(winner!==null){
     coinRows.push(['판돈 환산',score+'점 × '+coinsPerPoint().toLocaleString('ko-KR')+' = '+computed.toLocaleString('ko-KR')]);
-    if(!deferPayout&&payout<computed)coinRows.push(['패자 잔액 한도',computed.toLocaleString('ko-KR')+' → '+coins+' 코인']);
+    if(!deferPayout&&payout<computed){
+      const cap=winnerLimited&&loserLimited?'양쪽 잔액 한도':winnerLimited?(lost?'상대 보유 코인 한도':'내 보유 코인 한도'):(lost?'내 잔액 한도':'상대 잔액 한도');
+      coinRows.push([cap+(allIn?' · 올인':''),computed.toLocaleString('ko-KR')+' → '+coins+' 코인']);
+    }else if(!deferPayout&&allIn)coinRows.push([lost?'내 잔액 전액 정산':'상대 잔액 전액 정산',coins+' 코인 · 올인']);
   }
   const startBalance=game.openingBalance??beforeBalance;
   coinRows.push(['대국 시작 잔액',startBalance.toLocaleString('ko-KR')+' 코인',true]);
@@ -10325,7 +10417,7 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   }
   playParties(parties,dialog);
 }
-function shakeMultiplier(){return game.doubleShake?4:game.shaken?2:1;}
+function shakeMultiplier(owner=0){return owner===0?(game.doubleShake?4:game.shaken?2:1):(game.cpuDoubleShake?4:game.cpuShaken?2:1);}
 function qualifiesForGo(owner,score=roundScore(owner)){
   const prior=game.lastGoScore[owner];
   return score>=7&&(game.goRecovery[owner]?score>=prior:score>prior);
@@ -10446,6 +10538,18 @@ async function finishRegular(winner,showStop=false,allowDouble=true){
   }
   finish(winner);
 }
+/* v3.0.05 (GPT v0.1.127): 스톱 버튼 황금 '올인!' 배지 — 상대(패자) 잔액 전액을 획득할 수 있을 때만 표시.
+   내 잔액 제한만 걸린 경우에는 표시하지 않는다 */
+function updateStopLimit(quote){
+  const stop=el('goDialog').querySelector('[value="stop"]');
+  stop.classList.toggle('all-in',quote.allIn);
+  el('stopAllIn').hidden=!quote.allIn;
+  const limit=el('stopLimit');
+  limit.classList.toggle('all-in',quote.allIn);
+  const cap=quote.winnerLimited&&quote.loserLimited?'양쪽 잔액 한도':quote.winnerLimited?'내 보유 코인 한도':'상대 잔액 한도';
+  const details=quote.payout<quote.computed?cap+' 적용 · 원래 정산액 '+quote.computed.toLocaleString('ko-KR')+'코인':'';
+  limit.textContent=quote.allIn?'상대 코인 전액 획득! 더 고할 필요 없어요.'+(details?' · '+details:''):details;
+}
 async function checkScore(owner){
   if(game.ended)return;
   await checkMissions();
@@ -10473,7 +10577,7 @@ async function checkScore(owner){
       el('goCpuPoints').textContent=roundScore(1,visibleCaptures(1))+'점';
       el('stopFormula').textContent=first+(expression?' × '+expression:'')+' = '+quote.score.toLocaleString('ko-KR')+'점';
       el('stopCoin').textContent='+'+quote.payout.toLocaleString('ko-KR')+' 코인';
-      el('stopLimit').textContent=quote.payout<quote.computed?'상대 잔액 한도 적용 · 원래 정산액 '+quote.computed.toLocaleString('ko-KR')+'코인':'';
+      updateStopLimit(quote);
       const roomEligible=canEnterRoom(series.stake,profile.balance);
       el('goDoubleButton').disabled=!roomEligible;
       el('goDoubleInfo').textContent=roomEligible?'묻고 더블 · '+(game.streakMode==='double'?'연승 계속':'일반 연승 초기화, 더블 2연승 도전')+' · 정산 0코인 · 다음 판 점당 '+(coinsPerPoint()*2).toLocaleString('ko-KR')+'코인':roomLimitText(series.stake)+' · 다음 판 입장 불가';
@@ -10531,50 +10635,53 @@ async function checkScore(owner){
   await finishRegular(owner,true);
   }finally{goStopGate=false;}
 }
-async function takeTurn(card,owner,hidden){
-  const hand=owner===0?game.you:game.cpu;
-  const lastMove=hand.length+game.debt[owner]===1;
-  if(owner===1||lastMove){
-    for(const bonus of [...game.bonusHands[owner]])await redeemBonus(bonus,owner);
-  }
-  const priorOwner=game.pending?.owner;
-  let submittedTarget;
-  if(priorOwner!==undefined){
-    render();
-    if(card){
-      const matches=visibleBoard(owner).filter(item=>item.month===card.month);
-      const autoPair=game.drawsLeft>1&&matches.length===2&&hand.filter(item=>item.month===card.month).length===2;
-      submittedTarget=autoPair?matches[0]:await selectCapture(matches,owner);
-    }
-    const submitted=card?placeCardPreview(card,submittedTarget,hidden):null;
-    phase((owner===0?'나':cpuName())+(card?(hidden?' · 바닥에 히든패 냄':' · 바닥에 손패 냄'):' · 무지패 버림'),owner);
-    await pausePresentation(550);
-    await reveal();
-    submitted?.remove();
-    await checkScore(priorOwner);
-    if(game.ended)return;
-  }
-  const sameMonth=card?hand.filter(item=>item.month===card.month):[];
-  const bomb=canBombWith(card,hand,game.board);
-  const autoPair=game.drawsLeft>1&&sameMonth.length===2&&
-    game.board.filter(item=>item.month===card.month).length===2
-    ?sameMonth.find(item=>item!==card):null;
-  if(bomb&&owner===1){
-    game.cpuShaken=true;
-    if(hidden){
-      /* v0.3.7(item21): 상대(CPU) 히든 흔들기는 내 화면에 공개 배너·음성·반응을 누설하지 않는다 */
-      markSecretShake(1);
+async function showShakeCards(owner,cards,label='흔들기 ×2'){
+  const effect=playEffect('qualify',label,1250,true,owner);
+  const row=document.createElement('div');
+  row.className='reveal-cards shake-display';
+  row.append(...cards.map((item,index)=>{
+    const node=face(item);
+    node.style.setProperty('--shake-index',index);
+    return node;
+  }));
+  el('overlay').append(row);
+  await effect;
+  row.remove();
+}
+async function applyTurnShake(owner,card,sameMonth,bomb,hidden=false){
+  if(!card)return;
+  const openingShaken=game.openingTongShaken?.[owner];
+  if(bomb){
+    const openingDouble=openingShaken?.has(card.month);
+    if(owner===0){
+      if(openingDouble||game.fourCombo?.month===card.month&&game.fourCombo.turn===game.turns[0])game.doubleShake=true;
+      game.shaken=true;
+      phase(shakeMultiplier(0)===4?'총통 따따블 ×4 · 폭탄':'자동 흔들기 + 폭탄',0);
+      playShakeSwing(); speak('shake'); charSay(0,'shake',{force:true});
     }else{
-      phase(cpuName()+' · 자동 흔들기 + 폭탄',1);
-      /* v0.3.7: 상대 흔들기 선언도 화면 흔들림 + '흔들어요' 안내 + 캐릭터 흔들기 멘트 */
-      playShakeSwing(); speak('shake'); charSay(1,'shake',{force:true});
+      if(openingDouble)game.cpuDoubleShake=true;
+      game.cpuShaken=true;
+      if(hidden){
+        /* v0.3.7(item21): 상대(CPU) 히든 흔들기는 내 화면에 공개 배너·음성·반응을 누설하지 않는다 */
+        markSecretShake(1);
+      }else{
+        phase(cpuName()+' · '+(shakeMultiplier(1)===4?'총통 따따블 ×4 · 폭탄':'자동 흔들기 + 폭탄'),1);
+        /* v0.3.7: 상대 흔들기 선언도 화면 흔들림 + '흔들어요' 안내 + 캐릭터 흔들기 멘트 */
+        playShakeSwing(); speak('shake'); charSay(1,'shake',{force:true});
+      }
     }
-  }else if(bomb){
-    if(game.fourCombo?.month===card.month&&game.fourCombo.turn===game.turns[0])game.doubleShake=true;
-    game.shaken=true;
-    phase('자동 흔들기 + 폭탄',0);
-    playShakeSwing(); speak('shake'); charSay(0,'shake',{force:true});
-  }else if(owner===0&&sameMonth.length>=3&&!game.shakeOffered.has(card.month)){
+    return;
+  }
+  /* v3.0.05 (GPT v0.1.127): 초기 손패 총통 — 첫 장을 낼 때 자동 흔들기, 이후 나머지 세 장으로 폭탄 처리하면 승리 점수 4배 */
+  if(sameMonth.length===4&&game.openingHandTong?.[owner].has(card.month)&&!openingShaken.has(card.month)){
+    openingShaken.add(card.month);
+    if(owner===0){game.shaken=true;game.shakeOffered.add(card.month);}
+    else game.cpuShaken=true;
+    if(hidden&&owner===1)markSecretShake(1);
+    else await showShakeCards(owner,sameMonth,'총통 자동 흔들기 ×2');
+    return;
+  }
+  if(owner===0&&sameMonth.length>=3&&!game.shakeOffered.has(card.month)){
     game.shakeOffered.add(card.month);
     el('shakeInfo').textContent=monthLabel(card)+' 패 '+sameMonth.length+'장 · '+(sameMonth.length===4?'흔든 뒤 다음 차례에 남은 세 장으로 폭탄을 쓰면 승리 점수가 4배입니다.':'흔들고 이기면 점수가 2배가 됩니다.');
     el('shakeCards').replaceChildren(...sameMonth.map(item=>face(item)));
@@ -10606,6 +10713,36 @@ async function takeTurn(card,owner,hidden){
       }
     }
   }
+}
+async function takeTurn(card,owner,hidden){
+  const hand=owner===0?game.you:game.cpu;
+  const lastMove=hand.length+game.debt[owner]===1;
+  if(owner===1||lastMove){
+    for(const bonus of [...game.bonusHands[owner]])await redeemBonus(bonus,owner);
+  }
+  const priorOwner=game.pending?.owner;
+  let submittedTarget;
+  if(priorOwner!==undefined){
+    render();
+    if(card){
+      const matches=visibleBoard(owner).filter(item=>item.month===card.month);
+      const autoPair=game.drawsLeft>1&&matches.length===2&&hand.filter(item=>item.month===card.month).length===2;
+      submittedTarget=autoPair?matches[0]:await selectCapture(matches,owner);
+    }
+    const submitted=card?placeCardPreview(card,submittedTarget,hidden):null;
+    phase((owner===0?'나':cpuName())+(card?(hidden?' · 바닥에 히든패 냄':' · 바닥에 손패 냄'):' · 무지패 버림'),owner);
+    await pausePresentation(550);
+    await reveal();
+    submitted?.remove();
+    await checkScore(priorOwner);
+    if(game.ended)return;
+  }
+  const sameMonth=card?hand.filter(item=>item.month===card.month):[];
+  const bomb=canBombWith(card,hand,game.board);
+  const autoPair=game.drawsLeft>1&&sameMonth.length===2&&
+    game.board.filter(item=>item.month===card.month).length===2
+    ?sameMonth.find(item=>item!==card):null;
+  await applyTurnShake(owner,card,sameMonth,bomb,hidden);
   const bombOrigins=bomb?new Map(sameMonth.map(item=>[
     item.id,el(owner===0?'hand':'cpu').querySelector('[data-card="'+item.id+'"]')?.getBoundingClientRect()
   ])):null;
@@ -10632,6 +10769,7 @@ async function takeTurn(card,owner,hidden){
       await checkScore(owner);
       if(game.ended)return;
     }
+    if(owner===0&&!isLastTurn(owner)&&game.pending)await offerCupSwitch();
     phase(owner===0?'히든 처리 완료 · 상대 차례':'상대 히든 처리 완료 · 내 차례',owner);
   }
   else{
@@ -11952,7 +12090,14 @@ function fitPlayerPopups(){
       }
     }
   }else{
-    for(const prop of ['--v33-zone-l','--v33-zone-t','--v33-zone-w','--v33-zone-h','--v33-zone-cx','--v33-zone-cy','--v33-notice-max','--v32-guide-bottom','--v32-notice-max'])gameTable.style.removeProperty(prop);
+    for(const prop of ['--v33-zone-l','--v33-zone-t','--v33-zone-w','--v33-zone-h','--v33-zone-cx','--v33-zone-cy','--v33-notice-max','--v32-guide-bottom','--v32-notice-max','--v305-safe-cy','--v305-safe-maxh'])gameTable.style.removeProperty(prop);
+    /* v3.0.05: 특수패·히든 안내 배너는 바닥패 공용 존(shared) 중앙에만 — 내 먹은 패 띠 침범 0px */
+    const sharedSafe=document.querySelector('#gameStage .shared');
+    const sharedSafeRect=sharedSafe?sharedSafe.getBoundingClientRect():null;
+    if(sharedSafeRect&&sharedSafeRect.width>10&&sharedSafeRect.height>10){
+      gameTable.style.setProperty('--v305-safe-cy',(sharedSafeRect.top+sharedSafeRect.height/2).toFixed(1)+'px');
+      gameTable.style.setProperty('--v305-safe-maxh',Math.max(40,sharedSafeRect.height-6).toFixed(1)+'px');
+    }
     for(const seatEl of [cpuSeat,youSeat]){
       if(!seatEl)continue;
       for(const prop of ['--v33-eff-left','--v33-eff-top','--v33-eff-w','--v33-eff-h'])seatEl.style.removeProperty(prop);
