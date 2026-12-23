@@ -1,3 +1,20 @@
+# Hidden Matgo (히든 맞고) v3.0.03 작업 메모
+
+## v3.0.03 (2026-12-23) — 신맞고 규격·화투패 고정·직접 뺏기·캐릭터 스크롤
+
+- 버전: `<title>히든맞고 v3.0.03</title>` / `.version` `v3.0.03 · 체험판` / eyebrow `HIDDEN MATGO v3.0.03 · CHARACTER SELECT`. CSS는 `<style>` 맨 끝 `@media (orientation:landscape)` v3.0.03 블록 한 곳에 추가(세로형 무변경).
+- **화투패 클린화**: 가로형 `.table .card.front/.back` 및 `dialog .card.front` — `border:0; border-radius:4px; padding:0`, 두께 그림자 제거(옅은 1px 그림자만). 상태 표시(scan-choice/capture-choice/revealed-hidden/secret/matchable)는 border 대신 `box-shadow` 빛 링. 월 라벨 `>small`은 하단 왼쪽 아주 작게(6~9px, container `cqw`), `×2` 피 배지도 같은 크기.
+- **바닥패 고정 크기**: `v3FitCardTiersNow()`가 `innerHeight*.144`(≤104px)·`innerWidth*.085` 기준으로 `--floor-h/--floor-w`(px)를 `.table`에 설정. `#board`는 `grid-template-columns:repeat(var(--floor-cols,4),var(--floor-w))` + `grid-auto-rows:var(--floor-h)` + `column-gap:.45w/row-gap:.12h`. `render()`가 BoardNode 수에 따라 `--floor-cols` 4/5/6 설정(8장 이하 4열, 9~10장 5열, 11장+ 6열). 실측 844×390 34×56, 780×360 32×52, 915×412 36×59, 1280×720 64×104, 1280×590 52×85 — 2/4/8/10/12장 모두 0px 변동.
+- **먹은 패 띠**: `scheduleCardFit`/`fitCardLayout`의 가로형 `--fit-taken-card` 동적 fitCards 제거 → `v3FitCardTiersNow`가 띠 높이-5px 기준으로 고정 px. `.capture` 폭 `floor-w*14` 중앙, `h3`·`.capture-badges`·`.capture-head` `display:none`, `.capture-pile>.card:not(:first-child){margin-left:-50%}`, 그룹 간 `0.5w+5px`.
+- **격자**: `--p-pad:12~16px`(프레임 9px 안쪽), `--p-left:clamp(54px,5.4cqw,84px)`, `--p-side:clamp(90px,11.4cqw,170px)`, `--p-strip/--p-top/--p-bot:clamp(40px,10.8cqh,68px)`, `--p-slot:clamp(22px,5cqh,34px)`, `--p-handrow` +6px. `.player-profile` 외곽 border 제거·여유 패딩 → 프레임 겹침 0(844 clearance 3px, 1280 6.8px).
+- **공용 구역**: `.shared` 폭 `min(100%, floor-w*9+24px)` 중앙 정렬, `.board-with-special` 2열(`draw board`)+1행, padding-bottom `--p-slot+4px`. `#drawPile` 높이 `floor-h*1.34`. `#boardGuidance`/`#promptSlot`은 `position:absolute;bottom:2px` 고정 슬롯(그리드 흐름에서 제외 — 팝업이 컬럼 폭을 밀지 않음) → 캡처 프롬프트 표시 전/후 `#board`·바닥패 rect 변화 0.0px.
+- **먹기 2장 겹침**: `.placement-target{overflow:visible;position:relative}`, `.stack-play`는 절대 배치 `width/height:100%`, `translateX(-50%)`, `.stack-up{top:-22%}`/`.stack-down{top:+22%}`. `.discard-play`·`.scan-empty`는 `#board` 절대 배치(그리드 칸 미차지 → 9~10장 ppeok 시 3열로 밀리지 않음).
+- **선공 결정**: `decideOpeningOrder()` 8장(뒤집힘) + 가운데 `.opening-deck`(3장 3D). 각 카드에 inline `gridColumn/gridRow`(좌측 2×2 = 열1·2, 더미 = 열3, 우측 2×2 = 열4·5). `#openingOrder` 투명 배경 그리드(1fr + 상태 알약), `.opening-head` 숨김. 상태 문구 '선공 결정 · 덮인 패 8장 중 한 장을 고르세요.' → 월 라벨·`OO님 先` 섬광 → begin() 1.2초 딜링. `fitOpeningCards()` 가로분기는 인라인 스타일 정리만.
+- **히든/스캔 결과 팝업**: `#hiddenResults` 파스텔 그라디언트(`#FFFDF2→#E4FAEE`)+`#7FCBAA` 테두리, `.hidden-result` 흰 카드/`.hidden-result:last-child` 크림, `.hidden-owner` 13~20px 짙은 초록(`#1F4A39`), `strong` 12~16px, 카드 `clamp(34px,9cqh,62px)` 무테두리.
+- **직접 뺏기**: `chooseSpecialCapture()`에서 `#stealDialog.showModal()`·`renderStealDialog`·`fitStealDialog` 호출 제거. `#cpuEat.classList.add('steal-active')` → 띠 금색 펄스 + `.special-pick-card`만 반짝 링/밝기, 나머지는 흐림. 7초 타이머·`specialPickSeconds`·`#specialPickGuide`(고정 슬롯)·`pick.press` 유예·시간 초과 무작위 자동 선택·반환 `{card,automatic}`·`transferCaptured`/`queueStealFlight` 그대로. 실측: 팝업 open 0회, 7002ms 자동 선택 자동=true.
+- **캐릭터 선택 스크롤**: 가로형 `.char-grid` 5열 고정, `grid-auto-rows:max-content`, `overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y`, `.char-card img{aspect-ratio:1;height:auto}`. 844×390·780×360·915×412·1280×590에서 스크롤 끝까지 내려 마지막 카드(만복) 확인, 1280×720은 10명 모두 표시.
+- 검증: 자동 대국 5해상도(844×390·780×360·915×412·1280×720·1280×590) resultReached·콘솔 에러 0·요청 실패 0·위반 0, 390×844 `#rotateOverlay`. 844/1280에서 프롬프트 표시 전후 바닥판 rect 0.0px, 2장 겹침 미리보기 잘림 0(ancestor overflow 없음, viewport 내).
+
 # Hidden Matgo (히든 맞고) v3.0.02 작업 메모
 
 ## v3.0.02 (2026-12-23) — 신맞고 스피드 TOP 8 + `히든!` 겹침 수정 통합
