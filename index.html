@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8FE3B2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v3.0.08</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8FE3B2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v3.0.09</title>
 <script>/* v0.2.6: 화투패 이미지 사전 로드·디코드(0ms 즉시 그리기) */
 (function(){var b='./assets/v3.0.00/cards/',u=[];for(var i=0;i<48;i++)u.push(b+i+'.png');u.push('./assets/v0.1.9/joker.svg','./assets/v0.1.9/hidden.webp');var c=window.__cardArtCache={};u.forEach(function(s){var im=new Image();im.decoding='sync';im.loading='eager';im.src=s;var p=typeof im.decode==='function'?im.decode().catch(function(){}):Promise.resolve();c[s]={img:im,ready:p};});})();
 </script>
@@ -6526,6 +6526,341 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
   #goDialog[open].peeking .choice-timer,#goDialog[open].peeking .choice-gauge{width:clamp(120px,20vw,220px)!important;align-self:center!important}
 }
 
+
+/* ============================================================
+   히든 맞고 v3.0.09 — 백로그 16종 + 묻고 더블(×2)/따따블(×4) 체인
+   ① 스캔 성공 선노출 제거 ② 스캔 빈자리 전용 슬롯 ③ 손패 왼쪽 정렬 + 자동 치기 오른쪽 끝
+   ④ 먹은 패 광|10|띠|피 4구역 고정 + 쌍피 배지 왼쪽 ⑤ 손패 폭에 맞춘 일자 정렬 + 먹은 패 확대
+   ⑥ 붉은 체크무늬 패 뒷면 + 가는 빨간 라운딩 테두리 ⑦ 먹을 수 있는 손패 강조(노란 구슬+화살표)
+   ⑧ 스페셜 오버레이 글씨 삭제 ⑨ 안내 팝업 좌측 공백 이동 + 히든/스캔 사용 모서리 반투명 표기
+   ⑩ 버튼·미션·9월 열끗 전환 깔끔화 ⑪ 귀엽고 굵은 한글 웹폰트(Jua, 로컬 woff2 + 시스템 둥근체 폴백)
+   ⑫ 고/스톱 팝업(스톱 왼/고 오른, 금액 중앙, 자명종+큰 숫자, 손가락 왕복)
+   ⑬ 돼지 질주·황금 쏟아짐·폭탄 연출 ⑭ 정산 페이지 개편(이겼다!/내놔!, 박스 폭 축소)
+   ⑮ 별빛·보케·금가루 파티클 Canvas + 통통한 고(Go) 타이포 ⑯ 승패 후 묻고 더블/따따블 버튼
+   (가로형 한정 — 세로형 CSS/DOM 무변경)
+   ============================================================ */
+@font-face{font-family:'Jua';src:url('./assets/v3.0.09/fonts/Jua-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+html,body,button,input,select,textarea,dialog,#gameViewport,#gameViewport *,#toast,#partyLayer,#partyLayer *,#v309Fx{font-family:'Jua','Apple SD Gothic Neo','Nanum Gothic','Malgun Gothic',system-ui,sans-serif!important}
+
+@media (orientation:landscape){
+  /* ---------- ③⑤ 손패 왼쪽 정렬 · 일자 대칭 · 자동 치기 버튼(오른쪽 끝) ---------- */
+  #gameViewport #gameStage{--p-strip:clamp(44px,12.2cqh,98px)!important}
+  #gameViewport #gameStage .arena .shared,
+  #gameViewport #gameStage .arena #cpuEat,
+  #gameViewport #gameStage .arena #youEat{width:min(100%,var(--v309-colw,100%))!important;max-width:100%!important;justify-self:center!important}
+  #gameViewport #gameStage #board{column-gap:clamp(calc(var(--floor-w) * .32),2.8cqw,calc(var(--floor-w) * 1.0))!important}
+  #gameViewport #gameStage #autoPlay{
+    grid-area:hand!important;align-self:end!important;justify-self:end!important;z-index:16!important;
+    margin:0 calc(var(--v309-hand-off,0px) + 1px) 3px 0!important;
+    width:var(--fit-hand-card,var(--p-hand))!important;height:auto!important;aspect-ratio:8/13!important;
+    max-height:calc(var(--fit-hand-card,var(--p-hand)) * 1.625)!important;
+    padding:2px 0!important;gap:2px!important;border-radius:12px!important;
+    border:2.5px solid #fff!important;overflow:hidden!important;
+    background:linear-gradient(180deg,#E9FBF2,#8FE0C0)!important;color:#134A36!important;
+    box-shadow:0 0 0 2px rgba(255,255,255,.6),0 2px 6px rgba(20,80,60,.22)!important;
+    font-size:clamp(10px,2.2cqh,20px)!important;line-height:1.05!important;text-shadow:none!important;
+  }
+  #gameViewport #gameStage #autoPlay[hidden]{display:none!important}
+  #gameViewport #gameStage #autoPlay i{font-style:normal!important;font-size:1.25em!important;line-height:1!important}
+  #gameViewport #gameStage #autoPlay span{display:block!important;text-align:center!important;letter-spacing:-.02em!important}
+  #gameViewport #gameStage #autoPlay.on{background:linear-gradient(180deg,#FFE88A,#FFA53C)!important;color:#5A2600!important;box-shadow:0 0 0 2.5px #FFF3A8,0 0 16px rgba(255,170,50,.85)!important;animation:v308-auto-pulse .8s ease-in-out infinite alternate!important}
+
+  /* ---------- ② 스캔 빈자리 전용 슬롯(화투패와 분리) ---------- */
+  #gameViewport #gameStage .v309-scan-slot{
+    position:absolute!important;right:6px!important;top:50%!important;transform:translateY(-50%)!important;
+    width:clamp(44px,calc(var(--v309-guide-w,120px) - 8px),calc(var(--floor-w) * 1.6))!important;
+    min-width:0!important;height:auto!important;aspect-ratio:8/13!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    border:2.5px dashed #2E8F79!important;border-radius:12px!important;
+    background:rgba(255,255,255,.82)!important;color:#1D6B58!important;
+    font-size:clamp(9px,1.6cqh,15px)!important;font-weight:900!important;line-height:1.1!important;
+    box-shadow:0 0 0 3px rgba(255,255,255,.65),0 0 14px rgba(111,227,208,.65)!important;
+    cursor:pointer!important;z-index:12!important;padding:2px!important;box-sizing:border-box!important;
+  }
+  #gameViewport #gameStage .v309-scan-slot:disabled{opacity:.7!important}
+  #gameViewport #gameStage .v309-scan-slot.v309-slot-found{border-style:solid!important}
+  #gameViewport #gameStage .v309-scan-slot .card{position:static!important;width:100%!important;height:auto!important;aspect-ratio:8/13!important;min-height:0!important;margin:0!important}
+
+  /* ---------- ④ 먹은 패: 광|10|띠|피 4구역 고정 + 쌍피 배지 왼쪽 ---------- */
+  #gameViewport #gameStage .arena .capture{
+    display:grid!important;grid-template-columns:auto repeat(4,minmax(0,1fr))!important;
+    align-items:center!important;column-gap:clamp(3px,.6cqw,8px)!important;
+    padding:2px clamp(4px,.55cqw,8px)!important;justify-content:stretch!important;
+  }
+  #gameViewport #gameStage .arena .capture .penalty-badges{grid-column:1!important;justify-self:start!important}
+  #gameViewport #gameStage .arena .capture .capture-group,
+  #gameViewport #gameStage .arena .capture .capture-group.is-empty{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    gap:clamp(2px,.35cqw,5px)!important;margin:0!important;padding:0!important;
+    min-width:0!important;max-width:100%!important;overflow:visible!important;flex:none!important;position:relative!important;
+    background:transparent!important;box-shadow:none!important;border:0!important;
+  }
+  #gameViewport #gameStage .arena .capture .capture-group.is-empty{visibility:visible!important;opacity:1!important;pointer-events:none!important}
+  #gameViewport #gameStage .arena .capture .capture-group.is-empty .capture-pile{visibility:hidden!important}
+  #gameViewport #gameStage .arena .capture .capture-group.is-empty h3{opacity:.32!important}
+  #gameViewport #gameStage .arena .capture .capture-group[data-type="광"]{grid-column:2!important}
+  #gameViewport #gameStage .arena .capture .capture-group[data-type="십"]{grid-column:3!important}
+  #gameViewport #gameStage .arena .capture .capture-group[data-type="띠"]{grid-column:4!important}
+  #gameViewport #gameStage .arena .capture .capture-group[data-type="피"]{grid-column:5!important}
+  #gameViewport #gameStage .arena .capture .capture-group h3{
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    flex:none!important;width:clamp(14px,1.7cqw,28px)!important;min-width:0!important;overflow:visible!important;margin:0!important;padding:0!important;
+    font-size:clamp(8px,1.6cqh,14px)!important;line-height:1.05!important;font-weight:900!important;color:#2F6B55!important;
+    text-shadow:0 1px 0 rgba(255,255,255,.75)!important;white-space:nowrap!important;letter-spacing:-.04em!important;
+  }
+  #gameViewport #gameStage .arena .capture .capture-group h3 .capture-count{display:none!important}
+  #gameViewport #gameStage .arena .capture .capture-group[data-type="십"] h3 .capture-type{font-size:0!important}
+  #gameViewport #gameStage .arena .capture .capture-group[data-type="십"] h3 .capture-type::before{content:"10";font-size:clamp(8px,1.55cqh,13px)}
+  #gameViewport #gameStage .arena .capture .capture-pile{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;min-width:0!important;height:100%!important;padding:0!important;gap:0!important;overflow:visible!important}
+  #gameViewport #gameStage .table .card .pi-badge{left:1px!important;right:auto!important;bottom:1px!important;top:auto!important}
+
+  /* ---------- ⑥ 화투패 뒷면: 전통 붉은 체크무늬 + 가는 빨간 라운딩 테두리 ---------- */
+  #gameViewport #gameStage .table .card.back,
+  #gameViewport #gameStage #drawPileCards>.card.back{
+    background:
+      radial-gradient(120% 70% at 28% 10%,rgba(255,255,255,.26),rgba(255,255,255,0) 55%),
+      repeating-linear-gradient(45deg,rgba(255,228,170,.12) 0 2px,rgba(255,228,170,0) 2px 9px),
+      repeating-conic-gradient(from 0deg,#D7262E 0% 25%,#9E0E1A 0% 50%) 0 0 / 26% 26%!important;
+    border:2px solid #C21B28!important;border-radius:9px!important;
+    box-shadow:inset 0 0 0 2px rgba(255,236,196,.85),inset 0 0 0 3px #9E0E1A,0 1px 3px rgba(70,20,20,.35)!important;
+    box-sizing:border-box!important;overflow:hidden!important;
+  }
+  #gameViewport #gameStage .table .card.back i,
+  #gameViewport #gameStage #drawPileCards>.card.back i{
+    width:58%!important;border:1.5px solid #FFE3A8!important;border-radius:50%!important;
+    background:radial-gradient(circle at 34% 22%,#FF6E62 0%,#C01824 52%,#7C0812 100%)!important;
+    box-shadow:inset 0 0 0 2px #8E0C16,inset 0 0 0 3px rgba(255,227,168,.55),0 0 6px rgba(255,200,140,.45)!important;
+  }
+  #gameViewport #gameStage .table .card.back.sealed,
+  #gameViewport #gameStage #drawPileCards>.card.back.sealed{
+    border-color:#F0C8FF!important;
+    box-shadow:inset 0 0 0 2px rgba(255,244,255,.9),inset 0 0 0 3px #7A4AA8,0 0 10px #DCACFD!important;
+  }
+  #gameViewport #gameStage .table .card.back.sealed i,
+  #gameViewport #gameStage #drawPileCards>.card.back.sealed i{
+    background:radial-gradient(circle at 34% 22%,#E9C8FF 0%,#9C6BE0 52%,#5B3492 100%)!important;border-color:#FFF0D0!important;
+  }
+  #gameViewport #gameStage #drawPileCards{filter:drop-shadow(0 var(--pile-sy,4px) 0 #8E0E16) drop-shadow(0 calc(var(--pile-sy,4px) + 3px) 5px rgba(60,10,20,.35))!important}
+
+  /* ---------- ⑦ 먹을 수 있는 손패 강조: 살짝 상승 + 선명한 외곽선 + 노란 구슬/화살표 ---------- */
+  #gameViewport #gameStage .you-seat>#hand{overflow:visible!important}
+  #gameViewport #gameStage .table #hand>.card.matchable{
+    translate:0 -5px!important;z-index:3!important;
+    box-shadow:0 0 0 3.5px #FFE300,0 0 16px rgba(255,214,0,.95),0 4px 0 #D9A92E,0 6px 10px rgba(40,90,60,.35)!important;
+  }
+  #gameViewport #gameStage .table #hand>.card.matchable:hover{translate:0 -8px!important}
+  #gameViewport #gameStage .table #hand>.card.matchable::before{
+    content:""!important;position:absolute!important;left:50%!important;top:-11%!important;transform:translateX(-50%)!important;
+    width:clamp(10px,20%,22px)!important;height:auto!important;aspect-ratio:1!important;
+    border:0!important;border-radius:50%!important;
+    background:radial-gradient(circle at 34% 28%,#FFFBD0 0 16%,#FFDD2E 46%,#F5A400 100%)!important;
+    box-shadow:0 0 0 2px #fff,0 0 12px #FFC800,0 2px 4px rgba(120,70,0,.4)!important;
+    clip-path:none!important;filter:none!important;
+    animation:v309-bead .7s ease-in-out infinite alternate!important;z-index:6!important;pointer-events:none!important;
+  }
+  #gameViewport #gameStage .table #hand>.card.matchable::after{
+    content:""!important;position:absolute!important;left:50%!important;top:2%!important;transform:translateX(-50%)!important;
+    width:clamp(9px,17%,19px)!important;height:auto!important;aspect-ratio:1.05!important;
+    background:linear-gradient(180deg,#FFF06A,#FFB000)!important;
+    clip-path:polygon(0 0,100% 0,50% 100%)!important;
+    filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 3px rgba(120,70,0,.35))!important;
+    animation:v309-arrow .55s ease-in-out infinite alternate!important;z-index:6!important;pointer-events:none!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+  }
+  @keyframes v309-bead{from{top:-13%}to{top:-8%}}
+  @keyframes v309-arrow{from{top:0%}to{top:4%}}
+
+  /* ---------- ⑨ 안내 팝업 → 좌측 공백 레일 / 히든·스캔 사용 모서리 반투명 표기 ---------- */
+  #gameViewport #gameStage #boardGuidance{
+    left:6px!important;right:auto!important;top:4px!important;bottom:4px!important;
+    width:var(--v309-guide-w,140px)!important;max-width:var(--v309-guide-w,140px)!important;
+    height:auto!important;max-height:none!important;
+    flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    overflow:visible!important;padding:2px 0!important;box-sizing:border-box!important;
+    white-space:normal!important;text-align:center!important;
+  }
+  #gameViewport #gameStage #boardGuidance .guidance-box{
+    flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:clamp(3px,.9cqh,8px)!important;width:100%!important;max-width:100%!important;flex-wrap:wrap!important;
+  }
+  #gameViewport #gameStage #boardGuidance #phase,
+  #gameViewport #gameStage #boardGuidance #status{
+    display:inline-block!important;white-space:normal!important;text-align:center!important;
+    overflow:visible!important;text-overflow:clip!important;
+    font-size:var(--v309-gfs,12px)!important;line-height:1.2!important;
+    padding:2px 9px!important;max-width:100%!important;box-sizing:border-box!important;
+    word-break:keep-all!important;overflow-wrap:anywhere!important;
+  }
+  #gameViewport #gameStage #boardGuidance #phase:empty,
+  #gameViewport #gameStage #boardGuidance #status:empty{display:none!important}
+  #gameViewport #gameStage .board-with-special:has(#capturePrompt:not([hidden])) #boardGuidance :is(#phase,#status){
+    display:inline-block!important;height:auto!important;min-height:0!important;max-height:none!important;
+    padding:2px 9px!important;font-size:var(--v309-gfs,12px)!important;line-height:1.2!important;white-space:normal!important;
+    border-radius:999px!important;width:auto!important;max-width:100%!important;
+  }
+  #gameViewport #gameStage .board-with-special:has(#specialPickGuide:not([hidden])) #boardGuidance #specialPickGuide{
+    height:auto!important;min-height:0!important;max-height:none!important;padding:2px 8px!important;gap:4px!important;
+    font-size:var(--v309-gfs,12px)!important;letter-spacing:-.02em!important;
+  }
+  #gameViewport #gameStage #boardGuidance :is(#doubleRound,#specialPickGuide){
+    white-space:normal!important;justify-content:center!important;flex-wrap:wrap!important;
+    font-size:var(--v309-gfs,12px)!important;padding:2px 8px!important;max-width:100%!important;
+    box-sizing:border-box!important;height:auto!important;min-height:0!important;line-height:1.15!important;
+  }
+  #gameViewport #gameStage #boardGuidance #specialPickGuide .alarm-clock{width:1.3em!important;height:1.3em!important}
+  #gameViewport #gameStage #boardGuidance #specialPickGuide #specialPickSeconds{font-size:1em!important}
+
+  .v309-use-mark{
+    position:absolute!important;z-index:32!important;pointer-events:none!important;
+    font-family:'Jua','Apple SD Gothic Neo','Nanum Gothic',system-ui,sans-serif!important;font-weight:900!important;
+    color:rgba(255,255,255,.66)!important;
+    text-shadow:0 2px 0 rgba(20,90,70,.24),0 0 16px rgba(255,255,255,.6)!important;
+    letter-spacing:-.02em!important;line-height:1.05!important;text-align:right!important;white-space:nowrap!important;
+    animation:v309-usemark 1.55s ease-out both!important;
+  }
+  .v309-use-mark.you{right:1.6%!important;top:50%!important;transform:translateY(-50%)!important;font-size:clamp(24px,3.6cqw,62px)!important;animation-name:v309-usemark-mid!important}
+  .v309-use-mark.cpu{right:1.6%!important;top:2.2%!important;font-size:clamp(17px,2.3cqw,42px)!important;animation-name:v309-usemark-top!important}
+  @keyframes v309-usemark-mid{0%{opacity:0;transform:translate(18px,-50%)}16%{opacity:1;transform:translate(0,-50%)}74%{opacity:1}100%{opacity:0;transform:translate(-8px,-50%)}}
+  @keyframes v309-usemark-top{0%{opacity:0;transform:translateY(-10px)}16%{opacity:1;transform:none}74%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
+
+  /* ---------- ⑩ 우하단 버튼 · 미션 박스 · 9월 열끗 전환 깔끔화 ---------- */
+  #gameViewport #gameStage .bottom-band .actions button{
+    box-shadow:0 0 0 2px rgba(255,255,255,.95),inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(30,80,60,.16)!important;
+    color:#163F52!important;text-shadow:none!important;
+  }
+  #gameViewport #gameStage .bottom-band .actions #start{color:#5B2E00!important;text-shadow:none!important;box-shadow:0 0 0 2px #fff,inset 0 1px 0 rgba(255,255,255,.6),0 2px 4px rgba(200,110,50,.2)!important}
+  #gameViewport #gameStage .bottom-band .actions #sound{color:#0E3E58!important}
+  #gameViewport #gameStage .bottom-band .actions #sound[aria-pressed="false"]{color:#33454F!important}
+  #gameViewport #gameStage .bottom-band .actions #settingsButton{color:#5A1F3A!important}
+  #gameViewport #gameStage .bottom-band .actions button:active{transform:none!important;filter:brightness(.94)!important}
+  #gameViewport #gameStage .bottom-band .actions button#hide,
+  #gameViewport #gameStage .bottom-band .actions button#scan{
+    color:#ffffff!important;text-shadow:0 1px 1px rgba(0,0,0,.65)!important;
+    box-shadow:0 0 0 2.5px #ffffff,0 0 12px rgba(120,200,180,.38),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  }
+  #gameViewport #gameStage .bottom-band .actions button#hide.mode,
+  #gameViewport #gameStage .bottom-band .actions button#scan[aria-pressed="true"]{box-shadow:0 0 0 2.5px #ffffff,0 0 16px rgba(178,136,255,.9)!important}
+  #gameViewport #gameStage .bottom-band .ops button,
+  #gameViewport #gameStage .bottom-band .info-actions button{
+    box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 1px 3px rgba(30,80,60,.18)!important;
+  }
+  #gameViewport #gameStage .top-band #missionBox:not([hidden]){
+    box-shadow:0 0 0 2.5px rgba(255,255,255,.95),0 2px 6px rgba(40,110,70,.14)!important;
+    border:2.5px solid #fff!important;
+  }
+  #gameViewport #gameStage .top-band #missionBox[data-prize="coins"]{box-shadow:0 0 0 2.5px rgba(255,255,255,.95),0 2px 6px rgba(160,120,30,.18)!important}
+  #gameViewport #gameStage .top-band #missionBox[data-prize="pi"]{box-shadow:0 0 0 2.5px rgba(255,255,255,.95),0 2px 6px rgba(160,60,100,.16)!important}
+  #gameViewport #gameStage .top-band #missionBox.complete{box-shadow:0 0 0 2.5px #FFD24A,0 0 16px rgba(255,205,70,.75)!important}
+  #gameViewport #gameStage .top-band #missionBox #missionReward{color:#5A2E00!important}
+
+  /* ---------- ⑫ 고/스톱 팝업 디테일 ---------- */
+  #goDialog[open]{left:55%!important}
+  #goDialog[open] form [value="stop"]{order:1!important}
+  #goDialog[open] form [value="go"]{order:2!important}
+  #goDialog[open] #goCupButton{order:3!important}
+  #goDialog[open] #goDoubleButton{order:4!important}
+  #goDialog[open] #stopCoin{display:block!important;text-align:center!important;margin:0 auto!important}
+  #goDialog[open] #stopFormula{text-align:center!important}
+  #goDialog[open] .choice-timer{
+    position:absolute!important;right:clamp(8px,1.3cqw,16px)!important;top:clamp(6px,1.3cqh,12px)!important;
+    margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+    display:flex!important;align-items:center!important;gap:2px!important;font-size:0!important;width:auto!important;max-width:none!important;
+  }
+  #goDialog[open] .choice-timer .alarm-clock{width:clamp(18px,4.2cqh,30px)!important;height:clamp(18px,4.2cqh,30px)!important}
+  #goDialog[open] .choice-timer .choice-seconds{
+    font-size:clamp(18px,4.4cqh,32px)!important;line-height:1!important;padding:0 5px!important;
+    border-radius:9px!important;border-width:2px!important;min-width:1.7em!important;text-align:center!important;
+  }
+  #goDialog[open] .go-finger{position:relative!important;height:0!important;z-index:6;pointer-events:none!important;flex:none!important}
+  #goDialog[open] .go-finger i{
+    position:absolute!important;left:25%;top:calc(clamp(3px,.6cqh,6px) + clamp(38px,8.6cqh,62px) * .42)!important;transform:translateX(-50%)!important;
+    font-style:normal!important;font-size:clamp(20px,5.2cqh,36px)!important;line-height:1!important;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) drop-shadow(0 0 4px rgba(255,255,255,.6))!important;
+    animation:v309-finger .8s ease-in-out infinite alternate!important;
+  }
+  @keyframes v309-finger{from{left:25%}to{left:75%}}
+  #goDialog[open].peeking .choice-timer{background:transparent!important;border:0!important}
+  #goDialog[open] #goCupButton{
+    grid-column:1 / -1!important;justify-self:center!important;width:max-content!important;max-width:100%!important;
+    min-height:0!important;height:auto!important;padding:3px 12px!important;border-radius:999px!important;
+    font-size:clamp(10px,1.9cqh,14px)!important;line-height:1.1!important;
+    background:#FFF3C4!important;color:#6B3A00!important;border:2px solid #fff!important;box-shadow:none!important;text-shadow:none!important;
+  }
+  #goDialog[open] #goCupButton[hidden]{display:none!important}
+
+  /* ---------- ⑬ 돼지패 질주 · 황금패 쏟아짐 · 폭탄 연출 ---------- */
+  .v309-pig-run{
+    position:absolute!important;top:50%!important;left:-20%!important;z-index:33!important;pointer-events:none!important;
+    width:clamp(96px,15cqw,250px)!important;margin-top:calc(clamp(96px,15cqw,250px) * -.36)!important;
+    animation:v309-pig-cross 1.45s cubic-bezier(.3,.1,.55,.95) both!important;
+  }
+  .v309-pig-run svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 3px rgba(60,20,30,.35));animation:v309-pig-bob .2s ease-in-out infinite alternate}
+  .v309-pig-run .leg{transform-box:fill-box;transform-origin:50% 0%;animation:v309-pig-leg .16s steps(2,end) infinite alternate}
+  .v309-pig-run .leg.b{animation-delay:.08s}
+  @keyframes v309-pig-cross{0%{left:-20%}100%{left:104%}}
+  @keyframes v309-pig-bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6%) rotate(3deg)}}
+  @keyframes v309-pig-leg{from{transform:rotate(-26deg)}to{transform:rotate(28deg)}}
+
+  .v309-gold-pour{position:absolute!important;inset:0!important;z-index:33!important;overflow:hidden!important;pointer-events:none!important;border-radius:18px}
+  .v309-gold-pour i{position:absolute;top:-16%;left:var(--gx,50%);display:block;will-change:transform,opacity;
+    animation:v309-goldfall var(--gdur,1.15s) var(--gdelay,0s) cubic-bezier(.36,.03,.62,.9) both}
+  .v309-gold-pour i.coin{width:var(--gsz,26px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#FFFBD2 0 14%,#FFD84A 38%,#E59A0A 72%,#9C5A00 100%);
+    border:2px solid #FFF0A8;box-shadow:inset 0 -2px 0 rgba(130,70,0,.45),0 0 10px rgba(255,200,60,.85);
+    color:#8A4A00;font:900 calc(var(--gsz,26px) * .52)/1 'Jua',sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+  .v309-gold-pour i.nugget{width:var(--gsz,26px);height:calc(var(--gsz,26px) * .72);border-radius:42% 58% 46% 54% / 54% 44% 56% 46%;
+    background:radial-gradient(circle at 30% 24%,#FFFBD0 0 12%,#FFE066 34%,#F2A50A 62%,#8A5200 100%);
+    border:1.5px solid #FFF3B0;box-shadow:inset -2px -2px 0 rgba(120,60,0,.35),0 0 12px rgba(255,205,70,.9);box-sizing:border-box}
+  .v309-gold-pour i.twig{width:var(--gsz,26px);height:var(--gsz,26px);background:linear-gradient(180deg,#FFFBD2,#FFD24A);
+    clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);filter:drop-shadow(0 0 8px rgba(255,215,90,.95))}
+  @keyframes v309-goldfall{0%{transform:translate3d(0,-30px,0) rotate(0deg) scale(.7);opacity:0}12%{opacity:1}78%{opacity:1}100%{transform:translate3d(var(--gdx,0px),var(--gdy,400px),0) rotate(var(--grot,360deg)) scale(1);opacity:.9}}
+  /* 폭탄: 검은 연기 더 짙게 · 폭탄 몸통/불꽃 꼬리 또렷하게 */
+  .bomb-barrage .barrage-shell{filter:drop-shadow(0 0 4px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(255,140,40,.35))}
+  .bomb-barrage .barrage-shell::after{filter:drop-shadow(0 0 6px #ff7a1a) drop-shadow(0 0 12px #ffd24a)!important;animation:v309-fuse .12s steps(2,end) infinite alternate}
+  @keyframes v309-fuse{from{scale:1}to{scale:1.35}}
+  .bomb-barrage .barrage-smoke{background:radial-gradient(circle,rgba(38,36,46,.94) 0%,rgba(16,14,22,.72) 38%,rgba(16,14,22,0) 68%)!important}
+  .bomb-barrage .barrage-smoke.s2,.bomb-barrage .barrage-smoke.s3{background:radial-gradient(circle at 42% 46%,rgba(28,26,36,.9) 0%,rgba(14,12,20,.62) 40%,rgba(14,12,20,0) 70%)!important}
+
+  /* ---------- ⑭ 정산 페이지 개편 ---------- */
+  #resultDialog #resultHero .hero-seung{font-size:clamp(22px,5.8cqh,52px)!important;letter-spacing:-.02em!important;white-space:nowrap!important}
+  #resultDialog.win.big-win #resultHero .hero-seung{font-size:clamp(22px,6cqh,54px)!important}
+  #resultDialog #resultHero .hero-coins{display:none!important}
+  #resultDialog.loss #resultTitle{
+    font-size:clamp(22px,5.8cqh,52px)!important;padding:3px clamp(18px,2.8cqw,36px) 5px!important;
+    background:linear-gradient(180deg,#FF8E9E,#E23A5C)!important;text-shadow:0 2px 0 #A81E3C!important;box-shadow:0 3px 0 #C2304E!important;
+  }
+  #resultDialog #resultSettlements{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    width:min(100%,clamp(340px,66%,880px))!important;margin-left:auto!important;margin-right:auto!important;gap:clamp(8px,1.4cqw,18px)!important;
+  }
+  #resultDialog .settlement dl{grid-template-columns:minmax(0,auto) minmax(0,1fr)!important;gap:1px 6px!important;font-size:clamp(10px,1.15cqh,13px)!important}
+  #resultDialog .settlement dt{white-space:nowrap}
+  #resultDialog .settlement .result-total,#resultDialog .settlement .settlement-sum{font-size:clamp(12px,1.6cqh,17px)!important}
+  #resultDialog .settlement .balance-line{font-size:clamp(13px,1.65cqh,19px)!important}
+  #resultDialog #resultDouble{
+    background:linear-gradient(180deg,#FFE88A,#FFB347)!important;color:#5B2E00!important;border:3px solid #fff!important;
+    box-shadow:0 0 0 2px #FFD76B,inset 0 2px 0 rgba(255,255,255,.6)!important;text-shadow:none!important;
+  }
+  #resultDialog #resultDouble.double-x4{
+    background:linear-gradient(180deg,#FF6F7A,#D6222E)!important;color:#fff!important;
+    box-shadow:0 0 0 2px #FF9AA4,0 0 16px rgba(255,80,90,.55)!important;text-shadow:0 1px 1px rgba(100,10,15,.5)!important;
+  }
+  #resultDialog #resultDouble[hidden]{display:none!important}
+
+  /* ---------- ⑮ 통통한 그라데이션 고(Go) 타이포(광택 하이라이트) ---------- */
+  #gameViewport #gameStage .seat-effects #overlay.v302-go .fx-title,
+  #gameViewport #gameStage .seat-effects #overlay.v302-go .fx-title .fx-go-num,
+  #gameViewport #gameStage .seat-effects #overlay.v302-go .fx-title .fx-go-char{
+    background-image:radial-gradient(ellipse 64% 34% at 50% 12%,rgba(255,255,255,.96),rgba(255,255,255,0) 70%),linear-gradient(180deg,var(--ev1,#fffbe2) 0%,var(--ev2,#ffd24a) 52%,var(--ev3,#ff9d1c) 100%)!important;
+    letter-spacing:.01em!important;
+  }
+  #gameViewport #gameStage .fx-layer .fx-pop.go-lv1,
+  #gameViewport #gameStage .fx-layer .fx-pop.go-lv2,
+  #gameViewport #gameStage .fx-layer .fx-pop.go-lv3{
+    background-image:radial-gradient(ellipse 64% 34% at 50% 12%,rgba(255,255,255,.96),rgba(255,255,255,0) 70%),linear-gradient(180deg,var(--ev1,#fffbe2) 0%,var(--ev2,#ffd24a) 52%,var(--ev3,#ff9d1c) 100%)!important;
+  }
+}
+
 </style></head><body><div id="gameViewport">
 
 <div id="rotateOverlay" role="dialog" aria-label="화면을 가로로 돌려 주세요">
@@ -6548,7 +6883,7 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
 <div id="gameStage"><main>
 <div class="table">
 <div class="top-band">
-<header id="gameInfo"><div><span class="version">v3.0.08 · 체험판</span><h1>히든맞고</h1></div></header>
+<header id="gameInfo"><div><span class="version">v3.0.09 · 체험판</span><h1>히든맞고</h1></div></header>
 <div id="cpuProfile" class="player-profile" aria-label="상대 계정">
 <span class="avatar char-avatar" id="cpuAvatar" role="img" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-06-marcus.webp"></span>
 <div class="who"><strong id="cpuCharName" class="char-name">마커스</strong><small id="cpuCharRole" class="char-role">흑인 · 남 · 카리스마</small></div>
@@ -6624,7 +6959,7 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
 <div id="charSelect" class="char-select" hidden>
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v3.0.08 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v3.0.09 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -6691,10 +7026,10 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
 <div class="setup-field setup-field-series"><span class="setup-label">연속 대국</span><input id="seriesChoice" type="hidden" value="1"><span class="series-chips" role="group" aria-label="연속 대국 선택"><button type="button" class="series-chip" data-series="1" aria-pressed="true">단판</button><button type="button" class="series-chip" data-series="3" aria-pressed="false">3판</button><button type="button" class="series-chip" data-series="5" aria-pressed="false">5판</button><button type="button" class="series-chip" data-series="10" aria-pressed="false">10판</button><button type="button" class="series-chip" data-series="continuous" aria-pressed="false">계속</button></span></div>
 <div class="setup-actions"><button class="control" id="matchCancel" type="button" value="cancel">취소</button> <button class="control gold" id="matchStart" type="button" value="start">대국 시작</button></div>
 </form></dialog>
-<dialog id="resultDialog" aria-labelledby="resultTitle"><div id="resultFit"><div class="result-hero" id="resultHero" hidden><i class="hero-rays" aria-hidden="true"></i><span class="hero-laurel left" aria-hidden="true">🌿</span><div class="hero-mid"><div class="hero-ribbon"><span class="hero-seung">승</span></div><div class="hero-coins"><small>이번 판 획득</small><strong id="resultBigCoins">+0</strong><span class="hero-go" id="resultGoRibbon" hidden></span></div></div><span class="hero-laurel right" aria-hidden="true">🌿</span></div><div class="result-heading"><div class="title-celebrate title-celebrate-left" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div><h2 id="resultTitle">대국 결과</h2><div class="title-celebrate title-celebrate-right" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div></div><div class="result-values"><div><span id="pointsLabel">내 획득 점수</span><strong id="resultPoints"></strong></div><div id="resultLevel"><span>승점 획득</span><strong id="resultLevelPoints"></strong><span id="resultLevelLabel"></span></div><div><span id="coinsLabel">획득 코인</span><strong id="resultCoins"></strong></div></div><p id="resultDetail"></p><p id="resultRoom" hidden></p><div id="resultStreak" role="status" hidden><div class="streak-text"><div class="streak-current" id="streakCurrent"></div><div class="streak-bonus" id="streakBonus"></div></div></div><div id="resultAchievement" role="status" hidden></div><div id="resultSettlements"><section class="settlement" aria-labelledby="scoreBreakdownTitle"><h3 id="scoreBreakdownTitle">점수 계산</h3><dl id="scoreLines"></dl></section><section class="settlement" aria-labelledby="coinBreakdownTitle"><h3 id="coinBreakdownTitle">코인 정산</h3><dl id="coinLines"></dl></section></div><form method="dialog"><button class="control" id="resultExit" value="exit" hidden>대국 종료</button><button class="control gold" id="resultNext" value="next">확인</button></form></div></dialog>
+<dialog id="resultDialog" aria-labelledby="resultTitle"><div id="resultFit"><div class="result-hero" id="resultHero" hidden><i class="hero-rays" aria-hidden="true"></i><span class="hero-laurel left" aria-hidden="true">🌿</span><div class="hero-mid"><div class="hero-ribbon"><span class="hero-seung">승</span></div><div class="hero-coins"><small>이번 판 획득</small><strong id="resultBigCoins">+0</strong><span class="hero-go" id="resultGoRibbon" hidden></span></div></div><span class="hero-laurel right" aria-hidden="true">🌿</span></div><div class="result-heading"><div class="title-celebrate title-celebrate-left" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div><h2 id="resultTitle">대국 결과</h2><div class="title-celebrate title-celebrate-right" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div></div><div class="result-values"><div><span id="pointsLabel">내 획득 점수</span><strong id="resultPoints"></strong></div><div id="resultLevel"><span>승점 획득</span><strong id="resultLevelPoints"></strong><span id="resultLevelLabel"></span></div><div><span id="coinsLabel">획득 코인</span><strong id="resultCoins"></strong></div></div><p id="resultDetail"></p><p id="resultRoom" hidden></p><div id="resultStreak" role="status" hidden><div class="streak-text"><div class="streak-current" id="streakCurrent"></div><div class="streak-bonus" id="streakBonus"></div></div></div><div id="resultAchievement" role="status" hidden></div><div id="resultSettlements"><section class="settlement" aria-labelledby="scoreBreakdownTitle"><h3 id="scoreBreakdownTitle">점수 계산</h3><dl id="scoreLines"></dl></section><section class="settlement" aria-labelledby="coinBreakdownTitle"><h3 id="coinBreakdownTitle">코인 정산</h3><dl id="coinLines"></dl></section></div><form method="dialog"><button class="control" id="resultExit" value="exit" hidden>대국 종료</button><button class="control gold" id="resultNext" value="next">확인</button><button class="control gold" id="resultDouble" value="double" hidden>묻고 더블 (×2)</button></form></div></dialog>
 <dialog id="threePpeokDialog" aria-labelledby="threePpeokTitle"><h2 id="threePpeokTitle">쓰리뻑 승리!</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><strong id="threePpeokScore">7점</strong><p id="threePpeokPayout"></p><p id="threePpeokDoubleInfo"></p><form method="dialog"><button class="control" id="threePpeokDouble" value="double">묻고 더블</button><button class="control" value="stop">그만하기</button></form></dialog>
 <dialog id="fourDialog" aria-labelledby="fourTitle"><h2 id="fourTitle">총통 · 고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="fourInfo">4장 총통! 고를 선택하면 첫 장을 낼 때 자동 흔들기, 나머지 세 장 폭탄 성공 시 승리 점수 4배! 스톱은 10점 즉시 정산입니다.</p><div id="fourCards" class="row"></div><form method="dialog"><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button></form></dialog>
-<dialog id="goDialog" aria-labelledby="goTitle"><h2 id="goTitle">고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><div class="choice-gauge" aria-hidden="true"><i></i></div><p id="goCountLabel"></p><div class="popup-scores"><div>내 현재 점수<strong id="goYouPoints"></strong></div><div>상대 현재 점수<strong id="goCpuPoints"></strong></div></div><div class="stop-summary"><h3>지금 스톱하면</h3><p id="stopFormula"></p><strong id="stopCoin"></strong><small id="stopLimit"></small></div><p id="goDoubleInfo"></p><form method="dialog"><button class="control" id="goCupButton" value="cup" hidden>9월 열끗 바꾸기</button><button class="control gold" value="go">고</button><button class="control" value="stop"><span>스톱</span><span id="stopAllIn" hidden>올인!</span></button><button class="control" id="goDoubleButton" value="double">묻고 더블 (×2)</button></form><button type="button" class="go-peek" id="goPeekButton" aria-pressed="false">🔍 바닥패 보기</button><div id="goWarning" class="go-warn" hidden><strong><b>!</b>스톱하세요!</strong><small></small></div></dialog>
+<dialog id="goDialog" aria-labelledby="goTitle"><h2 id="goTitle">고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><div class="choice-gauge" aria-hidden="true"><i></i></div><p id="goCountLabel"></p><div class="popup-scores"><div>내 현재 점수<strong id="goYouPoints"></strong></div><div>상대 현재 점수<strong id="goCpuPoints"></strong></div></div><div class="stop-summary"><h3>지금 스톱하면</h3><p id="stopFormula"></p><strong id="stopCoin"></strong><small id="stopLimit"></small></div><p id="goDoubleInfo"></p><div class="go-finger" id="goFinger" aria-hidden="true"><i>👆</i></div><form method="dialog"><button class="control" id="goCupButton" value="cup" hidden>9월 열끗 바꾸기</button><button class="control gold" value="go">고</button><button class="control" value="stop"><span>스톱</span><span id="stopAllIn" hidden>올인!</span></button><button class="control" id="goDoubleButton" value="double">묻고 더블 (×2)</button></form><button type="button" class="go-peek" id="goPeekButton" aria-pressed="false">🔍 바닥패 보기</button><div id="goWarning" class="go-warn" hidden><strong><b>!</b>스톱하세요!</strong><small></small></div></dialog>
 
 <dialog id="eatDialog" class="eat-dialog" aria-labelledby="eatDialogTitle">
 <div class="eat-panel">
@@ -7031,7 +7366,8 @@ function aiDoublePolicy(baseScore,stake,youBalance,cpuBalance,policy){
   return Number.isSafeInteger(nextStake*7)&&nextStake*7<=Math.min(youBalance,cpuBalance);
 }
 function cpuWantsDouble(score){
-  return canEnterRoom(series.stake,profile.balance)&&aiDoublePolicy(score,coinsPerPoint(),profile.balance,profile.cpuBalance,currentAggression());
+  /* v3.0.09: 묻고 더블 체인 상한 ×4 — 이미 ×4면 더 이상 배수를 올리지 않는다 */
+  return coinsPerPoint()<series.stake*4&&canEnterRoom(series.stake,profile.balance)&&aiDoublePolicy(score,coinsPerPoint(),profile.balance,profile.cpuBalance,currentAggression());
 }
 const roomMinimum={1000:0,5000:1_000_000,10000:10_000_000,50000:50_000_000,100000:100_000_000};
 const roomLabels={1000:'1천방',5000:'5천방',10000:'1만방',50000:'5만방',100000:'10만방'};
@@ -7777,6 +8113,15 @@ function v3EventClass(kind,label){
   return '';
 }
 function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,soundEnabled=true,voiceOverride=null){
+  /* v3.0.09: 히든/스캔 '사용' 표기는 모서리 반투명 큰 글씨로(바닥패 가림 0) · 황금패/돼지패는 그래픽만 */
+  const v309RawLabel=String(label??'');
+  const v309ScanStart=kind==='scanFx'&&/^스캔 사용$/.test(v309RawLabel.trim());
+  const v309Corner=kind==='hiddenFx'?{text:'상대 히든!',owner:1}
+    :v309ScanStart?{text:'스캔 사용',owner:0}
+    :((kind==='scanFx'||kind==='missFx')&&owner===1)?{text:kind==='scanFx'?'상대 스캔 성공!':'상대 스캔 실패',owner:1}
+    :null;
+  const v309Quiet=kind==='coinGold'||kind==='coinPig';
+  if(v309Corner)v309UseMark(v309Corner.text,v309Corner.owner);
   const preserved=['coinGold','coinPig','missionFx'].includes(kind);
   duration=preserved?duration:Math.max(kind==='revealFx'?2400:kind==='hiddenFx'?700:300,speedMs(duration));
   const display=DOUBLE_POPUP_KINDS.has(kind)?duration*2:duration;
@@ -7809,6 +8154,8 @@ function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,soundEnab
     const gm=/(\d+)\s*고/.exec(String(label||''));
     const lv=Math.min(3,Math.max(1,Number(gm?.[1]||1)));
     overlay.dataset.goLevel=String(lv);
+    /* v3.0.15 → v3.0.09: 고 횟수별 스케일업 파티클(1고 소소 → 4고+ 화려한 폭죽/황금 스파크) */
+    try{ v309Particles(Math.max(1,Number(gm?.[1]||1))); }catch(error){ console.warn('v309 particles',error); }
     overlay.classList.add('v302-go','go-lv'+lv);
     titleNode.setAttribute('data-text',shortLabel);
     titleNode.replaceChildren();
@@ -7833,10 +8180,12 @@ function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,soundEnab
     titleNode.removeAttribute('data-text');
     titleNode.textContent=shortLabel;
   }
-  void overlay.offsetWidth;
-  overlay.hidden=false;
-  const seq=++overlaySeq;
-  setTimeout(()=>{ if(seq===overlaySeq)overlay.hidden=true; },visualDisplay);
+  if(!v309Corner&&!v309Quiet){
+    void overlay.offsetWidth;
+    overlay.hidden=false;
+    const seq=++overlaySeq;
+    setTimeout(()=>{ if(seq===overlaySeq)overlay.hidden=true; },visualDisplay);
+  }
   let voice=voiceByEffect[kind];
   if(kind==='hiddenFx'&&String(label).includes('상대'))voice='opponent-hidden';
   /* v0.3.5: 스캔 결과 음성은 라벨 정규식이 아니라 결과(hit)를 직접 받아 정확히 매핑 */
@@ -7855,7 +8204,7 @@ function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,soundEnab
   if(cueQueued&&(kind==='scanFx'||kind==='missFx')&&(voice==='scan-ok'||voice==='scan-no'))queueScanResultIntro(owner===1?1:0,voice==='scan-ok');
   /* v0.3.5: 스캔 시작 연출('스캔 사용')에서는 결과 멘트/캐릭터 반응을 미리 내지 않는다 */
   if(!(kind==='scanFx'&&/^스캔 사용$/.test(String(label).trim()))){ try{ charEffectReaction(kind,label,owner,{cueQueued,ddong:voice==='ppeok-ddong'}); }catch{} }
-  try{ fxImpact(kind,label,owner); }catch{}
+  if(!v309Corner&&!v309Quiet){ try{ fxImpact(kind,label,owner); }catch{} }
   if(soundEnabled&&kind!=='revealFx'&&kind!=='scanFx')sound(kind);
   /* v0.3.8(항목4): 팝업 표시 대기는 음성 길이가 아니라 표시 시간이며, 화면을 누르면 즉시 해제된다 */
   return waitPresentation(duration);
@@ -8867,11 +9216,7 @@ function renderStealDialog(pool){
     const item=document.createElement('div'); item.className='steal-item'; item.dataset.card=String(card.id);
     const node=face(card,{click:()=>specialPick?.finish(card),shown:true});
     node.classList.add('steal-card');
-    if(card.bonus){
-      const badge=document.createElement('b'); badge.className='steal-badge';
-      badge.textContent=card.bonus==='gold-coins'?'황금패':card.bonus==='joker'?'조커패':'보너스';
-      node.append(badge);
-    }
+    /* v3.0.09: 패 위 오버레이 글씨 제거(아래 라벨로 충분) */
     const label=document.createElement('span'); label.className='steal-month';
     const pi=piValue(card);
     if(card.bonus){
@@ -8988,7 +9333,8 @@ async function coinCardReward(owner,kind,points,card){
   triggerShake(golden?3:2);
   /* v0.3.6: 상대 계정 박스 → 내 계정 박스(또는 반대)로 황금 동전이 촤르르 날아가는 연출 */
   try{animateCoinsTransfer(1-owner,owner,golden?10:8);}catch{}
-  fxPop((golden?'황금패!':'돼지패!'),{cls:golden?'neon':'',color:golden?'#ffd23f':'#ff8da5',y:30});
+  /* v3.0.09: 글씨 대신 원샷 대형 그래픽 — 황금패 금화 쏟아짐 / 돼지패 화투판 가로지르는 질주 */
+  try{ if(golden)v309GoldPour(owner); else v309PigRun(owner); }catch(error){ console.warn('v309 coin fx',error); }
   const overlay=el('overlay');
   const row=document.createElement('div');
   row.className='reveal-cards';
@@ -9544,18 +9890,7 @@ function face(card,{click,interactiveSlot=false,back=false,sealed=false,shown=fa
     const month=document.createElement('small');
     month.textContent=card.bonus?'':(card.month+1)+'월';
     node.append(art,month);
-    if(card.bonus==='gold-coins'){
-      const coins=document.createElement('b');
-      coins.className='gold-card-symbol';
-      coins.textContent='황금';
-      node.append(coins);
-    }
-    if(card.bonus==='special-rainbow'){
-      const ribbon=document.createElement('span');
-      ribbon.className='special-ribbon';
-      ribbon.textContent='SPECIAL';
-      node.append(ribbon);
-    }
+    /* v3.0.09: 스페셜 패(무지개·황금 등) 위에 덧씌우던 글씨(SPECIAL/황금) 삭제 — 패 그림을 가리지 않는다 */
     if(guaranteed||bombReady){
       const tag=document.createElement('b');
       tag.className=bombReady?'bomb-tag':'guaranteed-tag';
@@ -10163,6 +10498,7 @@ function render(){
     el(id).replaceChildren(...(scoreBadge&&isPortraitLayout?[scoreBadge]:[]),...captureTypes.map(type=>{
       const group=document.createElement('div');
       group.className='capture-group '+(type==='피'?'cap-pi':'cap-small');
+      group.dataset.type=type;
       const title=document.createElement('h3');
       const pile=document.createElement('div');
       pile.className='capture-pile';
@@ -10255,30 +10591,13 @@ function render(){
   if(handPortrait){
     syncCardChildren(el('hand'),handEntries.map(entry=>entry.node));
   }else{
-    /* v3.0.02: 가로형 10칸 고정 슬롯 — 낸 자리는 고스트 슬롯으로 유지, 나머지 카드 X좌표 이동 0 */
-    let slots;
-    if(game){
-      if(!Array.isArray(game.handSlots)||game.handSlots.length!==10)game.handSlots=Array(10).fill(null);
-      slots=game.handSlots;
-    }else slots=Array(10).fill(null);
-    const byKey=new Map(handEntries.map(entry=>[entry.key,entry.node]));
-    for(let i=0;i<10;i++)if(slots[i]!==null&&!byKey.has(slots[i]))slots[i]=null;
-    const seen=new Set();
-    for(let i=0;i<10;i++){const key=slots[i]; if(key===null)continue; if(seen.has(key)){slots[i]=null;continue;} seen.add(key);}
-    for(const entry of handEntries){
-      if(seen.has(entry.key))continue;
-      const free=slots.indexOf(null); if(free<0)break;
-      slots[free]=entry.key; seen.add(entry.key);
-    }
-    const nodes=slots.map((key,index)=>{
-      if(key!==null&&byKey.has(key))return byKey.get(key);
-      const ghost=document.createElement('div');
-      ghost.className='hand-slot ghost-slot';
-      ghost.dataset.renderKey='ghost:'+index;
-      ghost.setAttribute('aria-hidden','true');
-      return ghost;
-    });
-    syncCardChildren(el('hand'),nodes);
+    /* v3.0.09: 손패 왼쪽 자동 정렬 — 낸 카드 자리의 빈칸(이빨 빠짐)을 없애고 왼쪽부터 모은다.
+       빈 자리는 오른쪽 끝으로 모이며 그 자리에 '자동 치기' 버튼(#autoPlay)이 표시된다. */
+    const entries=handEntries.slice(0,10);
+    const slots=Array(10).fill(null);
+    entries.forEach((entry,index)=>{ slots[index]=entry.key; });
+    if(game)game.handSlots=slots;
+    syncCardChildren(el('hand'),entries.map(entry=>entry.node));
   }
   const board=el('board');
   const boardNodes=[];
@@ -10304,7 +10623,7 @@ function render(){
       stacks.get(card.month).append(node);
     }else boardNodes.push(node);
   }
-  if(game?.scanChoosing){
+  if(game?.scanChoosing&&handPortrait){
     const slot=document.createElement('button');
     slot.className='card scan-empty';
     slot.dataset.renderKey='scan-empty';
@@ -10330,6 +10649,8 @@ function render(){
     });
   }
   syncCardChildren(board,boardNodes);
+  try{ v309SyncScanSlot(); }catch(error){ console.warn('v309 scan slot',error); }
+  try{ renderAutoButton(); }catch{}
   board.classList.toggle('board-single',visibleCards.length<=4);
   /* v3.0.03: 바닥패는 항상 고정 크기 — 8장 이하는 4열, 9~10장은 5열, 11장 이상은 6열로만 재배치(크기 불변) */
   const floorCols=boardNodes.length<=8?4:boardNodes.length<=10?5:6;
@@ -10341,6 +10662,8 @@ function render(){
   try{flushStealFlights();}catch{}
   /* v0.3.2: 손패 matchable 상승(translate) 등 레이아웃 변화도 팝업 위치 계산에 즉시 반영 */
   try{scheduleCardFit();}catch{}
+  /* v3.0.09: 먹은 패 그룹이 다시 그려질 때마다 4구역 안에서 즉시 겹침 재계산(초기 1프레임 넘침 0) */
+  try{ const v309tw=parseFloat(getComputedStyle(el('cpuEat')).getPropertyValue('--fit-taken-card'))||0; if(v309tw>0)v309FitEatStrips(v309tw); }catch{}
   /* v0.3.7: 새 N고·N뻑 이동 칩 위치(겹침 0) 갱신 */
   try{placeTurnChips();}catch{}
 }
@@ -10548,6 +10871,7 @@ async function scanCard(card,node){
   }
   el('scan').disabled=true;
   el('scan').textContent='스캔';
+  const v309Slot=el('scanEmptySlot'); if(v309Slot){ v309Slot.disabled=true; v309Slot.classList.remove('scan-choice'); }
   node.classList.add('scan-check','fx-scan');
   const sweep=playEffect('scanFx','스캔 사용',900);
   sound('scanSweep');
@@ -10564,7 +10888,8 @@ async function scanCard(card,node){
   }else if(result.hit){
     const found=face(result.found,{shown:true});
     found.classList.add('revealed-hidden');
-    node.replaceWith(found);
+    if(node.id==='scanEmptySlot'){ node.replaceChildren(found); node.classList.add('v309-slot-found'); }
+    else node.replaceWith(found);
     batooBurst(found,'found');
     batooSfx('scan_find_success');
     sound('scanPop');
@@ -10602,7 +10927,7 @@ async function hideMove(card,owner,submittedTarget){
   game.hideUsed[owner]=true;
   showHiddenFog();
   batooSfx('hidden_drop');
-  if(owner===0){ charSay(0,'hidden',{force:true}); sound('hiddenFx'); }
+  if(owner===0){ charSay(0,'hidden',{force:true}); sound('hiddenFx'); try{ v309UseMark('히든 사용',0); }catch{} }
   const notice=owner===1?playEffect('hiddenFx',pickPhrase('lbl:hiddenFx-opp',V035_POOLS.hiddenOpp),3000,true,1):null;
   const {card:drawn,bonus}=popDraw();
   const matching=game.board.filter(item=>item.month===card.month);
@@ -10998,7 +11323,7 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   if(game.ended)return;
   const {lost,baseScore,goCount,go,subtotal,factors,score,computed,payout:quotedPayout,winnerLimited,loserLimited,allIn}=settlementQuote(winner,forcedScore,forcedReason);
   const payout=deferPayout?0:quotedPayout;
-  const nextStake=deferPayout?coinsPerPoint()*2:series.stake;
+  const nextStake=deferPayout?Math.min(coinsPerPoint()*2,series.stake*4):series.stake;
   const v308DeferMult=Math.max(2,Math.round(nextStake/Math.max(1,series.stake||1)));
   const v308DeferName=v308DeferMult>=4?'묻고 따따블':'묻고 더블';
   const deferredLabel=deferPayout?(winner===1?currentAI().name+' ':'')+v308DeferName+' (×'+v308DeferMult+')! · '+'이번 판 정산 0코인 · 다음 판 점당 '+nextStake.toLocaleString('ko-KR')+'코인':'';
@@ -11033,8 +11358,10 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   const v308BigWin=winner===0&&(score>=10||goCount>=1);
   el('resultDialog').classList.toggle('big-win',v308BigWin);
   const v308Seung=document.querySelector('#resultHero .hero-seung');
-  if(v308Seung)v308Seung.textContent=v308BigWin?'큰판승!':'승';
-  if(v308BigWin)el('resultTitle').textContent='큰판승! '+(goCount>0?goCount+'고 ':'')+score+'점!';
+  /* v3.0.09: '승' 대신 '이겼다! +N코인' / 패배는 '내놔! N코인' 크게 강조 */
+  if(v308Seung)v308Seung.textContent=winner===0?(deferPayout?v308DeferName+' (×'+v308DeferMult+')!':'이겼다! +'+coins+'코인'):(lost?(deferPayout?v308DeferName+' (×'+v308DeferMult+')!':'내놔! '+lossText+'코인'):'승');
+  if(winner===0)el('resultTitle').textContent=v308Seung?v308Seung.textContent:'이겼다! +'+coins+'코인';
+  else if(lost&&!deferPayout)el('resultTitle').textContent='내놔! '+lossText+'코인';
   const winHero=winner===0;
   const resultHero=el('resultHero'), resultHeading=document.querySelector('#resultDialog .result-heading');
   if(resultHero)resultHero.hidden=!winHero;
@@ -11061,7 +11388,8 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   const achievements=parties.filter(event=>event.kind==='achievement');
   el('resultAchievement').hidden=!achievements.length;
   el('resultAchievement').textContent=achievements.map(event=>event.title).join(' · ');
-  const goEnd=winner!==null&&forcedScore===undefined&&goCount>0?goCount+'고 후 스톱 · ':'';
+  /* v3.0.09: '3고 후 스톱' 문구 제거 */
+  const goEnd='';
   el('resultDetail').hidden=!lost&&!voidGo&&!deferPayout&&!goEnd;
   el('resultDetail').textContent=deferPayout?deferredLabel:voidGo?'고 이후 추가 점수 없음 · 다음 판 2배':lost?goEnd+'내 손실 −'+lossText+' 코인':goEnd?goEnd.slice(0,-3):'';
   if(lost&&!deferPayout){
@@ -11133,11 +11461,31 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   el('resultRoom').textContent=plan.blocked?roomLimitText(series.stake)+' · 보유 코인 부족으로 연속 대국 종료':'';
   el('resultExit').hidden=!(plan.next&&plan.continuous);
   el('resultNext').textContent=plan.next?(plan.continuous?'계속 ('+(series.round+1)+'판째)':'계속 ('+(series.round+1)+' / '+series.total+')'):'그만치기';
+  /* v3.0.09: 승패 후 묻고 더블(×2) → 묻고 따따블(×4) 순차 체인 — 다음 판 배수 이월(기존 정산·연승 유지) */
+  const v309MultNow=Math.max(1,Math.round((game.stake||series.stake||1)/(series.stake||1)));
+  const v309NextMult=Math.min(4,v309MultNow*2);
+  const v309DoubleAllowed=winner!==null&&!voidGo&&!deferPayout&&v309MultNow<4&&canEnterRoom(series.stake,profile.balance);
+  const doubleBtn=el('resultDouble');
+  if(doubleBtn){
+    doubleBtn.hidden=!v309DoubleAllowed;
+    doubleBtn.disabled=!v309DoubleAllowed;
+    doubleBtn.classList.toggle('double-x4',v309NextMult>=4);
+    doubleBtn.textContent=v309NextMult>=4?'묻고 따따블 (×4)':'묻고 더블 (×2)';
+    doubleBtn.setAttribute('aria-label',v309NextMult>=4?'묻고 따따블 ×4 도전':'묻고 더블 ×2 도전');
+  }
   dialog.returnValue='next';
-  if(plan.next){
+  if(plan.next||v309DoubleAllowed){
     const nextStarter=winner??game.openingPlayer;
     dialog.addEventListener('close',()=>{
       if(dialog.returnValue==='exit'){message('연속 대국 종료 · 다시 시작에서 방을 선택하세요.',0);return;}
+      if(dialog.returnValue==='double'&&v309DoubleAllowed){
+        series.round++;
+        if(series.total!==Infinity&&series.round>series.total)series.total=series.round;
+        series.doubleCount=nextDoubleCount(series.doubleCount,true);
+        void begin(nextStarter,series.stake*v309NextMult);
+        return;
+      }
+      if(!plan.next)return;
       series.round++;
       series.doubleCount=nextDoubleCount(series.doubleCount,deferPayout);
       void begin(nextStarter,nextStake);
@@ -11825,7 +12173,11 @@ function legacyComboFx(kind,label,owner=0){
 function fxImpact(kind,label,owner=0){
   if(kind==='hiddenFx'){ triggerShake(1); fxPop('히든!',{cls:'neon ev-hidden',color:'#c9a0ff',y:36}); }
   else if(kind==='revealFx'){ triggerShake(2); fxPop('히든 공개!',{cls:'neon ev-reveal',color:'#ffbd61',y:32}); }
-  else if(kind==='scanFx'){ triggerShake(1); fxPop('스캔 성공!',{cls:'ev-scan',color:'#7effc9',y:36}); }
+  else if(kind==='scanFx'){
+    /* v3.0.09: '스캔 사용' 순간에는 결과('성공')를 미리 띄우지 않는다 — 선택 후 실제 결과만 표시 */
+    const v309Text=String(label||'');
+    if(!/^스캔 사용$/.test(v309Text.trim())){ triggerShake(1); fxPop(/성공|적중|찾았|찾았다|딱|걸렸|발견|통했|정확/.test(v309Text)?'스캔 성공!':'스캔!',{cls:'ev-scan',color:'#7effc9',y:36}); }
+  }
   else if(kind==='missFx'){ fxPop('스캔 실패',{cls:'ev-miss',color:'#8baebd',y:36}); }
   else if(V28_COMBO[kind]){ if(portraitStageMQ.matches)v28ComboVfx(kind,label,owner); else legacyComboFx(kind,label,owner); }
   else if(kind==='go'){ const m=/^(\d+)고/.exec(label||''); v28GoCall((m?m[1]:'')+'고!',owner); }
@@ -13036,7 +13388,8 @@ function v3FitCardTiersNow(){
   const v308SharedH=v308Shared?v308Shared.clientHeight:0;
   if(v308SharedH>60){
     const v308Slot=Math.min(34,Math.max(22,vh*0.05));
-    const v308Avail=v308SharedH-Math.max(2,vh*0.006)-(v308Slot+4)-2;
+    /* v3.0.09: 바닥패 자연 분산(±px·±4°)에 잘리지 않을 여유 10px 포함 */
+    const v308Avail=v308SharedH-Math.max(2,vh*0.006)-(v308Slot+4)-12;
     const v308Fit=Math.floor(v308Avail/2.18);
     if(v308Fit>=40&&v308Fit<fh)fh=v308Fit;
   }
@@ -13050,7 +13403,7 @@ function v3FitCardTiersNow(){
     if(shh>40&&bn>0){
       const padTop=Math.min(6,Math.max(2,vh*0.006));
       const slotBig=Math.min(48,Math.max(42,vh*0.102));
-      const avail=shh-padTop-(slotBig+4);
+      const avail=shh-padTop-(slotBig+4)-10;
       const cols=bn<=8?4:bn<=10?5:6;
       const rows=Math.max(1,Math.ceil(bn/cols));
       const factor=rows+(rows-1)*0.12;
@@ -13063,14 +13416,6 @@ function v3FitCardTiersNow(){
   t.style.setProperty('--floor-w',fw+'px');
   t.style.setProperty('--fit-board-card',fw+'px');
   /* 먹은 패 띠: 띠 높이에서 고정 크기 계산(장수와 무관하게 같은 크기, 50% 겹침은 CSS 고정) */
-  const band=el('cpuEat');
-  const bandH=band?band.clientHeight:0;
-  if(bandH>10){
-    const th=Math.max(24,Math.min(96,bandH-4));
-    const tw=Math.round(th*8/13);
-    for(const id of ['cpuEat','youEat'])el(id).style.setProperty('--fit-taken-card',tw+'px');
-    try{ v308FitEatStrips(tw); }catch{}
-  }
   const handEl=el('hand');
   if(handEl&&handEl.offsetParent!==null&&handEl.children.length){
     const cs=getComputedStyle(handEl);
@@ -13080,7 +13425,30 @@ function v3FitCardTiersNow(){
     const n=Math.max(10,handEl.children.length);
     const w=Math.max(12,Math.floor(Math.min(130,(handEl.clientWidth-padX-(n-1)*gap)/n)));
     t.style.setProperty('--fit-hand-card',w+'px');
+    /* v3.0.09: 손패 10장 좌·우 끝 폭에 먹은 패·바닥판을 일자로 맞춘다 + 자동 치기 버튼을 오른쪽 끝 슬롯에 정렬 */
+    const colw=Math.min(handEl.clientWidth,Math.round(w*10+gap*9));
+    t.style.setProperty('--v309-colw',colw+'px');
+    t.style.setProperty('--v309-hand-off',Math.max(0,Math.round((handEl.clientWidth-colw)/2))+'px');
   }
+  const band=el('cpuEat');
+  const bandH=band?band.clientHeight:0;
+  if(bandH>10){
+    const th=Math.max(24,Math.min(96,bandH-4));
+    const tw=Math.round(th*8/13);
+    for(const id of ['cpuEat','youEat'])el(id).style.setProperty('--fit-taken-card',tw+'px');
+    try{ v309FitEatStrips(tw); }catch{}
+  }
+  /* v3.0.09: 안내 팝업 전용 좌측 공백 레일 폭(더미 왼쪽 여백) */
+  try{
+    const bw=document.querySelector('#gameStage .board-with-special'), pile=el('drawPile');
+    if(bw&&pile){
+      const br=bw.getBoundingClientRect(), pr=pile.getBoundingClientRect();
+      const free=Math.max(66,Math.floor(pr.left-br.left-8));
+      const gw=Math.max(60,Math.min(free,Math.floor(br.width*0.3)));
+      t.style.setProperty('--v309-guide-w',gw+'px');
+      t.style.setProperty('--v309-gfs',Math.max(9,Math.min(15,Math.round(gw*0.088)))+'px');
+    }
+  }catch{}
 }
 let v3FitRetry=0;
 function v3FitCardTiers(){
@@ -13227,7 +13595,8 @@ function renderYakNear(){
 }
 function renderAutoButton(){
   const btn=el('autoPlay'); if(!btn)return;
-  const used=Boolean(game&&!game.ended)&&((game.turns?.[0]??0)>0||(game.handSlots||[]).some(key=>key===null));
+  /* v3.0.09: 자동 치기 버튼은 손패 10칸의 오른쪽 빈 슬롯을 차지하므로 빈 슬롯이 있을 때만 표시한다(10장 꽉 찬 손패를 가리지 않게) */
+  const used=Boolean(game&&!game.ended)&&(Array.isArray(game.handSlots)?game.handSlots.some(key=>key===null):false);
   btn.hidden=!used;
   btn.classList.toggle('on',autoPlayOn);
   btn.setAttribute('aria-pressed',String(autoPlayOn));
@@ -13245,6 +13614,232 @@ function v308InitV308(){
   globalThis.__hiddenMatgoV308={autoPlay:setAutoPlay,isAuto:()=>autoPlayOn};
 }
 try{ v308InitV308(); }catch(error){ console.warn('v308 init',error); }
+/* ============================================================
+   히든 맞고 v3.0.09 — 백로그 16종 보조 함수
+   (사용 표기 · 스캔 빈자리 슬롯 · 4구역 먹은패 맞춤 · 돼지/황금 연출 · 파티클 Canvas)
+   ============================================================ */
+function v309Host(){ return document.querySelector('#gameStage .board-with-special')||document.querySelector('#gameStage .shared'); }
+function v309UseMark(text, owner){
+  if(portraitStageMQ.matches) return;
+  const host=v309Host(); if(!host) return;
+  host.querySelectorAll('.v309-use-mark').forEach(n=>n.remove());
+  const mark=document.createElement('div');
+  mark.className='v309-use-mark '+(owner===1?'cpu':'you');
+  mark.textContent=text; mark.setAttribute('aria-hidden','true');
+  host.append(mark);
+  setTimeout(()=>mark.remove(),1700);
+}
+/* 스캔 빈자리 전용 슬롯(가로형) — 화투패 그리드와 분리된 전용 자리 */
+function v309ScanSlot(){
+  const host=v309Host(); if(!host) return null;
+  let slot=el('scanEmptySlot');
+  const landscape=!matchMedia('(max-width:849px) and (orientation:portrait)').matches;
+  if(!game||!game.scanChoosing||!landscape){ if(slot)slot.remove(); return null; }
+  if(!slot){
+    slot=document.createElement('button'); slot.type='button'; slot.id='scanEmptySlot';
+    slot.className='card scan-empty v309-scan-slot'; slot.dataset.renderKey='scan-empty';
+    slot.textContent='빈자리'; slot.setAttribute('aria-label','빈자리 스캔');
+    slot.addEventListener('click',function(){ scanCard(null,this); });
+    host.append(slot);
+  } else if(slot.parentElement!==host){ host.append(slot); }
+  slot.disabled=false;
+  slot.classList.remove('scan-check','fx-scan','v309-slot-found');
+  if(slot.textContent!=='빈자리')slot.textContent='빈자리';
+  return slot;
+}
+function v309SyncScanSlot(){ try{ return v309ScanSlot(); }catch(error){ console.warn('v309 scan slot',error); return null; } }
+/* 먹은 패 4구역(광|10|띠|피) 각 구역 안에서만 겹침 계산 */
+function v309FitEatStrips(tw){
+  for(const id of ['cpuEat','youEat']){
+    const strip=el(id); if(!strip)continue;
+    const groups=[...strip.querySelectorAll('.capture-group')];
+    for(const g of groups){
+      g.style.removeProperty('--taken-step'); g.style.removeProperty('--fit-taken-card');
+      if(g.classList.contains('is-empty'))continue;
+      const pile=g.querySelector('.capture-pile'); if(!pile)continue;
+      const n=pile.children.length;
+      if(n<=1)continue;
+      const h3=g.querySelector('h3');
+      const h3w=h3?h3.getBoundingClientRect().width:0;
+      const gcs=getComputedStyle(g);
+      const gap=parseFloat(gcs.columnGap)||0;
+      const padX=(parseFloat(gcs.paddingLeft)||0)+(parseFloat(gcs.paddingRight)||0);
+      const avail=g.clientWidth-padX-h3w-(h3?gap:0)-1;
+      if(avail<=10)continue;
+      let cardW=tw;
+      const needed=(avail-cardW)/(n-1)-cardW;
+      let step=Math.min(-cardW*0.30, needed);
+      if(step < -cardW*0.62){
+        cardW=Math.max(10, avail/(n-(n-1)*0.62));
+        step=-cardW*0.62;
+        g.style.setProperty('--fit-taken-card',cardW.toFixed(1)+'px');
+      }
+      g.style.setProperty('--taken-step',step.toFixed(2)+'px');
+    }
+  }
+}
+/* ---------- 돼지패: 돼지가 화투판을 가로질러 질주 + 꿀꿀 효과음 ---------- */
+const V309_PIG_SVG='<svg viewBox="0 0 270 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
++'<g class="leg"><rect x="86" y="118" width="22" height="46" rx="11" fill="#F58BB2" stroke="#C94F7E" stroke-width="4"/></g>'
++'<g class="leg b"><rect x="120" y="118" width="22" height="46" rx="11" fill="#FF9DBE" stroke="#C94F7E" stroke-width="4"/></g>'
++'<g class="leg b"><rect x="160" y="116" width="22" height="46" rx="11" fill="#F58BB2" stroke="#C94F7E" stroke-width="4"/></g>'
++'<g class="leg"><rect x="192" y="116" width="22" height="46" rx="11" fill="#FF9DBE" stroke="#C94F7E" stroke-width="4"/></g>'
++'<path d="M42 86 q-26 -12 -16 -34 q8 -16 22 -6 q-6 12 4 20 q6 4 10 8 z" fill="#FFB3CD" stroke="#C94F7E" stroke-width="4" stroke-linejoin="round"/>'
++'<ellipse cx="126" cy="92" rx="80" ry="54" fill="#FFA8C6" stroke="#C94F7E" stroke-width="5"/>'
++'<ellipse cx="128" cy="106" rx="56" ry="30" fill="#FFC0D7" opacity=".75"/>'
++'<path d="M196 44 l14 -26 l16 26 z" fill="#FF8FB3" stroke="#C94F7E" stroke-width="4" stroke-linejoin="round"/>'
++'<path d="M160 50 l-2 -28 l22 18 z" fill="#FF8FB3" stroke="#C94F7E" stroke-width="4" stroke-linejoin="round"/>'
++'<circle cx="196" cy="86" r="46" fill="#FFB3CD" stroke="#C94F7E" stroke-width="5"/>'
++'<ellipse cx="234" cy="98" rx="22" ry="17" fill="#FF88AE" stroke="#C94F7E" stroke-width="4"/>'
++'<circle cx="227" cy="96" r="4.6" fill="#A8385F"/><circle cx="242" cy="96" r="4.6" fill="#A8385F"/>'
++'<circle cx="206" cy="72" r="10" fill="#fff" stroke="#C94F7E" stroke-width="3"/><circle cx="209" cy="73" r="5" fill="#3A1B2A"/>'
++'<circle cx="200" cy="104" r="9" fill="#FF6B98" opacity=".55"/>'
++'<path d="M212 110 q10 10 20 2" fill="none" stroke="#B8426B" stroke-width="4" stroke-linecap="round"/>'
++'<circle cx="60" cy="146" r="10" fill="#fff" opacity=".55"/><circle cx="36" cy="156" r="7" fill="#fff" opacity=".4"/>'
++'</svg>';
+function v309PigSfx(){
+  if(muted||!context||!audioBus||context.state!=='running')return;
+  try{
+    const now=context.currentTime;
+    for(const [t0,dur,base] of [[0,.14,190],[.18,.12,215],[.36,.16,175],[.6,.1,230]]){
+      const o=context.createOscillator(), g=context.createGain(), f=context.createBiquadFilter();
+      o.type='sawtooth';
+      o.frequency.setValueAtTime(base,now+t0); o.frequency.exponentialRampToValueAtTime(base*.62,now+t0+dur);
+      f.type='bandpass'; f.frequency.value=900; f.Q.value=1.2;
+      g.gain.setValueAtTime(.0001,now+t0);
+      g.gain.exponentialRampToValueAtTime(.5,now+t0+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,now+t0+dur);
+      o.connect(f).connect(g).connect(audioBus); o.start(now+t0); o.stop(now+t0+dur+.03);
+    }
+  }catch{}
+}
+function v309PigRun(owner=0){
+  try{
+    if(portraitStageMQ.matches)return;
+    const host=document.querySelector('#gameStage .shared')||v309Host(); if(!host)return;
+    host.querySelectorAll('.v309-pig-run').forEach(n=>n.remove());
+    const run=document.createElement('div'); run.className='v309-pig-run'; run.setAttribute('aria-hidden','true');
+    run.innerHTML=V309_PIG_SVG;
+    host.append(run);
+    v309PigSfx();
+    setTimeout(()=>run.remove(),1650);
+  }catch(error){ console.warn('v309 pig',error); }
+}
+/* ---------- 황금패: 금화·황금 덩어리가 위에서 쏟아짐 ---------- */
+function v309GoldPour(owner=0){
+  try{
+    if(portraitStageMQ.matches)return;
+    const host=document.querySelector('#gameStage .shared')||v309Host(); if(!host)return;
+    host.querySelectorAll('.v309-gold-pour').forEach(n=>n.remove());
+    const hr=host.getBoundingClientRect(); if(hr.height<40)return;
+    const box=document.createElement('div'); box.className='v309-gold-pour'; box.setAttribute('aria-hidden','true');
+    const baseCoin=Math.min(54,Math.max(16,hr.height*0.13));
+    const baseNugget=Math.min(46,Math.max(14,hr.height*0.11));
+    const make=(cls,i)=>{
+      const it=document.createElement('i'); it.className=cls;
+      it.style.setProperty('--gx',(3+Math.random()*94).toFixed(1)+'%');
+      const sz=(cls==='coin'?baseCoin:baseNugget)*(0.8+Math.random()*0.6);
+      it.style.setProperty('--gsz',Math.round(sz)+'px');
+      it.style.setProperty('--gdur',(0.85+Math.random()*0.75).toFixed(2)+'s');
+      it.style.setProperty('--gdelay',(Math.random()*0.9).toFixed(2)+'s');
+      it.style.setProperty('--gdx',((Math.random()*2-1)*hr.width*0.08).toFixed(0)+'px');
+      it.style.setProperty('--gdy',(hr.height+80+Math.random()*120).toFixed(0)+'px');
+      it.style.setProperty('--grot',((Math.random()<.5?-1:1)*(180+Math.random()*540)).toFixed(0)+'deg');
+      if(cls==='coin')it.textContent=i%3===0?'★':'₩';
+      box.append(it);
+    };
+    for(let i=0;i<16;i++)make('coin',i);
+    for(let i=0;i<8;i++)make('nugget',i);
+    for(let i=0;i<8;i++)make('twig',i);
+    host.append(box);
+    try{ playCoinJingle(1500); }catch{}
+    setTimeout(()=>box.remove(),2700);
+  }catch(error){ console.warn('v309 gold',error); }
+}
+/* ---------- 반짝이·별빛·보케·금가루·폭죽 — 단일 Canvas 오버레이(상한 캡) ---------- */
+const V309_FX={canvas:null,ctx:null,parts:[],raf:0,w:0,h:0,dpr:1,last:0};
+function v309FxCanvas(){
+  if(V309_FX.canvas&&V309_FX.canvas.isConnected)return V309_FX.canvas;
+  const c=document.createElement('canvas'); c.id='v309Fx'; c.setAttribute('aria-hidden','true');
+  c.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:45';
+  document.body.append(c);
+  V309_FX.canvas=c; V309_FX.ctx=c.getContext('2d');
+  window.addEventListener('resize',()=>{ if(V309_FX.canvas)v309FxResize(); });
+  return c;
+}
+function v309FxResize(){
+  const c=V309_FX.canvas; if(!c)return;
+  const dpr=Math.min(1.5,window.devicePixelRatio||1);
+  V309_FX.dpr=dpr; V309_FX.w=window.innerWidth; V309_FX.h=window.innerHeight;
+  c.width=Math.round(V309_FX.w*dpr); c.height=Math.round(V309_FX.h*dpr);
+}
+function v309Particles(level){
+  const lv=Math.max(1,Math.min(4,Number(level)||1));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  v309FxCanvas(); v309FxResize();
+  const W=V309_FX.w,H=V309_FX.h,P=V309_FX.parts,cap=240;
+  const add=p=>{ if(P.length>=cap)P.splice(0,1); P.push(p); };
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const gold=['#FFE066','#FFC93C','#FFF3B0','#FFB300'], white=['#FFFFFF','#FFF8DC','#EAF7FF'], pink=['#FF9AC8','#FFD1E8','#FF6FA8'], blue=['#9EE6FF','#D9F6FF','#6FC8FF'];
+  const pal=lv>=3?[...gold,...white,...pink,...blue]:[...gold,...white];
+  const pick=()=>pal[Math.floor(Math.random()*pal.length)];
+  const counts=[{dust:14,star:5,bokeh:0,spark:8,fw:0},{dust:26,star:12,bokeh:4,spark:16,fw:1},{dust:34,star:18,bokeh:10,spark:26,fw:2},{dust:40,star:24,bokeh:14,spark:36,fw:4}][lv-1];
+  for(let i=0;i<counts.dust;i++) add({t:'dust',x:rnd(0,W),y:rnd(H*.15,H*.95),vx:rnd(-14,14),vy:rnd(-26,-6),g:rnd(4,16),life:0,max:rnd(.9,1.7),size:rnd(1.4,3.4),c:pick(),rot:0,vr:0});
+  for(let i=0;i<counts.star;i++) add({t:'star',x:rnd(W*.08,W*.92),y:rnd(H*.12,H*.8),vx:rnd(-10,10),vy:rnd(-9,3),g:0,life:0,max:rnd(.8,1.5),size:rnd(7,17)*(lv>=3?1.15:1),c:pick(),rot:rnd(0,Math.PI),vr:rnd(-1.6,1.6)});
+  for(let i=0;i<counts.bokeh;i++) add({t:'bokeh',x:rnd(0,W),y:rnd(H*.1,H*.9),vx:rnd(-8,8),vy:rnd(-16,-4),g:0,life:0,max:rnd(1.1,1.9),size:rnd(26,70),c:pick(),rot:0,vr:0});
+  for(let i=0;i<counts.spark;i++){ const a=rnd(0,Math.PI*2),sp=rnd(60,220)*(lv>=3?1.25:1); add({t:'spark',x:W/2+rnd(-W*.1,W*.1),y:H*.42+rnd(-H*.08,H*.08),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:120,life:0,max:rnd(.5,1.0),size:rnd(1.6,3.2),c:pick(),rot:0,vr:0}); }
+  for(let i=0;i<counts.fw;i++){
+    const fx=rnd(W*.16,W*.84),fy=rnd(H*.14,H*.5);
+    const n=lv>=4?20:lv>=3?16:10, base=pick();
+    for(let k=0;k<n;k++){ const a=(Math.PI*2/n)*k+rnd(-.1,.1),sp=rnd(70,190)*(lv>=4?1.25:1); add({t:'fw',x:fx,y:fy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:70,life:0,max:rnd(.7,1.25),size:rnd(1.8,3.6),c:base,rot:0,vr:0,delay:rnd(0,.15)}); }
+    for(let k=0;k<3;k++) add({t:'star',x:fx+rnd(-20,20),y:fy+rnd(-20,20),vx:0,vy:0,g:0,life:0,max:1.3,size:rnd(14,24),c:base,rot:rnd(0,Math.PI),vr:rnd(-2,2)});
+  }
+  if(!V309_FX.raf)V309_FX.raf=requestAnimationFrame(v309FxTick);
+}
+function v309FxTick(ts){
+  const F=V309_FX,ctx=F.ctx;
+  if(!ctx){ F.raf=0; return; }
+  const now=ts||performance.now();
+  const dt=Math.min(.05,Math.max(.001,(now-(F.last||now))/1000)); F.last=now;
+  ctx.setTransform(F.dpr,0,0,F.dpr,0,0);
+  ctx.clearRect(0,0,F.w,F.h);
+  const P=F.parts;
+  ctx.globalCompositeOperation='lighter';
+  for(let i=P.length-1;i>=0;i--){
+    const p=P[i];
+    if(p.delay>0){ p.delay-=dt; continue; }
+    p.life+=dt;
+    if(p.life>=p.max){ P.splice(i,1); continue; }
+    if(p.g)p.vy+=p.g*dt;
+    p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=(p.vr||0)*dt;
+    if(p.t==='spark'||p.t==='fw'){ p.vx*=(1-1.6*dt); p.vy*=(1-1.6*dt); }
+    const k=1-p.life/p.max, a=Math.min(1,k*1.5);
+    if(p.t==='dust'){
+      ctx.globalAlpha=a; ctx.fillStyle=p.c;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,6.2832); ctx.fill();
+    }else if(p.t==='bokeh'){
+      const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.size);
+      g.addColorStop(0,p.c); g.addColorStop(.55,p.c+'55'); g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.globalAlpha=a*.42; ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,6.2832); ctx.fill();
+    }else if(p.t==='star'){
+      ctx.save(); ctx.globalAlpha=a; ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      const s=p.size*(.8+.25*Math.sin(p.life*14));
+      ctx.fillStyle=p.c; ctx.shadowColor=p.c; ctx.shadowBlur=10;
+      ctx.beginPath();
+      for(let j=0;j<8;j++){ const r=j%2?s*.32:s, ang=j*Math.PI/4; ctx.lineTo(Math.cos(ang)*r,Math.sin(ang)*r); }
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    }else{
+      ctx.globalAlpha=a; ctx.strokeStyle=p.c; ctx.lineWidth=p.size; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x-p.vx*.045,p.y-p.vy*.045); ctx.stroke();
+    }
+  }
+  ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+  if(P.length)F.raf=requestAnimationFrame(v309FxTick);
+  else{ F.raf=0; F.last=0; ctx.clearRect(0,0,F.w,F.h); }
+}
+globalThis.__hiddenMatgoV309={particles:v309Particles,useMark:v309UseMark,pig:v309PigRun,gold:v309GoldPour,fxState:()=>({count:V309_FX.parts.length,raf:V309_FX.raf})};
+
 /* v0.2.8: 콤보 VFX·SFX 검증용 핸들 */
 globalThis.__hiddenMatgoV28={fx:(kind,owner=0)=>v28ComboVfx(kind,'',owner),go:(text,owner=0)=>v28GoCall(text,owner),sfx:kind=>sound(kind),audioState:()=>context?context.state:'none'};
 
