@@ -1,4 +1,14 @@
-# Hidden Matgo (히든 맞고) v3.0.07 작업 메모
+# Hidden Matgo (히든 맞고) v3.0.08 작업 메모
+
+## v3.0.08 (2026-12-25) — 대개편(12항목 + 참고 영상 디테일 6종 + ×2/×4 표기·상한)
+
+- 버전: `<title>히든맞고 v3.0.08</title>` / `.version` `v3.0.08 · 체험판` / eyebrow `HIDDEN MATGO v3.0.08 · CHARACTER SELECT`. CSS는 `<style>` 맨 끝 v3.0.08 `@media (orientation:landscape)` 블록(`/workspace/work/v3008/v308.css`), 패치 스크립트 `/workspace/work/v3008/patch_v308.py`(v3.0.07 `index_v307.html` 원본에서 매번 재적용).
+- **격자**: `.table/.arena` 3열(`1fr | --p-eatcol | --p-rail(15cqw,118~214px)`)×5행 `cpuEat cpuCol cpuProfile / shared cpuCol mission / shared sp youProfile / youEat youCol infoActions / hand youCol dock`. `.top-band`(행1-2)·`.bottom-band`(행3-5)는 열3에서 `display:flex;flex-direction:column`(DOM 이동 없음) → 상대 프로필·미션·내 프로필·도구·도크가 우측 레일. `#gameInfo` 가로형 숨김.
+- **HTML 추가**: `#cpuEatCol/#youEatCol(.eat-col)`, `#bigBoardBadge`, `#youYakNear`, `#autoPlay`, `#missionMult/#missionStamp`, `#goDialog .choice-gauge/#goPeekButton/#goWarning`.
+- **JS**: `render()`(그룹 `.cap-count/.cap-score` 박스 · `renderEatCols/renderBigBoardBadge/renderYakNear/renderPenaltyBadges/renderAutoButton` · 바닥패 `--sc-x/y/r` 분산), `renderPenaltyBadges`(가로형은 띠 맨 앞으로 이동·`v308PenaltyHosts` 캐시 — 띠 replaceChildren 때 분리돼도 참조 유지), `renderDrawPile`(층수 `ceil(remaining/4)`, `--pile-dx/dy/sy`), `placeCardPreview`(가로형 항상 `stack-up`), `v3FitCardTiersNow`(공용 존 높이 기준 `floor-h`, `v308FitEatStrips` 동적 겹침), `chooseTimed`(게이지 `--gauge-ms`), `checkScore`(`data-go-level`, `has-warn`+경고 말풍선, 더블 버튼 ×2/×4·비활성, peek 초기화), `finishThreePpeok`(×4 상한), `finish`(따따블/더블 라벨·큰판승 `big-win`·`그만치기`), `begin`+`applyTurnShake`(`shakeCount`), `v308InitV308`.
+- **주의(검증 환경)**: 이 컨테이너 `/tmp`가 128MB tmpfs라 Playwright Chromium(`--disable-dev-shm-usage`)이 2340×1080에서 `/tmp`를 채우면 `Target crashed`가 난다 — `TMPDIR=/workspace/work/v3008/tmpch`로 실행할 것(코드 문제 아님, v3.0.07 기준에서도 동일 조건 확인).
+- **검증**(`/workspace/work/v3008/verify_v308.js`·`probe_v308.js`, 결과 `verify_v308.json`·`probe_v308.json`, 스크린샷 `work/v3008/shots/`, `work/v3008_shots/`): `node --check` 2개 통과. 5해상도(2340×1080·1920×1080·1280×720·844×390·740×360) 자동 대국 완주(result true, 369/243/285/384/304스텝) — 콘솔·page 에러 0, 요청 실패 0, 가로/세로 오버플로 0px, 보드/먹은패 넘침 0px, 매 프레임 겹침(배너↔먹은패·레일, 큰판배지↔안내/바닥패, 족보임박↔안내/바닥패, 광박/피박↔띠, 미션↔레일) 모두 0px, 패 설명 TTS 0건, 자동 치기 5~8턴 자동 진행(스턱 0). 특수 검증: 광박+피박 배지, `! 스톱하세요!` 말풍선(844×390 326~367, 740×360 312~353 < 뷰포트), 3고 주황 버튼, `큰판 16점`(불꽃), 미션 `성공` 도장, `큰판승!` 결과 리본, peek 모드.
+- **미반영/과제**: 결과 화면에서의 사후 `그만치기/묻고 더블` 선택(현재는 기존대로 고/스톱·쓰리뻑 팝업에서 선택, ×4 상한·명칭·배지 적용)은 다음 버전(v3.0.09)으로 분리 대기.
 
 ## v3.0.07 (2026-12-25) — 상단 연출 배너 안전 영역 · 특수패 패널 간격 · 큰 선택 안내 알약 · 히든/스캔 버튼 확대
 
