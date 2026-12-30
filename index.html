@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8FE3B2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v3.0.10</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8FE3B2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v3.0.11</title>
 <script>/* v0.2.6: 화투패 이미지 사전 로드·디코드(0ms 즉시 그리기) */
 (function(){var b='./assets/v3.0.00/cards/',u=[];for(var i=0;i<48;i++)u.push(b+i+'.png');u.push('./assets/v0.1.9/joker.svg','./assets/v0.1.9/hidden.webp');var c=window.__cardArtCache={};u.forEach(function(s){var im=new Image();im.decoding='sync';im.loading='eager';im.src=s;var p=typeof im.decode==='function'?im.decode().catch(function(){}):Promise.resolve();c[s]={img:im,ready:p};});})();
 </script>
@@ -6528,6 +6528,7 @@ dialog.eat-dialog .eat-body{color:#5B4636!important}
 
 
 /* ============================================================
+   히든 맞고 v3.0.11 — 묻고 더블(×2) 옆 묻고 따따블(×4) 버튼 (결과창·쓰리뻑 승리창)
    히든 맞고 v3.0.10 — GPT v0.1.133 병합: 첫 수 연따닥(첫 따닥 · 연속 2따닥 · 쓰리따닥)
    (아래 v3.0.09 목록은 그대로 유지)
    히든 맞고 v3.0.09 — 백로그 16종 + 묻고 더블(×2)/따따블(×4) 체인
@@ -6863,6 +6864,25 @@ html,body,button,input,select,textarea,dialog,#gameViewport,#gameViewport *,#toa
   }
 }
 
+</style><style id="v3011-style">
+/* ===== v3.0.11: 묻고 따따블(×4) 버튼 — 대국 종료 결과창 + 쓰리뻑/쓰리따닥 승리창 ===== */
+#resultDialog #resultQuad{
+  background:linear-gradient(180deg,#FF6F7A,#D6222E)!important;color:#fff!important;border:3px solid #fff!important;
+  box-shadow:0 0 0 2px #FF9AA4,0 0 16px rgba(255,80,90,.55)!important;text-shadow:0 1px 1px rgba(100,10,15,.5)!important;
+}
+#resultDialog #resultQuad[hidden]{display:none!important}
+#resultDialog #resultQuad::before{content:"\1F525";font-size:.95em;line-height:1}
+#threePpeokDialog #threePpeokQuad{
+  background:linear-gradient(180deg,#FF6F7A,#D6222E)!important;color:#fff!important;border-color:#fff!important;
+  box-shadow:0 3px 0 #9C121B,0 0 14px rgba(255,80,90,.5)!important;text-shadow:0 1px 1px rgba(70,10,15,.5)!important;
+}
+#threePpeokDialog #threePpeokQuad[hidden]{display:none!important}
+#threePpeokDialog #threePpeokQuad:disabled{opacity:.42;cursor:not-allowed}
+#threePpeokDialog form:has(#threePpeokQuad:not([hidden])) [value="stop"]{grid-column:1/-1}
+@media (max-height:480px){
+  /* v3.0.11: 버튼이 3개(묻고 더블·묻고 따따블·그만하기)가 된 짧은 가로 화면에서 스크롤 없이 들어오게 간격만 살짝 압축 */
+  #threePpeokDialog form:has(#threePpeokQuad:not([hidden])){gap:6px!important;margin-top:8px!important}
+}
 </style></head><body><div id="gameViewport">
 
 <div id="rotateOverlay" role="dialog" aria-label="화면을 가로로 돌려 주세요">
@@ -6885,7 +6905,7 @@ html,body,button,input,select,textarea,dialog,#gameViewport,#gameViewport *,#toa
 <div id="gameStage"><main>
 <div class="table">
 <div class="top-band">
-<header id="gameInfo"><div><span class="version">v3.0.10 · 체험판</span><h1>히든맞고</h1></div></header>
+<header id="gameInfo"><div><span class="version">v3.0.11 · 체험판</span><h1>히든맞고</h1></div></header>
 <div id="cpuProfile" class="player-profile" aria-label="상대 계정">
 <span class="avatar char-avatar" id="cpuAvatar" role="img" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-06-marcus.webp"></span>
 <div class="who"><strong id="cpuCharName" class="char-name">마커스</strong><small id="cpuCharRole" class="char-role">흑인 · 남 · 카리스마</small></div>
@@ -6961,7 +6981,7 @@ html,body,button,input,select,textarea,dialog,#gameViewport,#gameViewport *,#toa
 <div id="charSelect" class="char-select" hidden>
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v3.0.10 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v3.0.11 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -7028,8 +7048,8 @@ html,body,button,input,select,textarea,dialog,#gameViewport,#gameViewport *,#toa
 <div class="setup-field setup-field-series"><span class="setup-label">연속 대국</span><input id="seriesChoice" type="hidden" value="1"><span class="series-chips" role="group" aria-label="연속 대국 선택"><button type="button" class="series-chip" data-series="1" aria-pressed="true">단판</button><button type="button" class="series-chip" data-series="3" aria-pressed="false">3판</button><button type="button" class="series-chip" data-series="5" aria-pressed="false">5판</button><button type="button" class="series-chip" data-series="10" aria-pressed="false">10판</button><button type="button" class="series-chip" data-series="continuous" aria-pressed="false">계속</button></span></div>
 <div class="setup-actions"><button class="control" id="matchCancel" type="button" value="cancel">취소</button> <button class="control gold" id="matchStart" type="button" value="start">대국 시작</button></div>
 </form></dialog>
-<dialog id="resultDialog" aria-labelledby="resultTitle"><div id="resultFit"><div class="result-hero" id="resultHero" hidden><i class="hero-rays" aria-hidden="true"></i><span class="hero-laurel left" aria-hidden="true">🌿</span><div class="hero-mid"><div class="hero-ribbon"><span class="hero-seung">승</span></div><div class="hero-coins"><small>이번 판 획득</small><strong id="resultBigCoins">+0</strong><span class="hero-go" id="resultGoRibbon" hidden></span></div></div><span class="hero-laurel right" aria-hidden="true">🌿</span></div><div class="result-heading"><div class="title-celebrate title-celebrate-left" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div><h2 id="resultTitle">대국 결과</h2><div class="title-celebrate title-celebrate-right" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div></div><div class="result-values"><div><span id="pointsLabel">내 획득 점수</span><strong id="resultPoints"></strong></div><div id="resultLevel"><span>승점 획득</span><strong id="resultLevelPoints"></strong><span id="resultLevelLabel"></span></div><div><span id="coinsLabel">획득 코인</span><strong id="resultCoins"></strong></div></div><p id="resultDetail"></p><p id="resultRoom" hidden></p><div id="resultStreak" role="status" hidden><div class="streak-text"><div class="streak-current" id="streakCurrent"></div><div class="streak-bonus" id="streakBonus"></div></div></div><div id="resultAchievement" role="status" hidden></div><div id="resultSettlements"><section class="settlement" aria-labelledby="scoreBreakdownTitle"><h3 id="scoreBreakdownTitle">점수 계산</h3><dl id="scoreLines"></dl></section><section class="settlement" aria-labelledby="coinBreakdownTitle"><h3 id="coinBreakdownTitle">코인 정산</h3><dl id="coinLines"></dl></section></div><form method="dialog"><button class="control" id="resultExit" value="exit" hidden>대국 종료</button><button class="control gold" id="resultNext" value="next">확인</button><button class="control gold" id="resultDouble" value="double" hidden>묻고 더블 (×2)</button></form></div></dialog>
-<dialog id="threePpeokDialog" aria-labelledby="threePpeokTitle"><h2 id="threePpeokTitle">쓰리뻑 승리!</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><strong id="threePpeokScore">7점</strong><p id="threePpeokPayout"></p><p id="threePpeokDoubleInfo"></p><form method="dialog"><button class="control" id="threePpeokDouble" value="double">묻고 더블</button><button class="control" value="stop">그만하기</button></form></dialog>
+<dialog id="resultDialog" aria-labelledby="resultTitle"><div id="resultFit"><div class="result-hero" id="resultHero" hidden><i class="hero-rays" aria-hidden="true"></i><span class="hero-laurel left" aria-hidden="true">🌿</span><div class="hero-mid"><div class="hero-ribbon"><span class="hero-seung">승</span></div><div class="hero-coins"><small>이번 판 획득</small><strong id="resultBigCoins">+0</strong><span class="hero-go" id="resultGoRibbon" hidden></span></div></div><span class="hero-laurel right" aria-hidden="true">🌿</span></div><div class="result-heading"><div class="title-celebrate title-celebrate-left" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div><h2 id="resultTitle">대국 결과</h2><div class="title-celebrate title-celebrate-right" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div></div><div class="result-values"><div><span id="pointsLabel">내 획득 점수</span><strong id="resultPoints"></strong></div><div id="resultLevel"><span>승점 획득</span><strong id="resultLevelPoints"></strong><span id="resultLevelLabel"></span></div><div><span id="coinsLabel">획득 코인</span><strong id="resultCoins"></strong></div></div><p id="resultDetail"></p><p id="resultRoom" hidden></p><div id="resultStreak" role="status" hidden><div class="streak-text"><div class="streak-current" id="streakCurrent"></div><div class="streak-bonus" id="streakBonus"></div></div></div><div id="resultAchievement" role="status" hidden></div><div id="resultSettlements"><section class="settlement" aria-labelledby="scoreBreakdownTitle"><h3 id="scoreBreakdownTitle">점수 계산</h3><dl id="scoreLines"></dl></section><section class="settlement" aria-labelledby="coinBreakdownTitle"><h3 id="coinBreakdownTitle">코인 정산</h3><dl id="coinLines"></dl></section></div><form method="dialog"><button class="control" id="resultExit" value="exit" hidden>대국 종료</button><button class="control gold" id="resultNext" value="next">확인</button><button class="control gold" id="resultDouble" value="double" hidden>묻고 더블 (×2)</button><button class="control gold" id="resultQuad" value="quad" hidden>묻고 따따블 (×4)</button></form></div></dialog>
+<dialog id="threePpeokDialog" aria-labelledby="threePpeokTitle"><h2 id="threePpeokTitle">쓰리뻑 승리!</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><strong id="threePpeokScore">7점</strong><p id="threePpeokPayout"></p><p id="threePpeokDoubleInfo"></p><form method="dialog"><button class="control" id="threePpeokDouble" value="double">묻고 더블</button><button class="control" id="threePpeokQuad" value="quad" hidden>묻고 따따블 (×4)</button><button class="control" value="stop">그만하기</button></form></dialog>
 <dialog id="fourDialog" aria-labelledby="fourTitle"><h2 id="fourTitle">총통 · 고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><p id="fourInfo">4장 총통! 고를 선택하면 첫 장을 낼 때 자동 흔들기, 나머지 세 장 폭탄 성공 시 승리 점수 4배! 스톱은 10점 즉시 정산입니다.</p><div id="fourCards" class="row"></div><form method="dialog"><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button></form></dialog>
 <dialog id="goDialog" aria-labelledby="goTitle"><h2 id="goTitle">고 / 스톱</h2><div class="choice-timer" aria-live="off">남은 시간 <b class="choice-seconds" role="timer">7초</b></div><div class="choice-gauge" aria-hidden="true"><i></i></div><p id="goCountLabel"></p><div class="popup-scores"><div>내 현재 점수<strong id="goYouPoints"></strong></div><div>상대 현재 점수<strong id="goCpuPoints"></strong></div></div><div class="stop-summary"><h3>지금 스톱하면</h3><p id="stopFormula"></p><strong id="stopCoin"></strong><small id="stopLimit"></small></div><p id="goDoubleInfo"></p><div class="go-finger" id="goFinger" aria-hidden="true"><i>👆</i></div><form method="dialog"><button class="control" id="goCupButton" value="cup" hidden>9월 열끗 바꾸기</button><button class="control gold" value="go">고</button><button class="control" value="stop"><span>스톱</span><span id="stopAllIn" hidden>올인!</span></button><button class="control" id="goDoubleButton" value="double">묻고 더블 (×2)</button></form><button type="button" class="go-peek" id="goPeekButton" aria-pressed="false">🔍 바닥패 보기</button><div id="goWarning" class="go-warn" hidden><strong><b>!</b>스톱하세요!</strong><small></small></div></dialog>
 
@@ -7172,6 +7192,7 @@ function randomTimedChoice(dialog,fallback){
     const buttons=[...dialog.querySelectorAll('button[value]')].filter(button=>{
       if(button.disabled||button.hidden)return false;
       if(button.value===''||button.value==='cup')return false; /* 고/스톱 창의 9월 전환 토글은 선택지가 아님 */
+      if(button.value==='quad')return false; /* v3.0.11: 시간 초과 자동 선택은 기존처럼 double/stop 중에서만 (×4 즉시 도전은 직접 눌러야) */
       const style=getComputedStyle(button);
       if(style.display==='none'||style.visibility==='hidden')return false;
       return true;
@@ -9532,17 +9553,25 @@ async function finishOpeningTriple(owner,kind){
     el('threePpeokScore').textContent=quote.score+'점';
     el('threePpeokPayout').textContent='그만하기 · +' +quote.payout.toLocaleString('ko-KR')+' 코인 정산';
     const v308TMult=Math.max(1,Math.round((game.stake||series.stake||1)/(series.stake||1)));
-    const v308TNext=v308TMult*2;
+    const v308TNext=Math.min(4,v308TMult*2);
+    /* v3.0.11: 묻고 더블(×2) 옆에 묻고 따따블(×4) 버튼 — ×1 판에서만 보이고 바로 다음 판 ×4(상한 ×4 유지) */
+    const v3011TQuad=eligible&&v308TMult===1&&v308TNext<4;
     el('threePpeokDouble').disabled=!eligible||v308TMult>=4;
     el('threePpeokDouble').classList.toggle('double-x4',v308TNext>=4);
     el('threePpeokDouble').textContent=v308TMult>=4?'×4 최대':(v308TNext>=4?'묻고 따따블 (×4)':'묻고 더블 (×2)');
-    el('threePpeokDoubleInfo').textContent=v308TMult>=4?'이미 최대 배수(×4)예요 · 그만하기로 정산':eligible?(v308TNext>=4?'묻고 따따블 (×4)':'묻고 더블 (×2)')+' · '+(game.streakMode==='double'?'연승 계속':'일반 연승 초기화, 더블 2연승 도전')+' · 정산 0코인 · 다음 판 점당 '+(coinsPerPoint()*2).toLocaleString('ko-KR')+'코인 (×'+v308TNext+')':roomLimitText(series.stake)+' · 다음 판 입장 불가';
+    const v3011TQuadBtn=el('threePpeokQuad');
+    if(v3011TQuadBtn){v3011TQuadBtn.hidden=!v3011TQuad;v3011TQuadBtn.disabled=!v3011TQuad;}
+    el('threePpeokDoubleInfo').textContent=v308TMult>=4?'이미 최대 배수(×4)예요 · 그만하기로 정산':!eligible?roomLimitText(series.stake)+' · 다음 판 입장 불가':v3011TQuad
+      ?'묻고 더블 (×2)/따따블 (×4) · '+(game.streakMode==='double'?'연승 계속':'일반 연승 초기화, 더블 2연승 도전')+' · 정산 0코인 · 다음 판 점당 '+(coinsPerPoint()*2).toLocaleString('ko-KR')+'/'+(coinsPerPoint()*4).toLocaleString('ko-KR')+'코인'
+      :(v308TNext>=4?'묻고 따따블 (×4)':'묻고 더블 (×2)')+' · '+(game.streakMode==='double'?'연승 계속':'일반 연승 초기화, 더블 2연승 도전')+' · 정산 0코인 · 다음 판 점당 '+(coinsPerPoint()*v308TNext).toLocaleString('ko-KR')+'코인 (×'+v308TNext+')';
     const decision=await chooseTimed(el('threePpeokDialog'),'stop','stop');
-    defer=decision==='double'&&canEnterRoom(series.stake,profile.balance)&&v308TMult<4;
+    if(decision==='quad'&&v3011TQuad&&canEnterRoom(series.stake,profile.balance))defer=4;
+    else if(decision==='double'&&canEnterRoom(series.stake,profile.balance)&&v308TMult<4)defer=v308TNext;
   }else{
     // The winner chooses: computer uses the same difficulty-based double policy.
-    defer=cpuWantsDouble(7);
-    const label=currentAI().name+' '+reason+(defer?' · 묻고 더블!':' · 7점 승리');
+    const v308TMult=Math.max(1,Math.round((game.stake||series.stake||1)/(series.stake||1)));
+    defer=cpuWantsDouble(7)?Math.min(4,v308TMult*2):0;
+    const label=currentAI().name+' '+reason+(defer?(defer>=4?' · 묻고 따따블!':' · 묻고 더블!'):' · 7점 승리');
     message(label,1);
     await playEffect(defer?'doubleFx':'stop',label,1450,!defer,1);
   }
@@ -11231,7 +11260,7 @@ function streakBonusFor(before,after,stake,mode='normal'){
 function recordStreak(winner,voidGo,stake,deferPayout=false,roundMode='normal'){
   // Only the player's own double choice starts/continues a double challenge.
   // A CPU double after a loss never starts the player's challenge.
-  series.doubleChallenge=winner===0&&deferPayout;
+  series.doubleChallenge=winner===0&&Boolean(deferPayout);
   const empty={bonus:0,increment:0,bonusLabel:'',highestMilestone:0};
   if(winner===0){
     const mode=roundMode==='double'||deferPayout?'double':'normal';
@@ -11347,8 +11376,10 @@ async function v302DealSequence(){
 function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   if(game.ended)return;
   const {lost,baseScore,goCount,go,subtotal,factors,score,computed,payout:quotedPayout,winnerLimited,loserLimited,allIn}=settlementQuote(winner,forcedScore,forcedReason);
+  /* v3.0.11: deferPayout는 0/false(정산)·2(묻고 더블)·4(묻고 따따블) — 기존 true는 ×2와 동일 */
+  const deferMult=deferPayout?(Number(deferPayout)>=4?4:2):0;
   const payout=deferPayout?0:quotedPayout;
-  const nextStake=deferPayout?Math.min(coinsPerPoint()*2,series.stake*4):series.stake;
+  const nextStake=deferMult?Math.min(coinsPerPoint()*deferMult,series.stake*4):series.stake;
   const v308DeferMult=Math.max(2,Math.round(nextStake/Math.max(1,series.stake||1)));
   const v308DeferName=v308DeferMult>=4?'묻고 따따블':'묻고 더블';
   const deferredLabel=deferPayout?(winner===1?currentAI().name+' ':'')+v308DeferName+' (×'+v308DeferMult+')! · '+'이번 판 정산 0코인 · 다음 판 점당 '+nextStake.toLocaleString('ko-KR')+'코인':'';
@@ -11506,6 +11537,14 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
     doubleBtn.textContent=v309NextMult>=4?'묻고 따따블 (×4)':'묻고 더블 (×2)';
     doubleBtn.setAttribute('aria-label',v309NextMult>=4?'묻고 따따블 ×4 도전':'묻고 더블 ×2 도전');
   }
+  /* v3.0.11: ×1 판 결과창에서 묻고 더블(×2) 옆 묻고 따따블(×4) 버튼 — 클릭 시 다음 판 바로 ×4(상한 ×4 유지) */
+  const v3011QuadAllowed=v309DoubleAllowed&&v309NextMult<4;
+  const quadBtn=el('resultQuad');
+  if(quadBtn){
+    quadBtn.hidden=!v3011QuadAllowed;
+    quadBtn.disabled=!v3011QuadAllowed;
+    quadBtn.setAttribute('aria-label','묻고 따따블 ×4 도전');
+  }
   dialog.returnValue='next';
   if(plan.next||v309DoubleAllowed){
     const nextStarter=winner??game.openingPlayer;
@@ -11516,6 +11555,13 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
         if(series.total!==Infinity&&series.round>series.total)series.total=series.round;
         series.doubleCount=nextDoubleCount(series.doubleCount,true);
         void begin(nextStarter,series.stake*v309NextMult);
+        return;
+      }
+      if(dialog.returnValue==='quad'&&v3011QuadAllowed){
+        series.round++;
+        if(series.total!==Infinity&&series.round>series.total)series.total=series.round;
+        series.doubleCount=nextDoubleCount(series.doubleCount,true);
+        void begin(nextStarter,series.stake*4);
         return;
       }
       if(!plan.next)return;

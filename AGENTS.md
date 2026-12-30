@@ -1,5 +1,28 @@
 # Hidden Matgo (히든 맞고) v3.0.08 작업 메모
 
+## v3.0.11 (2026-12-30) — 묻고 따따블(×4) 버튼 추가 + 사용자 제보 3건 실측 점검(첫 따닥·바투)
+
+- 버전: `<title>히든맞고 v3.0.11</title>` / `.version` `v3.0.11 · 체험판` / eyebrow `HIDDEN MATGO v3.0.11 · CHARACTER SELECT`. **로컬 브랜치 `v3.0.11` 커밋만 — `main` push·GitHub Pages 배포 안 함**.
+- **③ 묻고 따따블(×4) 버튼 (사용자 확정 요청: "대국 끝나고 묻고 더블에서 따따블도 버튼")**
+  - 결과창(`finish()`): `#resultQuad` 신설(HTML `value="quad"`). ×1 판 결과에서만 표시(`v3011QuadAllowed=v309DoubleAllowed&&v309NextMult<4`), 문구 `묻고 따따블 (×4)`(빨강) → close 핸들러 `returnValue==='quad'` → `series.round++/total 확장/nextDoubleCount(…,true)` → `begin(nextStarter, series.stake*4)`. ×2 판에서는 기존처럼 `#resultDouble`이 `묻고 따따블 (×4)`로 바뀌고 `#resultQuad`는 숨김 → ×4 상한 유지.
+  - 쓰리뻑/쓰리따닥 승리창(`finishOpeningTriple`): `#threePpeokQuad` 신설 — `v308TMult===1&&eligible`일 때만 표시. `defer`가 이제 숫자(0/2/4)이며 `finish(...,deferPayout)`의 `deferMult=Number(deferPayout)>=4?4:2`, `nextStake=Math.min(coinsPerPoint()*deferMult, series.stake*4)`, CPU 분기는 `cpuWantsDouble(7)?Math.min(4,v308TMult*2):0`. `series.doubleChallenge=winner===0&&Boolean(deferPayout)`.
+  - `randomTimedChoice`: `value==='quad'`는 0초 자동 랜덤 선택 후보에서 제외(기존 double/stop 확률 유지, ×4는 직접 눌러야).
+  - CSS `<style id="v3011-style">`(`</style>` 바로 뒤): `#resultQuad` 빨간 버튼+🔥, `#threePpeokQuad` 빨간 버튼, `#threePpeokDialog form:has(#threePpeokQuad:not([hidden])) [value="stop"]{grid-column:1/-1}`(×2·×4 한 줄, 그만하기 아래 전체 폭), `@media (max-height:480px)`에서 그 폼 `gap:6px;margin-top:8px`. 쓰리 정보 문구는 ×1일 때 `묻고 더블 (×2)/따따블 (×4) · … · 다음 판 점당 2,000/4,000코인`(짧게).
+  - **검증**(`work/v3011/`): `node --check` 2개 OK. `test_quad.js`(1280×720): 결과창 ×1 = `[그만치기][묻고 더블 (×2)][묻고 따따블 (×4)]` → `#resultQuad` 실제 클릭 → `series.round=2,total=2,stake=4000(mult 4)` → 그 판 10점 승리 정산 **+40,000 코인**(10×4,000) → 결과창서 두 버튼 모두 숨김(×4 상한). ×1→묻고 더블→×2 판(2,000) → 결과창 `묻고 따따블 (×4)` 1개(quad 숨김) → 클릭 → ×4 판(4,000) 체인 회귀 정상. 쓰리따닥 승리창에서 `#threePpeokQuad` 클릭 → 결과창 `묻고 따따블 (×4)! · 이번 판 정산 0코인 · 다음 판 점당 4,000코인 / 계속 (2 / 2)` → 계속 → ×4 판. `test_quad_layout.js` 4해상도(1920×1080·1280×720·844×390·740×360): 결과창 3버튼(단판)·4버튼(계속: 대국종료+계속+×2+×4)·쓰리따닥 3버튼 모두 겹침 0·잘림 0·스크롤 0·뷰포트 안·에러 0. `verify_v3010.js`(v3.0.11 대상): 4해상도 1라운드 전부 `errs=0 failed=0`·오버플로/겹침/터치 0, 1280×720·844×390 2라운드 체인 `묻고 더블 (×2) → 묻고 따따블 (×4)` 정상. 스샷 `work/v3011/shots/v3011_*.png`.
+
+- **① "첫 따닥에서 돈을 안 준다" 진단 — 코드 버그 아님, 규칙 범위(1~3차례 연속) 문제**
+  - 라이브 `https://ideamank.github.io/hidden-matgo-v3/` 실측: `index.html` sha256 `c2426432…` = 로컬 v3.0.10과 바이트 동일, `<title>히든맞고 v3.0.10</title>`, 서비스워커 없음(GitHub Pages `cache-control: max-age=600`).
+  - `resolveOpeningBonus`의 `isOpeningCombo(owner,turnIndex,kind)` = `turnIndex<3 && openingRounds(kind)[owner].length===turnIndex` → **각자 첫·둘째·셋째 자기 차례에 연속으로 따닥일 때만** 지급(GPT v0.1.133 README 문구와 일치): 턴0 첫 따닥 +1,000(×1) · 턴1 연속 2따닥 +5,000(×5) · 턴2 쓰리따닥 +10,000(×10)+7점 승리창. 턴1·턴2·턴3에 "판의 첫 따닥"이면 0원.
+  - 라이브 Playwright 실측(`work/v3011/probe_ttadak_live.js`·`probe_ttadak_live2.js`, 1280×720 rapid): S1 turn0 일반 따닥 `+1,000`·`openingTtadak[0]` 길이 1·메시지 "첫 따닥! 상대에게서 1,000코인을 가져왔어요."·fx "첫 따닥 · +1,000코인" / S7 turn0 자동 따닥 `+1,000` / S2 turn1(연속 아님) `0` / S5 turn2 `0` / S6 turn3 `0` / S3 turn1 연속 `+5,000` / S4 turn2 연속 `+10,000`+`쓰리따닥 승리!` / S8 turn1 히든 따닥(연속 아님) `0` / S9 turn1 히든 연속 `+5,000`. 콘솔·페이지 에러 0.
+  - **사용자 확인 필요(A/B)**: A) GPT v0.1.133 그대로 "첫·둘째·셋째 차례 연속 체인만" / B) "그 판의 첫 따닥은 턴 무관 ×1"(예: `isOpeningCombo(ttadak,index 0)`을 `rounds.length===0`으로 완화, `openingComboAwards[Math.min(2,rounds.length)]` 사용). 코드는 임의 변경하지 않음.
+- **② 바투(히든/스캔) 사용 여부 — v3.0.10 웹은 100% 바투 자산 사용**
+  - 라이브 `probe_batoo_live.js`·`probe_batoo_live2.js`: 페이지 로드 시 `bxPreload()`가 `assets/v0.2.0/batoo/`의 `propose_hidden_01~03.webp`·`found_hidden_01~02.webp`·`use_hidden_01~02.webp`·`propose_hdscan.webp` 요청(200), BGM `bgm_rvs.mp3`(206) `play()`.
+  - 내 히든 사용: `batooFog`(bx-fog 캔버스+propose_hidden_*.webp) · `batooSfx('hidden_drop')`(hidden_drop.mp3) · `batooBurst('use')`(use_hidden_*.webp) + CSS `hidden-fog`. 공개(reveal): `batooSfx('hidden_find')`(hidden_find.mp3) · `batooBurst('found')`(found_hidden_*.webp).
+  - 스캔 시작: `batooSfx('scan_use')`(scan_use.mp3) · `batooSweep`(bx-sweep+propose_hdscan.webp) + CSS `scan-radar`/`gold-sweep`. 성공: `batooBurst('found')`·`batooSfx('scan_find_success')`(scan_find_success.mp3) + `scan-pulse`/`smoke-puff`. 실패: 바투 mp3 없음 → Web Audio 합성 `scanFailFx()` + missFx.
+  - 미사용 바투 파일: `hidden_use.mp3`·`scan_find_fail.mp3`(자산만 있고 호출 없음). **혼동 가능성**: Android `v0.4.0 ClosedTest` 앱(`tmp/hm-v3010/v040/.../www/`)은 바투 폴더가 없고 `SIG_*`/`sigSfx`/`sigFog`/`sigSweep`/`sigBurst`/`bgmPulse` 절차 합성으로 대체돼 있음. **바투 자산 삭제·교체 없음.**
+- **④ 동전 뺏어 오기 연출/사운드 현황(점검만)**: `animateCoinsTransfer`→`playCoinJingle`(Web Audio 찰랑 15연타) 호출처 = `resolveOpeningBonus`(첫뻑~쓰리뻑·첫따닥~쓰리따닥, coins>0, 8개) / `coinCardReward`(황금패 10·돼지패 8 + `sound('coinGold'|'coinPig')` + v309GoldPour/v309PigRun) / `finish`(정산 payout>0, 10개) / 미션 코인 보상(`'mission'`→계정, 10개). 연승 보너스는 `sound('coinGold')`+파티 코인 파티클만(이동 없음). `v3010SilentBonus`는 ttadak 보너스 `playEffect`의 캐릭터 반응·fxImpact·sound('ttadak')만 끄고 동전 이동·찰랑 소리는 살아 있음(라이브 실측: 첫 따닥 시 xfer 1→0 count 8·jingle r=true·.coin-stack-fly 3개). `playCoinJingle`은 `muted||context.state!=='running'`이면 무음.
+
+
 ## v3.0.10 (2026-12-30) — GPT v0.1.133 병합: 첫 수 연따닥(첫 따닥 · 연속 2따닥 · 쓰리따닥)
 
 - 병합 원본: Drive `Hidden-Matgo-v0.1.133.zip`(id `1RBjvaVdJOLp3es-PAwq3lt7F_aZm3ZW_`, 5,932,681 B) vs `Hidden-Matgo-v0.1.132.zip`(id `1hw9sBc9cdR618eBwz5n4trsWUKG_o8Mw`) — 델타는 `index.html` 11헝크(연따닥 규칙) + `README.txt`·`AGENTS.md` 문서뿐, 자산 171개는 해시 동일. 패치 스크립트 `work/v3010/patch_v3010.py`.
