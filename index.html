@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>히든맞고 v4.0.5</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>히든맞고 v4.0.6</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091410;color:#f7ecd1;font:16px system-ui,sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.55}button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 main{max-width:1000px;margin:auto;padding:24px 18px}header,section,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:3px 0;font:700 clamp(32px,6vw,56px) Georgia,serif;letter-spacing:-.065em}small,.sub{color:#b9c4ac}.version{color:#dbb86d;letter-spacing:.16em}button.control{border:1px solid #82704a;background:#26372b;border-radius:10px;padding:9px 13px}.gold{background:#d9ae63!important;color:#211709!important;font-weight:bold}.table{position:relative;isolation:isolate;overflow:hidden;border:1px solid #a58449;border-radius:20px;margin-top:18px;padding:18px;background:radial-gradient(ellipse at 50% 50%,#265742,#132c22 76%);box-shadow:inset 0 0 0 6px #10251c,0 12px 32px #0006}.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-content:center;min-height:102px;padding:8px 0}.board{min-height:190px;border-block:1px solid #e9d69039;margin:12px 0;background:repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 7px);border-radius:10px}.card{width:clamp(46px,7.1vw,64px);height:calc(clamp(46px,7.1vw,64px)*1.42);padding:3px;position:relative;display:grid;place-items:center;border:2px solid #ab412e;border-radius:6px;background:#faebcc;color:#37291a;box-shadow:0 3px 4px #0008}.card:not(:disabled):hover{translate:0 -4px;border-color:#ffe08c}.card:disabled{opacity:1}.card i{font:normal clamp(20px,4vw,34px) Georgia,serif;color:var(--ink,#1d5f49);text-shadow:1px 1px #b9a879}.card small{position:absolute;top:3px;left:4px;color:#6b412d;font-size:10px}.card span{position:absolute;bottom:4px;font-size:9px;color:#604424}.back{background:repeating-linear-gradient(45deg,#202e29 0 6px,#354737 6px 8px);border-color:#be984e;color:#ffe6ac}.back i{color:#f7d797}.sealed{border-color:#f5d782;box-shadow:0 0 19px #edab5b99}.mode{outline:2px solid #f4d482}.actions{justify-content:center;flex-wrap:wrap;margin-top:8px}.status{text-align:center;min-height:48px;margin:10px 0 0;color:#f7e5b4}.rules{margin-top:16px;font-size:13px;line-height:1.6}.scores strong{color:#f5d793}.overlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:4;overflow:hidden}.overlay>.card{position:absolute;top:calc(50% + 36px);z-index:2}.overlay[hidden]{display:none}.fx-title{text-align:center;z-index:1;font-weight:900;font-size:clamp(22px,5vw,38px);color:#fff2c3;text-shadow:0 2px 15px #000,0 0 20px var(--glow);background:#101b14de;border:1px solid var(--glow);padding:8px 22px;border-radius:40px;animation:pop .65s both}.overlay::before{content:"";position:absolute;width:min(58vw,290px);aspect-ratio:1;border:3px solid var(--glow);border-radius:50%;box-shadow:0 0 45px var(--glow),inset 0 0 30px var(--glow);animation:ring .7s both}.hiddenFx{--glow:#b99af8}.scanFx{--glow:#7effc9}.missFx{--glow:#8baebd}.revealFx{--glow:#ffbd61}.revealFx::before{animation:burst .75s both;background:repeating-conic-gradient(transparent 0 15deg,#ffdf7f 16deg,transparent 20deg 30deg)}@keyframes pop{0%{opacity:0;transform:scale(.8)}20%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}@keyframes ring{from{opacity:0;transform:scale(1.4)}30%{opacity:1}to{opacity:0;transform:scale(.38)}}@keyframes burst{from{opacity:1;transform:scale(.15) rotate(-15deg)}to{opacity:0;transform:scale(2) rotate(18deg)}}.shown{animation:none}@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.12s!important}}@media(max-width:540px){main{padding:12px}.table{padding:12px}.row{gap:5px}.board{min-height:145px}.line{font-size:13px}.actions{gap:6px}.rules{margin-top:9px}}
@@ -1805,11 +1805,78 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 @keyframes v405-action-toast{from{opacity:0;transform:translateX(-50%) translateY(-6px) scale(.94)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){#gameStage .actions #hide.armed,#gameStage .actions #hide.shake{animation:none}}
 </style>
+<style id="v406-style">
+/* ===== v4.0.6 ①: 설정 창 볼륨 슬라이더 3종 ===== */
+#settingsDialog .volume-box{display:block;margin:0 0 14px;padding:10px 12px;border:1px solid #6f9a82;border-radius:12px;background:#10281f}
+#settingsDialog .volume-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+#settingsDialog .volume-head h3{margin:0;font-size:clamp(15px,2.2vw,19px);font-weight:900;color:#ffe1a0;line-height:1.2}
+#settingsDialog .volume-head button.control{min-height:28px;padding:3px 10px;border-radius:8px;border:1px solid #c7a45e;background:#1c3a2d;color:#fff3d0;font-size:12px;font-weight:800;line-height:1.15}
+#settingsDialog .volume-row{display:grid;grid-template-columns:minmax(0,8.6em) minmax(44px,1fr) 3.1em 60px;align-items:center;gap:4px 10px;min-height:30px}
+#settingsDialog .volume-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;font-size:clamp(13px,1.9vw,16px);font-weight:800;color:#fff3d6;line-height:1.15}
+#settingsDialog .volume-name small{font-size:.72em;font-weight:700;color:#b9d3c2}
+#settingsDialog .volume-row input[type=range]{width:100%;min-width:0;height:24px;margin:0;accent-color:#ffd86b;cursor:pointer}
+#settingsDialog .volume-val{font-size:clamp(13px,1.8vw,16px);font-weight:900;color:#ffe08c;text-align:right;font-variant-numeric:tabular-nums}
+#settingsDialog .volume-test{width:100%;min-width:0;min-height:26px!important;padding:2px 4px!important;font-size:11px!important;font-weight:800;border-radius:7px;white-space:nowrap;border:1px solid #ffd86b;background:#2f4d3f;color:#fff3c8;line-height:1.1}
+#settingsDialog .volume-test:active{filter:brightness(1.25)}
+@media (min-height:521px) and (max-height:820px){
+  #settingsDialog .volume-box{margin:4px 0 8px;padding:7px 10px;border-radius:10px}
+  #settingsDialog .volume-head{margin-bottom:2px}
+  #settingsDialog .volume-head h3{font-size:15px}
+  #settingsDialog .volume-head button.control{min-height:22px;padding:1px 8px;font-size:11px}
+  #settingsDialog .volume-row{min-height:24px;gap:2px 8px}
+  #settingsDialog .volume-name{font-size:13px}
+  #settingsDialog .volume-row input[type=range]{height:20px}
+  #settingsDialog .volume-val{font-size:13px}
+  #settingsDialog .volume-test{min-height:22px!important;padding:1px 7px!important;font-size:10px!important}
+}
+@media (max-height:520px){
+  #settingsDialog .volume-box{margin:2px 0 0!important;padding:2px 7px!important;border-radius:8px!important}
+  #settingsDialog .volume-head{margin:0 0 1px}
+  #settingsDialog .volume-head h3{font-size:10px}
+  #settingsDialog .volume-head button.control{min-height:16px!important;padding:0 6px!important;font-size:9px!important;border-radius:5px!important}
+  #settingsDialog .volume-row{min-height:16px;gap:0 6px;grid-template-columns:minmax(0,9.6em) minmax(30px,1fr) 2.6em 50px}
+  #settingsDialog .volume-name{font-size:9.5px;gap:0 3px}
+  #settingsDialog .volume-row input[type=range]{height:13px}
+  #settingsDialog .volume-val{font-size:9.5px}
+  #settingsDialog .volume-test{min-height:15px!important;padding:0 5px!important;font-size:8.5px!important;border-radius:5px!important}
+}
+
+/* ===== v4.0.6 ③: 바닥패 2장 선택 안내 중복 제거 — 전 해상도 1줄만 ===== */
+#gameStage .board-with-special:has(#capturePrompt:not([hidden])) #boardGuidance #phase{display:none}
+
+/* ===== v4.0.6 ④: 선공 결정 — 본 게임 #board(8장 1줄) + 왼쪽 #drawPile 그대로 사용 ===== */
+#gameStage .board-with-special:has(> #openingOrder:not([hidden])) #board{visibility:visible!important}
+#gameStage .board-with-special:has(> #openingOrder:not([hidden])) #boardGuidance{visibility:visible!important}
+#gameStage #openingOrder:not([hidden]){position:relative;inset:auto;grid-area:1 / 2;height:100%;max-height:none;min-height:0;box-sizing:border-box;display:block;padding:0;margin:0;border:0;border-radius:0;background:none;z-index:6;pointer-events:none;overflow:visible}
+#gameStage #openingOrder>h2,#gameStage #openingOrder>#openingOrderStatus{display:none}
+#gameStage #openingOrder #openingCards{display:none}
+#gameStage #board>.card.opening-card{cursor:pointer}
+#gameStage #board>.card.opening-card:disabled{opacity:1;cursor:default}
+#gameStage #board>.card.back i{font-size:calc(var(--fit-play-card,var(--play-card))*.5)}
+#gameStage #board>.card.selected-opening{outline:3px solid #ffe58f;outline-offset:1px;box-shadow:0 0 14px #ffd76bdd;overflow:visible;z-index:3}
+#gameStage #board>.card.selected-opening.opening-mine{box-shadow:0 0 0 3px #FF9A3C,0 0 16px rgba(255,154,60,.55)}
+#gameStage #board>.card.selected-opening.opening-other{box-shadow:0 0 0 3px #4A9BFF,0 0 16px rgba(74,155,255,.55)}
+#gameStage #board.v406-deal-in>.card{animation:v406-board-in .38s ease-out both}
+@keyframes v406-board-in{0%{opacity:.25}60%{opacity:1;filter:brightness(1.15)}100%{opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){#gameStage #board.v406-deal-in>.card{animation:none}}
+@media (max-width:849px) and (orientation:portrait){
+  #gameStage .board-with-special:has(#openingOrder:not([hidden])) #board{display:flex}
+  #gameStage .board-with-special:has(#openingOrder:not([hidden])) #drawPile{display:block}
+  #gameStage .board-with-special:has(#openingOrder:not([hidden])) #boardGuidance{display:block}
+}
+
+/* ===== v4.0.6 ⑤: 남은 장수에 비례하는 더미 스택(21장→14~18겹) ===== */
+#gameStage #drawPileCards{margin:var(--pile-climb,0px) auto 6px;overflow:visible}
+#gameStage #drawPileCards>.card{left:calc(var(--pile-index,0)*var(--pile-dx,1px));top:calc(var(--pile-index,0)*var(--pile-dy,2px)*-1)}
+@media (max-height:520px) and (orientation:landscape) and (max-width:1000px){
+  #gameStage .table #drawPileCards{width:var(--fit-play-card,var(--play-card))}
+}
+</style>
 </head><body><div id="gameViewport">
 
 <div id="gameStage"><main>
 <div class="table">
-<div class="top-rail"><header id="gameInfo"><div><span class="version">v4.0.5 · 체험판</span><h1>히든맞고</h1></div></header><div id="cpuProfile" class="player-profile" aria-label="상대 계정"><span class="avatar char-avatar" role="img" id="cpuAvatar" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-01-nari.webp"></span><strong id="cpuName" class="char-name">나리</strong><span id="cpuBank" class="bank"><span class="bank-label">보유 코인</span><strong></strong></span><div class="level-progress"><div class="level-line"><span id="cpuLevel" class="level-number">Lv. 1</span><span id="cpuLevelPoints" class="level-points">0 / 1,000</span></div><progress id="cpuLevelMeter" class="level-meter" value="0" max="1000" aria-label="컴퓨터 레벨 승점"></progress></div><div class="records"><span id="cpuRecord" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span><span id="cpuVersus" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span></div><div class="char-bubble" id="cpuBubble" hidden></div></div></div>
+<div class="top-rail"><header id="gameInfo"><div><span class="version">v4.0.6 · 체험판</span><h1>히든맞고</h1></div></header><div id="cpuProfile" class="player-profile" aria-label="상대 계정"><span class="avatar char-avatar" role="img" id="cpuAvatar" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-01-nari.webp"></span><strong id="cpuName" class="char-name">나리</strong><span id="cpuBank" class="bank"><span class="bank-label">보유 코인</span><strong></strong></span><div class="level-progress"><div class="level-line"><span id="cpuLevel" class="level-number">Lv. 1</span><span id="cpuLevelPoints" class="level-points">0 / 1,000</span></div><progress id="cpuLevelMeter" class="level-meter" value="0" max="1000" aria-label="컴퓨터 레벨 승점"></progress></div><div class="records"><span id="cpuRecord" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span><span id="cpuVersus" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span></div><div class="char-bubble" id="cpuBubble" hidden></div></div></div>
 <div id="missionRail"><div id="seriesBox" hidden><div class="series-top"><strong id="seriesStatus"></strong><span id="seriesDoubleCount" hidden></span></div><span id="seriesStake"></span></div><div id="missionBox" class="mission-box" hidden><strong id="missionTitle"></strong><span id="missionKind"></span><small id="missionReward"></small><div id="missionProgress" class="mission-progress"></div><div id="missionCards" class="mission-cards"></div></div></div>
 <div id="cpuLine" class="line scores"><div class="score-stack"><strong id="cpuScore"></strong><span id="cpuPpeokCount" class="ppeok-count" title="이번 판 누적 뻑 횟수. 쓰리뻑은 첫 세 차례 연속일 때만 적용." hidden></span></div></div>
 <div id="cpuEat" class="capture" aria-label="컴퓨터가 먹은 패"></div>
@@ -1842,7 +1909,7 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 <div id="charSelect" class="char-select" hidden role="dialog" aria-modal="true" aria-labelledby="charTitle">
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v4.0.5 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v4.0.6 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -1904,7 +1971,7 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 <dialog id="cupMoveDialog" aria-labelledby="cupMoveTitle"><h2 id="cupMoveTitle">9월 열끗을 쌍피로 옮길까요?</h2><p id="cupMoveScore"></p><div id="cupMoveCard" class="row"></div><form method="dialog"><button class="control gold" value="double">쌍피로 옮기기</button><button class="control" value="animal">열끗 유지</button></form></dialog>
 <dialog id="septemberDialog" aria-labelledby="septemberTitle"><h2 id="septemberTitle">9월 열끗 사용 선택</h2><p id="septemberScore"></p><div id="septemberCard" class="row"></div><form method="dialog"><button class="control gold" value="animal">열끗으로 쓰기</button><button class="control" value="double">쌍피로 쓰기</button></form></dialog>
 <dialog id="shakeDialog" aria-labelledby="shakeTitle"><h2 id="shakeTitle">흔들기</h2><p id="shakeInfo"></p><div id="shakeCards" class="row"></div><form method="dialog"><button class="control gold" value="shake">흔들기</button><button class="control" value="pass">그냥 버리기</button></form></dialog>
-<dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle">설정</h2><fieldset class="speed-options"><legend>게임 속도</legend><label><input type="radio" name="gameSpeed" value="normal"> <strong>보통</strong><small>기본 진행</small></label><label><input type="radio" name="gameSpeed" value="fast"> <strong>빠르게</strong><small>일반 대기 약 30% 단축</small></label><label><input type="radio" name="gameSpeed" value="rapid"> <strong>초고속</strong><small>일반 대기 약 55% 단축</small></label></fieldset><p class="sub">음성 안내 중에도 진행되며 특수패 선택 시간은 그대로입니다.</p><section class="backup-box" id="backupBox" aria-labelledby="backupTitle"><div class="backup-head"><h3 id="backupTitle">데이터 백업 / 불러오기</h3><span class="backup-note">이 브라우저에만 저장</span></div><p class="backup-hint">옛 주소(chatgpt.site)에서 내 데이터를 한 줄 복사해 붙여넣으면 코인·전적·연승·레벨을 그대로 되살립니다.</p><div class="backup-controls"><button class="control" id="backupCopy" type="button">내 데이터 복사</button><button class="control" id="backupImportToggle" type="button" aria-expanded="false" aria-controls="backupImportRow">다른 주소에서 가져오기</button></div><div class="backup-import" id="backupImportRow" hidden><textarea id="backupInput" class="backup-input" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="복사한 한 줄 데이터를 여기에 붙여넣기 (Ctrl+V)" aria-label="가져올 세이브 데이터 한 줄"></textarea><button class="control gold" id="backupApply" type="button">적용하기</button></div><p class="backup-msg" id="backupMsg" role="status" aria-live="polite"></p></section><div class="legal-box" role="note"><strong>무료 소셜 게임 안내</strong>본 게임은 실제 현금 환전이 불가능한 무료 소셜 게임입니다. 게임 내 재화는 금전적 가치가 없습니다.<div class="legal-links"><a class="control" href="./licenses.html">저작권·오픈소스 라이선스</a><a class="control" href="./privacy.html">개인정보 처리방침</a></div></div><form method="dialog"><button class="control gold">닫기</button></form></dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle">설정</h2><fieldset class="speed-options"><legend>게임 속도</legend><label><input type="radio" name="gameSpeed" value="normal"> <strong>보통</strong><small>기본 진행</small></label><label><input type="radio" name="gameSpeed" value="fast"> <strong>빠르게</strong><small>일반 대기 약 30% 단축</small></label><label><input type="radio" name="gameSpeed" value="rapid"> <strong>초고속</strong><small>일반 대기 약 55% 단축</small></label></fieldset><section class="volume-box" id="volumeBox" aria-labelledby="volumeTitle"><div class="volume-head"><h3 id="volumeTitle">소리 볼륨</h3><button class="control" id="volumeReset" type="button" title="배경음 100% · 효과음 40% · 음성 80%로 되돌리기">기본값 복원</button></div><div class="volume-row"><label class="volume-name" for="volBgm">배경음 <small>(BGM)</small></label><input type="range" id="volBgm" data-vol="bgm" min="0" max="100" step="1" value="100" aria-label="배경음 볼륨"><output class="volume-val" id="volBgmVal" for="volBgm">100%</output></div><div class="volume-row"><label class="volume-name" for="volSfx">효과음 <small>(히든·스캔 포함)</small></label><input type="range" id="volSfx" data-vol="sfx" min="0" max="100" step="1" value="40" aria-label="효과음 볼륨"><output class="volume-val" id="volSfxVal" for="volSfx">40%</output><button class="control volume-test" id="volSfxTest" type="button" title="효과음 미리 듣기">🔊 테스트</button></div><div class="volume-row"><label class="volume-name" for="volVoice">음성 <small>(캐릭터·안내 목소리)</small></label><input type="range" id="volVoice" data-vol="voice" min="0" max="100" step="1" value="80" aria-label="음성 볼륨"><output class="volume-val" id="volVoiceVal" for="volVoice">80%</output></div></section><p class="sub">음성 안내 중에도 진행되며 특수패 선택 시간은 그대로입니다.</p><section class="backup-box" id="backupBox" aria-labelledby="backupTitle"><div class="backup-head"><h3 id="backupTitle">데이터 백업 / 불러오기</h3><span class="backup-note">이 브라우저에만 저장</span></div><p class="backup-hint">옛 주소(chatgpt.site)에서 내 데이터를 한 줄 복사해 붙여넣으면 코인·전적·연승·레벨을 그대로 되살립니다.</p><div class="backup-controls"><button class="control" id="backupCopy" type="button">내 데이터 복사</button><button class="control" id="backupImportToggle" type="button" aria-expanded="false" aria-controls="backupImportRow">다른 주소에서 가져오기</button></div><div class="backup-import" id="backupImportRow" hidden><textarea id="backupInput" class="backup-input" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="복사한 한 줄 데이터를 여기에 붙여넣기 (Ctrl+V)" aria-label="가져올 세이브 데이터 한 줄"></textarea><button class="control gold" id="backupApply" type="button">적용하기</button></div><p class="backup-msg" id="backupMsg" role="status" aria-live="polite"></p></section><div class="legal-box" role="note"><strong>무료 소셜 게임 안내</strong>본 게임은 실제 현금 환전이 불가능한 무료 소셜 게임입니다. 게임 내 재화는 금전적 가치가 없습니다.<div class="legal-links"><a class="control" href="./licenses.html">저작권·오픈소스 라이선스</a><a class="control" href="./privacy.html">개인정보 처리방침</a></div></div><form method="dialog"><button class="control gold">닫기</button></form></dialog>
 <dialog id="accountDialog" aria-labelledby="accountTitle"><h2 id="accountTitle">체험판 닉네임</h2><form method="dialog"><input id="nickname" maxlength="20" aria-label="닉네임"><button class="control gold" value="save">저장</button><button class="control" value="cancel">취소</button></form></dialog>
 <dialog id="matchSetup" aria-labelledby="matchSetupTitle"><h2 id="matchSetupTitle">대국 설정</h2><form method="dialog"><fieldset class="ai-choice"><legend>AI 상대 선택</legend><label><input type="radio" name="aiChoice" value="rabbit"><span class="ai-emoji">🐰</span><span><strong>토끼</strong><small>1단계 · 기본 고</small></span></label><label><input type="radio" name="aiChoice" value="panda"><span class="ai-emoji">🐼</span><span><strong>판다</strong><small>2단계 · 고 / 낮은 점수 더블</small></span></label><label><input type="radio" name="aiChoice" value="fox" checked><span class="ai-emoji">🦊</span><span><strong>여우</strong><small>3단계 · 전략적 고 / 더블</small></span></label><label><input type="radio" name="aiChoice" value="tiger"><span class="ai-emoji">🐯</span><span><strong>호랑이</strong><small>4단계 · 공격적 고 / 더블</small></span></label><label><input type="radio" name="aiChoice" value="lion"><span class="ai-emoji">🦁</span><span><strong>사자</strong><small>5단계 · 적극적 고 / 더블</small></span></label></fieldset><fieldset class="match-choices rooms"><legend>1점당 판돈</legend><p id="roomBalance" aria-live="polite"></p><div class="match-options"><label><input type="radio" name="stakeChoice" value="1000" checked><strong>1천방</strong><small>제한 없음</small></label><label><input type="radio" name="stakeChoice" value="5000"><strong>5천방</strong><small>100만↑</small></label><label><input type="radio" name="stakeChoice" value="10000"><strong>1만방</strong><small>1,000만↑</small></label><label><input type="radio" name="stakeChoice" value="50000"><strong>5만방</strong><small>5,000만↑</small></label><label><input type="radio" name="stakeChoice" value="100000"><strong>10만방</strong><small>1억↑</small></label></div></fieldset><fieldset class="match-choices"><legend>연속 대국</legend><div class="match-options"><label><input type="radio" name="seriesChoice" value="1" checked><strong>단판</strong></label><label><input type="radio" name="seriesChoice" value="3"><strong>3판</strong></label><label><input type="radio" name="seriesChoice" value="5"><strong>5판</strong></label><label><input type="radio" name="seriesChoice" value="10"><strong>10판</strong></label><label><input type="radio" name="seriesChoice" value="continuous"><strong>계속</strong></label></div></fieldset><p class="cash-mini-line">무료 소셜 게임 · 실제 현금 환전 불가 · 게임 내 재화는 금전적 가치가 없습니다.</p>
 <div><button class="control" id="matchCancel" type="button" value="cancel">취소</button> <button class="control gold" id="matchStart" type="button" value="start">대국 시작</button></div></form></dialog>
@@ -1954,10 +2021,38 @@ const speedOptions={normal:{label:'보통',factor:1},fast:{label:'빠르게',fac
 const speedMs=ms=>Math.round(ms*(speedOptions[profile.gameSpeed]?.factor??1));
 const pause=ms=>wait(speedMs(ms));
 let game, context, audioBus, muted=false;
+/* v4.0.6 ①: 설정 창 볼륨 3종(배경음·효과음·음성) — 별도 localStorage 키 hiddenMatgoVolumes (hiddenMatgoProfile/Coins/AutoPlay 무변경) */
+const VOL_DEFAULTS={bgm:100,sfx:40,voice:80};
+const VOL_STORE_KEY='hiddenMatgoVolumes';
+function loadVolumes(){
+  const out={...VOL_DEFAULTS};
+  try{
+    const raw=JSON.parse(localStorage.getItem(VOL_STORE_KEY)||'null');
+    if(raw&&typeof raw==='object'){
+      for(const key of ['bgm','sfx','voice']){
+        const n=Number(raw[key]);
+        if(Number.isFinite(n))out[key]=Math.max(0,Math.min(100,Math.round(n)));
+      }
+    }
+  }catch(error){}
+  return out;
+}
+let volumes=loadVolumes();
+function saveVolumes(){ try{ localStorage.setItem(VOL_STORE_KEY,JSON.stringify({bgm:volumes.bgm,sfx:volumes.sfx,voice:volumes.voice})); }catch(error){} }
+function bgmVol(){return muted?0:volumes.bgm/100;}
+function sfxVol(){return muted?0:volumes.sfx/100;}
+function voiceVol(){return muted?0:volumes.voice/100;}
+let sfxMaster=null;
+function applyVolumes(){
+  try{ bgmAudio.volume=Math.max(0,Math.min(1,BGM_VOLUME*bgmVol())); }catch(error){}
+  try{ if(context&&sfxMaster)sfxMaster.gain.value=sfxVol(); }catch(error){}
+  try{ announcer.volume=voiceVol(); }catch(error){}
+  try{ charSampleAudio.volume=voiceVol(); }catch(error){}
+}
 let bonusPresentation=null;
 const announcer=new Audio();
 announcer.preload='auto';
-announcer.volume=1;
+announcer.volume=voiceVol();
 const voiceByEffect={hiddenFx:'hidden',revealFx:'reveal',ppeok:'ppeok',ttadak:'ttadak',jjok:'jjok',sweep:'sweep',bomb:'bomb',go:'go',stop:'stop',bonus:'bonus',missionFx:'bonus'};
 const variantCounts={'opponent-hidden':2,start:3,end:2,hidden:2,scan:2,'scan-ok':2,'scan-no':2,reveal:2,
   ppeok:6,'ppeok-ddong':3,'self-ppeok':3,recover:2,ttadak:3,jjok:2,sweep:2,bomb:2,shake:2,go:2,stop:2,points:2,
@@ -2007,6 +2102,7 @@ function playVoiceClip(item){
     const playRecorded=()=>{
       try{
         announcer.src=item.src;
+        announcer.volume=voiceVol();
         announcer.addEventListener('ended',done,{once:true});
         announcer.addEventListener('error',done,{once:true});
         announcer.play().catch(done);
@@ -2026,6 +2122,7 @@ function playVoiceClip(item){
     try{
       if(item.text){
         speech=new SpeechSynthesisUtterance(item.text);
+        speech.volume=voiceVol();
         speech.voice=item.voice;
         speech.lang=item.voice.lang;
         speech.onend=done;speech.onerror=speechFailed;
@@ -2427,7 +2524,7 @@ function previewCharacterVoice(char,maxSec){
   if(char.voice){
     try{
       charSampleAudio.src=char.voice;
-      charSampleAudio.volume=1;
+      charSampleAudio.volume=voiceVol();
       charSampleAudio.playbackRate=char.sampleRate||1;
       try{ charSampleAudio.currentTime=0; }catch{}
       charSpeechBusyUntil=Date.now()+limit*1000;
@@ -2457,7 +2554,7 @@ function speakText(char,text){
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(String(text).replace(/[\^~☆ㅎㅋ\s]+$/,'').trim());
     u.lang='ko-KR'; const v=pickKoVoice(); if(v)u.voice=v;
-    u.pitch=Math.max(.1,Math.min(2,char.pitch)); u.rate=Math.max(.5,Math.min(2,char.rate)); u.volume=.95;
+    u.pitch=Math.max(.1,Math.min(2,char.pitch)); u.rate=Math.max(.5,Math.min(2,char.rate)); u.volume=Math.max(0,Math.min(1,.95*voiceVol()));
     charSpeechBusyUntil=Date.now()+Math.min(2800,500+String(text).length*75);
     u.onend=u.onerror=()=>{charSpeechBusyUntil=0;};
     speechSynthesis.speak(u);
@@ -3163,16 +3260,16 @@ function sigBurst(node,kind='found',opts={}){
   SigFx.burst(wrap,r.left-wr.left+r.width/2,r.top-wr.top+r.height/2,kind==='use'?'use':'found',Math.max(96,r.width*2.6),opts);
 }
 /* v3.0.11: SFX v2 6종(자체 제작 사운드) — 외부 sprite 이미지 없음(Canvas 절차 연출) */
-/* v4.0.5 ①: 히든 사용 사운드(hidden_drop·hidden_use) 볼륨 다운 — 기존 .85/.9 → .38/.4 (약 45%, -6.5 ~ -7.0 dB)
-   히든 사용 순간 갑자기 크게 튀던 SFX v2 두 곡만 낮추고 다른 SFX·BGM(.2)은 유지 */
-const SIG_SFX={hidden_drop:.38,hidden_use:.4,hidden_find:.9,scan_use:.8,scan_find_success:.95,scan_find_fail:.85};
+/* v4.0.6 ②: 히든·스캔 SIG_SFX 6종 기본 계수 평준화(기존 .38~.95 → .32~.45) + 사용자 효과음 배율(sfxVol, 기본 40%)이 곱해져 실질 음량이 부드럽게 내려감
+   v4.0.5 실측 maxM: scan_find_success -9.0, hidden_find -10.8, hidden_drop -11.0, hidden_use -9.9 → 기본 계수로 평준화 */
+const SIG_SFX={hidden_drop:.32,hidden_use:.32,hidden_find:.45,scan_use:.38,scan_find_success:.42,scan_find_fail:.42};
 const sigAudios={};
 function ootooFxSfx(name){
   if(muted)return;
   try{
     let base=sigAudios[name];
     if(!base){ base=new Audio(SIG_FX_BASE+name+'.mp3'); base.preload='auto'; sigAudios[name]=base; }
-    const node=base.cloneNode(true); node.volume=SIG_SFX[name]??.85; node.play().catch(()=>{});
+    const node=base.cloneNode(true); node.volume=Math.max(0,Math.min(1,(SIG_SFX[name]??.85)*sfxVol())); node.play().catch(()=>{});
   }catch{}
 }
 const sigSfx=ootooFxSfx;
@@ -3208,7 +3305,7 @@ function scanFailFx(){
     const filter=context.createBiquadFilter(); filter.type='lowpass';
     filter.frequency.setValueAtTime(900,now+.16); filter.frequency.exponentialRampToValueAtTime(110,now+.9);
     const gain=context.createGain(); gain.gain.setValueAtTime(.0001,now+.16); gain.gain.exponentialRampToValueAtTime(.15,now+.24); gain.gain.exponentialRampToValueAtTime(.0001,now+.9);
-    src.connect(filter).connect(gain).connect(context.destination); src.start(now+.16); src.stop(now+.92);
+    src.connect(filter).connect(gain).connect(sfxMaster||context.destination); src.start(now+.16); src.stop(now+.92);
   }catch{}
 }
 function scanPulse(node){
@@ -3220,17 +3317,17 @@ function scanPulse(node){
 /* ---------- 북소리 BGM (v3.0.11 A안 UP · 자체 제작 ootoo-drum · 은은한 루프) ---------- */
 const BGM_VOLUME=.2;  /* LOUD 원본(-12dB mean) 기준 — 옛 북소리 BGM × .34(-27dB)와 같은 체감 음량 */
 const bgmAudio=new Audio(SIG_FX_BASE+'bgm_tension_drum.mp3');
-bgmAudio.loop=true; bgmAudio.preload='auto'; bgmAudio.volume=BGM_VOLUME;
+bgmAudio.loop=true; bgmAudio.preload='auto'; bgmAudio.volume=BGM_VOLUME*bgmVol();
 let bgmOn=false;
 function bgmStart(){
   bgmOn=true; if(muted)return;
-  try{ bgmAudio.volume=BGM_VOLUME; const p=bgmAudio.play(); if(p&&p.catch)p.catch(()=>{}); }catch{}
+  try{ bgmAudio.volume=BGM_VOLUME*bgmVol(); const p=bgmAudio.play(); if(p&&p.catch)p.catch(()=>{}); }catch{}
 }
 function bgmStop(fade=false){
   bgmOn=false;
   if(!fade){ try{bgmAudio.pause();}catch{} return; }
   let v=bgmAudio.volume;
-  const timer=setInterval(()=>{ v=Math.max(0,v-.02); try{bgmAudio.volume=v;}catch{} if(v<=0){clearInterval(timer); try{bgmAudio.pause();}catch{} try{bgmAudio.volume=BGM_VOLUME;}catch{} } },70);
+  const timer=setInterval(()=>{ v=Math.max(0,v-.02); try{bgmAudio.volume=v;}catch{} if(v<=0){clearInterval(timer); try{bgmAudio.pause();}catch{} try{bgmAudio.volume=BGM_VOLUME*bgmVol();}catch{} } },70);
 }
 
 
@@ -3241,7 +3338,7 @@ function tone(at, frequency, duration, wave, volume, target=frequency){
   gain.gain.setValueAtTime(.001,at);
   gain.gain.exponentialRampToValueAtTime(volume,at+.015);
   gain.gain.exponentialRampToValueAtTime(.001,at+duration);
-  osc.connect(gain).connect(context.destination);
+  osc.connect(gain).connect(sfxMaster||context.destination);
   osc.start(at); osc.stop(at+duration+.01);
 }
 function sound(kind,beat=0){
@@ -3376,7 +3473,10 @@ function unlock(){
     context=new AudioContext();
     audioBus=context.createGain();
     audioBus.gain.value=3.6;
-    audioBus.connect(context.createDynamicsCompressor()).connect(context.destination);
+    /* v4.0.6 ①: Web Audio 효과음 전체(일반 sound()·톤·노이즈·파티 사운드)에 효과음 배율(sfxVol)을 곱하는 마스터 게인 */
+    sfxMaster=context.createGain();
+    sfxMaster.gain.value=sfxVol();
+    audioBus.connect(context.createDynamicsCompressor()).connect(sfxMaster).connect(context.destination);
   }
   if(context?.state==='suspended')context.resume().catch(()=>{});
 }
@@ -3740,34 +3840,32 @@ async function checkMissions(allowPending=false){
   if(winner===0)clearParties();
 }
 let cancelOpeningPick=null;
+function openingSay(phaseText,statusText){
+  /* v4.0.6 ④: 선공 결정 안내도 본 게임과 같은 #boardGuidance(#phase/#status)에 표시 — 숨김 처리된 기존 h2/p에도 동기화 */
+  el('phase').textContent=phaseText||'';
+  message(statusText||'');
+  const legacy=el('openingOrderStatus'); if(legacy)legacy.textContent=statusText||'';
+}
 async function decideOpeningOrder(){
   const panel=el('openingOrder');
   const status=el('openingOrderStatus');
-  const row=el('openingCards');
+  const row=el('board');   /* v4.0.6 ④: 본 게임 바닥패와 '완전히 같은 자리·같은 컨테이너'(#board)에 8장을 깐다 */
   const startBtn=el('start');
   resetTransientUi();
-  /* v4.0.0 (v3.0.03 계승): 신맞고처럼 가운데 더미 + 양옆에 뒤집힌 8장(4+4)을 놓고 직접 한 장을 고른다 */
+  /* v4.0.6: 신맞고처럼 실제 바닥패 자리(#board)에 덮인 8장을 본 게임과 똑같은 1줄·같은 크기로 깔고, 왼쪽 #drawPile에는 시작 더미(21장·15~18겹)를 세운다.
+     고르면 그 자리에서 뒤집히고(공개), 대국이 시작되면 같은 자리의 8장이 바닥패로 이어진다. */
   const cards=shuffle(Array.from({length:8},(_,month)=>({id:month*4,month,art:0})));
-  status.textContent='선공 결정 · 덮인 패 8장 중 한 장을 고르세요.';
+  drawPilePreview=OPENING_DECK_PREVIEW;
   panel.hidden=false;
+  el('board').classList.remove('v406-deal-in');
+  openingSay('선공 결정 · 높은 패를 뽑으면 선공!','선공 결정 · 덮인 패 8장 중 한 장을 고르세요.');
+  renderDrawPile();
   panel.scrollIntoView({block:'nearest'});
   let cardNodes=[];
   const placeOpeningCard=(node,index)=>{
-    /* v4.0.3: 9열 그리드(왼쪽 바깥·안쪽 / 가운데 더미 / 오른쪽 안쪽·바깥)로 8장을 넓게 퍼뜨리고, 카드마다 ±1.3~3° 미세 기울기 */
-    const side=index<4?0:1, k=index%4;
-    node.style.gridColumn=String(side===0?(k<2?1:3):(k<2?7:9));
-    node.style.gridRow=String((k%2)+1);
-    node.style.setProperty('--opening-tilt',(side===0?(k<2?-3:-1.3):(k<2?1.3:3))+'deg');
+    /* 바닥패 flex 1줄 — 카드 순서 그대로. 순번은 data-opening-index에만 기억 */
+    node.dataset.openingIndex=String(index);
   };
-  const deck=document.createElement('div');
-  deck.className='opening-deck';
-  deck.setAttribute('aria-hidden','true');
-  for(let i=0;i<5;i++){
-    const b=face({id:'opening-deck-'+i,month:0,art:0},{back:true});
-    b.removeAttribute('data-card');
-    b.style.setProperty('--i',String(i));
-    deck.append(b);
-  }
   const mine=await new Promise(resolve=>{
     const settle=card=>{
       if(!cancelOpeningPick)return;
@@ -3788,7 +3886,8 @@ async function decideOpeningOrder(){
       node.setAttribute('aria-label','선공 결정 '+(index+1)+'번 패');
       return node;
     });
-    row.replaceChildren(...cardNodes,deck);
+    row.replaceChildren(...cardNodes);
+    scheduleCardFit();
     startBtn.classList.add('pick-cancel');
     startBtn.textContent='취소';
     startBtn.setAttribute('aria-label','선공 선택 취소');
@@ -3797,6 +3896,8 @@ async function decideOpeningOrder(){
   if(!mine){
     panel.hidden=true;
     row.replaceChildren();
+    drawPilePreview=0;
+    renderDrawPile();
     return null;
   }
   const revealPick=(card,who)=>{
@@ -3811,16 +3912,17 @@ async function decideOpeningOrder(){
     shown.append(tag);
     const old=cardNodes[idx];
     if(old&&old.parentElement===row)old.replaceWith(shown); else row.append(shown);
+    cardNodes[idx]=shown;
     sound('cardThud');
   };
   revealPick(mine,'mine');
-  status.textContent='내 패 '+(mine.month+1)+'월 · '+cpuGa()+' 고르는 중';
+  openingSay('선공 결정 · 내 패 공개!','내 패 '+(mine.month+1)+'월 · '+cpuGa()+' 고르는 중');
   await pause(650);
   const remaining=cards.filter(card=>card!==mine);
   const other=remaining[Math.floor(Math.random()*remaining.length)];
   revealPick(other,'other');
   const first=mine.month>other.month?0:1;
-  status.textContent='나 '+(mine.month+1)+'월 · '+cpuName()+' '+(other.month+1)+'월 · '+(first===0?'내가 선공!':cpuName()+' 선공!');
+  openingSay(first===0?'선공 결정 · 내가 선공!':('선공 결정 · '+cpuName()+' 선공!'),'나 '+(mine.month+1)+'월 · '+cpuName()+' '+(other.month+1)+'월 · '+(first===0?'내가 선공!':cpuName()+' 선공!'));
   /* 선공 공개 — 'OO님 先' 방사 섬광 */
   const flash=document.createElement('div');
   flash.className='opening-first-flash';
@@ -3836,6 +3938,7 @@ async function decideOpeningOrder(){
   flash.remove();
   panel.hidden=true;
   row.replaceChildren();
+  drawPilePreview=0;
   return first;
 }
 function hasBatchim(word){const text=String(word||'').trim(); if(!text)return false; const code=text.charCodeAt(text.length-1); return code>=0xAC00&&code<=0xD7A3&&((code-0xAC00)%28)!==0;}
@@ -3856,6 +3959,7 @@ function resetTransientUi(){
     const ov=el('overlay'); if(ov){ ov.hidden=true; ov.className='overlay'; ov.style.removeProperty('--duration'); }
     const hr=el('hiddenResults'); if(hr)hr.hidden=true;
     el('openingCards')?.querySelector('.opening-first-flash')?.remove();
+    el('openingOrder')?.querySelector('.opening-first-flash')?.remove();
   }catch{}
   try{cancelActiveCapturePick();}catch(error){}
 }
@@ -4014,6 +4118,7 @@ async function begin(firstPlayer,stake=series.stake,setup=null){
     cancelOpeningPick=null;
     el('openingOrder').hidden=true;
     el('openingCards').replaceChildren();
+    drawPilePreview=0;
     if(setup)series=setup.previousSeries;
     matchChars=v400PrevChars; pendingChars=null; refreshCharacterVisuals();
     game=previousGame;
@@ -4083,6 +4188,8 @@ async function begin(firstPlayer,stake=series.stake,setup=null){
   const fourMonth=game.openingHandTong[0].values().next().value;
   game.busy=true;
   render();
+  /* v4.0.6 ④: 선공 결정 8장이 있던 바로 그 자리·크기로 바닥패 8장이 뒤집혀 열리는 느낌 — 짧은 페이드 인(scala·위치 이동 없음) */
+  try{ el('board').classList.add('v406-deal-in'); setTimeout(()=>el('board')?.classList.remove('v406-deal-in'),620); }catch(error){}
   const tableTong=openingTableTongCards(game.board);
   let tableTongNotice='';
   if(tableTong.length){
@@ -4261,6 +4368,8 @@ async function selectCapture(matches,owner){
       prompt.hidden=true; prompt.classList.remove('urgent');
       if(countdown){ countdown.textContent='먹을 패를 선택해 주세요'; countdown.classList.remove('urgent'); }
       phase.classList.remove('pick-urgent');
+      /* v4.0.6 ③: 선택이 끝난 뒤 #phase에 남던 '2장 중 1장 선택! (N초)' 잔상 제거 */
+      if(/^2장 중 1장 선택!/.test(phase.textContent))phase.textContent='';
       for(const [element,click,keydown] of bindings){
         element.classList.remove('capture-choice');
         element.removeAttribute('role');
@@ -5189,19 +5298,40 @@ function isGuaranteed(card){
   const known=new Set([...board,...hand,...captures].map(item=>item.id));
   return (board.length>0||hand.length===2)&&known.size===4;
 }
-function renderDrawPile(){
-  const remaining=game?.pile.length??0;
+/* v4.0.6 ⑤: 더미를 남은 장수에 정직하게 비례하는 겹으로 쌓는다 — 21장(시작)=14~18겹, 10장=10겹, 3장=3겹, 1장=1겹.
+   겹마다 위로(--pile-dy) + 살짝 대각선(--pile-dx) 오프셋, 위로 솟는 높이(--pile-climb)만큼 margin-top을 예약해
+   보드 컨테이너/라벨을 뚫지 않는다. (PC 2.4~2.6px, 모바일 가로 1.4px) */
+const OPENING_DECK_PREVIEW=21;
+let drawPilePreview=0;
+function pileStackMetrics(){
+  const phoneLandscape=matchMedia('(max-height:520px) and (orientation:landscape) and (max-width:1000px)').matches;
   const stack=el('drawPileCards');
-  const layers=Math.min(4,remaining);
+  const measured=stack?stack.clientWidth:0;
+  const w=measured>0?measured:(phoneLandscape?25:50);
+  if(phoneLandscape)return {stepY:1.25,dx:.6,maxLayers:14};
+  return {stepY:Math.max(1.6,Math.min(2.6,w*.05)),dx:Math.max(.6,Math.min(1.3,w*.022)),maxLayers:18};
+}
+function renderDrawPile(){
+  const hasDeck=Boolean(game)||drawPilePreview>0;
+  const remaining=game?game.pile.length:(drawPilePreview||0);
+  const stack=el('drawPileCards');
+  const metrics=pileStackMetrics();
+  const layers=remaining<=0?0:Math.min(remaining,metrics.maxLayers);
   if(stack.childElementCount!==layers){
     stack.replaceChildren(...Array.from({length:layers},(_,index)=>{
       const card=face({id:0,month:0,art:0},{back:true});
       card.removeAttribute('data-card');
-      card.style.setProperty('--pile-offset',index+'px');
+      card.style.setProperty('--pile-index',String(index));
+      card.style.setProperty('--pile-offset',(index*metrics.dx).toFixed(2)+'px');
       return card;
     }));
   }
-  const label=game?'더미 '+remaining+'장':'더미';
+  const climb=Math.max(0,(layers-1)*metrics.stepY);
+  stack.style.setProperty('--pile-climb',climb.toFixed(1)+'px');
+  stack.style.setProperty('--pile-dx',metrics.dx.toFixed(2)+'px');
+  stack.style.setProperty('--pile-dy',metrics.stepY.toFixed(2)+'px');
+  stack.dataset.layers=String(layers);
+  const label=hasDeck?('더미 '+remaining+'장'):'더미';
   el('deckCount').textContent=label;
 }
 function renderPpeokCounts(){
@@ -6388,11 +6518,12 @@ async function play(card){
 }
 el('sound').onclick=()=>{
   muted=!muted;
-  if(!muted){unlock();sound('card'); if(bgmOn)bgmStart();}
+  if(!muted){unlock();applyVolumes();sound('card'); if(bgmOn)bgmStart();}
   else{
     stopVoices();
     try{ stopCharAudio(); }catch{}
     try{ bgmAudio.pause(); }catch{}
+    applyVolumes();
   }
   el('sound').textContent=muted?'소리 꺼짐':'소리 켜짐';
   el('sound').setAttribute('aria-pressed',String(!muted));
@@ -6484,9 +6615,50 @@ settingsDialog.addEventListener('change',event=>{
     saveProfile();
   }
 });
+/* ---------- v4.0.6 ①: 설정 창 볼륨 슬라이더 3종 (배경음·효과음·음성) + 실시간 숫자 + [🔊 테스트] + [기본값 복원] ---------- */
+const VOL_UI=[['bgm','volBgm','volBgmVal'],['sfx','volSfx','volSfxVal'],['voice','volVoice','volVoiceVal']];
+function renderVolumesUI(){
+  for(const [key,inputId,outId] of VOL_UI){
+    const input=el(inputId), out=el(outId);
+    if(input)input.value=String(volumes[key]);
+    if(out)out.textContent=volumes[key]+'%';
+  }
+}
+function setVolumeValue(key,value){
+  if(!(key in VOL_DEFAULTS))return volumes[key];
+  const n=Math.max(0,Math.min(100,Math.round(Number(value))));
+  if(!Number.isFinite(n))return volumes[key];
+  volumes[key]=n;
+  saveVolumes();
+  applyVolumes();
+  return n;
+}
+for(const [key,inputId,outId] of VOL_UI){
+  const input=el(inputId);
+  if(!input)continue;
+  const onSlide=()=>{
+    const v=setVolumeValue(key,input.value);
+    if(el(outId))el(outId).textContent=v+'%';
+    input.setAttribute('aria-valuetext',v+'%');
+  };
+  input.addEventListener('input',onSlide);
+  input.addEventListener('change',onSlide);
+}
+el('volumeReset').onclick=()=>{
+  volumes={bgm:VOL_DEFAULTS.bgm,sfx:VOL_DEFAULTS.sfx,voice:VOL_DEFAULTS.voice};
+  saveVolumes();
+  applyVolumes();
+  renderVolumesUI();
+};
+el('volSfxTest').onclick=()=>{
+  /* 효과음 미리듣기 — 현재 효과음 배율 그대로 hidden_find 재생(0%면 무음, 100%면 최대) */
+  try{ unlock(); }catch(error){}
+  ootooFxSfx('hidden_find');
+};
+renderVolumesUI();
 /* ---------- v4.0.1: 데이터 백업 / 다른 주소에서 가져오기 (hiddenMatgoProfile + hiddenMatgoCoins) ---------- */
 const SAVE_APP_TAG='hidden-matgo';
-const SAVE_VERSION='4.0.5';
+const SAVE_VERSION='4.0.6';
 const SAVE_MAX_COINS=999999999999999;
 const SAVE_MAX_COUNT=9999999;
 function backupSay(text,isError){
@@ -6684,35 +6856,8 @@ function fitCards(parent,property,areas,maximum){
   parent.style.setProperty(property,low+'px');
 }
 function fitOpeningCards(){
-  if(el('openingOrder').hidden)return;
-  const row=el('openingCards');
-  const width=row.clientWidth,height=row.clientHeight;
-  if(!width||!height)return;
-  /* v4.0.3: 8장을 테이블 폭 끝까지 시원하게 퍼뜨리고, 가운데 더미 패를 카드 폭 1.75배·5겹 두께로 높게 쌓는다.
-     그리드: [바깥L] 1fr [안쪽L] innerGap [더미] innerGap [안쪽R] 1fr [바깥R] — 양끝 1fr 트랙이 남는 폭을 나눠 가진다. */
-  const shape=13/8;
-  const rowGap=Math.max(4,Math.min(8,Math.round(height*.045)));
-  const edge=Math.round(Math.max(6,Math.min(140,width*.14)));
-  const byHeight=((height-rowGap)/2)/shape;
-  const byWidth=(width-edge*2-8)/(4+1.75);
-  const size=Math.max(16,Math.min(92,Math.floor(Math.min(byHeight,byWidth))));
-  const deckW=Math.round(size*1.75);
-  const deckDx=Math.max(1.2,Math.min(3.4,deckW*.036));
-  const deckDy=Math.max(1.6,Math.min(4,deckW*.046));
-  const deckTw=Math.round(deckW+deckDx*4);
-  const deckTh=Math.round(deckW*shape+deckDy*4);
-  const innerGap=Math.max(6,Math.min(24,Math.round(size*.34)));
-  row.style.setProperty('--opening-width',size+'px');
-  row.style.setProperty('--opening-gap',innerGap+'px');
-  row.style.setProperty('--opening-row-gap',rowGap+'px');
-  row.style.setProperty('--opening-inner-gap',innerGap+'px');
-  row.style.setProperty('--opening-edge',edge+'px');
-  row.style.setProperty('--opening-deck-w',deckW+'px');
-  row.style.setProperty('--opening-deck-h',Math.round(deckW*shape)+'px');
-  row.style.setProperty('--opening-deck-tw',deckTw+'px');
-  row.style.setProperty('--opening-deck-th',deckTh+'px');
-  row.style.setProperty('--opening-deck-dx',deckDx.toFixed(2)+'px');
-  row.style.setProperty('--opening-deck-dy',deckDy.toFixed(2)+'px');
+  /* v4.0.6 ④: 선공 결정 8장은 본 게임 #board 안에 깔려 fitCardLayout(--fit-play-card)을 그대로 쓰므로 별도 그리드 계산이 필요 없다. */
+  return;
 }
 function fitPlayerPopups(){
   const seat=el('youSeatEffects');
@@ -6995,6 +7140,25 @@ globalThis.__hiddenMatgoV405={
   deferInfoText,
   showActionToast,
   actionToastState:()=>{ const b=el('actionToast'); return b?{hidden:b.hidden,text:b.textContent}:null; },
+};
+/* v4.0.6 훅: 볼륨 3종 슬라이더·SIG_SFX 실효 배율·더미 스택·선공 결정 레이아웃 검증용 */
+globalThis.__hiddenMatgoV406={
+  ...globalThis.__hiddenMatgoV405,
+  VOL_DEFAULTS,
+  VOL_STORE_KEY,
+  volumes:()=>({...volumes}),
+  bgmVol,
+  sfxVol,
+  voiceVol,
+  applyVolumes,
+  setVolume:setVolumeValue,
+  renderVolumesUI,
+  bgmAudio:()=>bgmAudio,
+  announcerAudio:()=>announcer,
+  charSampleAudio:()=>charSampleAudio,
+  sfxMaster:()=>sfxMaster,
+  OPENING_DECK_PREVIEW,
+  drawPilePreview:()=>drawPilePreview,
 };
 initAutoRechargeAllInV404();
 </script></body></html>
