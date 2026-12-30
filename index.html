@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>히든맞고 v4.0.4</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>히든맞고 v4.0.5</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091410;color:#f7ecd1;font:16px system-ui,sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.55}button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 main{max-width:1000px;margin:auto;padding:24px 18px}header,section,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:3px 0;font:700 clamp(32px,6vw,56px) Georgia,serif;letter-spacing:-.065em}small,.sub{color:#b9c4ac}.version{color:#dbb86d;letter-spacing:.16em}button.control{border:1px solid #82704a;background:#26372b;border-radius:10px;padding:9px 13px}.gold{background:#d9ae63!important;color:#211709!important;font-weight:bold}.table{position:relative;isolation:isolate;overflow:hidden;border:1px solid #a58449;border-radius:20px;margin-top:18px;padding:18px;background:radial-gradient(ellipse at 50% 50%,#265742,#132c22 76%);box-shadow:inset 0 0 0 6px #10251c,0 12px 32px #0006}.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-content:center;min-height:102px;padding:8px 0}.board{min-height:190px;border-block:1px solid #e9d69039;margin:12px 0;background:repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 7px);border-radius:10px}.card{width:clamp(46px,7.1vw,64px);height:calc(clamp(46px,7.1vw,64px)*1.42);padding:3px;position:relative;display:grid;place-items:center;border:2px solid #ab412e;border-radius:6px;background:#faebcc;color:#37291a;box-shadow:0 3px 4px #0008}.card:not(:disabled):hover{translate:0 -4px;border-color:#ffe08c}.card:disabled{opacity:1}.card i{font:normal clamp(20px,4vw,34px) Georgia,serif;color:var(--ink,#1d5f49);text-shadow:1px 1px #b9a879}.card small{position:absolute;top:3px;left:4px;color:#6b412d;font-size:10px}.card span{position:absolute;bottom:4px;font-size:9px;color:#604424}.back{background:repeating-linear-gradient(45deg,#202e29 0 6px,#354737 6px 8px);border-color:#be984e;color:#ffe6ac}.back i{color:#f7d797}.sealed{border-color:#f5d782;box-shadow:0 0 19px #edab5b99}.mode{outline:2px solid #f4d482}.actions{justify-content:center;flex-wrap:wrap;margin-top:8px}.status{text-align:center;min-height:48px;margin:10px 0 0;color:#f7e5b4}.rules{margin-top:16px;font-size:13px;line-height:1.6}.scores strong{color:#f5d793}.overlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:4;overflow:hidden}.overlay>.card{position:absolute;top:calc(50% + 36px);z-index:2}.overlay[hidden]{display:none}.fx-title{text-align:center;z-index:1;font-weight:900;font-size:clamp(22px,5vw,38px);color:#fff2c3;text-shadow:0 2px 15px #000,0 0 20px var(--glow);background:#101b14de;border:1px solid var(--glow);padding:8px 22px;border-radius:40px;animation:pop .65s both}.overlay::before{content:"";position:absolute;width:min(58vw,290px);aspect-ratio:1;border:3px solid var(--glow);border-radius:50%;box-shadow:0 0 45px var(--glow),inset 0 0 30px var(--glow);animation:ring .7s both}.hiddenFx{--glow:#b99af8}.scanFx{--glow:#7effc9}.missFx{--glow:#8baebd}.revealFx{--glow:#ffbd61}.revealFx::before{animation:burst .75s both;background:repeating-conic-gradient(transparent 0 15deg,#ffdf7f 16deg,transparent 20deg 30deg)}@keyframes pop{0%{opacity:0;transform:scale(.8)}20%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}@keyframes ring{from{opacity:0;transform:scale(1.4)}30%{opacity:1}to{opacity:0;transform:scale(.38)}}@keyframes burst{from{opacity:1;transform:scale(.15) rotate(-15deg)}to{opacity:0;transform:scale(2) rotate(18deg)}}.shown{animation:none}@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.12s!important}}@media(max-width:540px){main{padding:12px}.table{padding:12px}.row{gap:5px}.board{min-height:145px}.line{font-size:13px}.actions{gap:6px}.rules{margin-top:9px}}
@@ -1675,7 +1675,7 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 #gameStage #openingCards .opening-deck>.card i{font-size:clamp(10px,calc(var(--opening-deck-w,74px)*.42),40px)}
 
 /* ===== v4.0.3 ③: 자동 치기 버튼을 손패 줄 빈 자리(카드 슬롯)로 이동 + 한눈에 띄는 카드형 버튼 ===== */
-#gameStage .table #hand>#autoPlay{
+#gameStage .table #handRow>#autoPlay{
   display:none;position:relative;flex-direction:column;align-items:center;justify-content:center;
   gap:clamp(1px,.4cqh,3px);
   width:var(--fit-play-card,var(--play-card));height:auto;aspect-ratio:8/13;
@@ -1689,19 +1689,19 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
   animation:v403-auto-glow 1.3s ease-in-out infinite alternate;
   z-index:2;cursor:pointer;
 }
-#gameStage .table #hand>#autoPlay:not([hidden]){display:flex}
-#gameStage .table #hand>#autoPlay .auto-ico{
+#gameStage .table #handRow>#autoPlay:not([hidden]){display:flex}
+#gameStage .table #handRow>#autoPlay .auto-ico{
   display:block;font-size:clamp(10px,calc(var(--fit-play-card,var(--play-card))*.38),22px);line-height:1;
   filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));
 }
-#gameStage .table #hand>#autoPlay .auto-label{display:block;font-size:clamp(9px,calc(var(--fit-play-card,var(--play-card))*.26),17px);letter-spacing:-.02em}
-#gameStage .table #hand>#autoPlay[aria-pressed="true"]{
+#gameStage .table #handRow>#autoPlay .auto-label{display:block;font-size:clamp(9px,calc(var(--fit-play-card,var(--play-card))*.26),17px);letter-spacing:-.02em}
+#gameStage .table #handRow>#autoPlay[aria-pressed="true"]{
   background:linear-gradient(180deg,#fff2a6 0%,#ffc04a 46%,#ff8f1f 100%);
   border-color:#fff9d6;color:#3a1a00;text-shadow:0 1px 0 rgba(255,255,255,.5);
   box-shadow:0 0 0 1px #fff9d6,0 0 16px rgba(255,180,50,1),0 0 30px rgba(255,150,30,.6),inset 0 1px 0 rgba(255,255,255,.6);
   animation:v403-auto-pulse .75s ease-in-out infinite alternate;
 }
-#gameStage .table #hand>#autoPlay.waiting{
+#gameStage .table #handRow>#autoPlay.waiting{
   background:linear-gradient(180deg,#ffc27a 0%,#e07a2c 55%,#a04916 100%);
   border-color:#ffd9a8;color:#2b1200;text-shadow:0 1px 0 rgba(255,255,255,.35);
   box-shadow:0 0 0 1px #ffe2bd,0 0 14px rgba(255,140,45,.85),inset 0 1px 0 rgba(255,255,255,.4);animation:none;
@@ -1712,20 +1712,20 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 }
 @keyframes v403-auto-pulse{from{filter:brightness(1)}to{filter:brightness(1.14)}}
 @media (max-height:520px) and (orientation:landscape) and (max-width:1000px){
-  #gameStage .table #hand>#autoPlay{
+  #gameStage .table #handRow>#autoPlay{
     width:clamp(28px,calc((100% - 40px)/10),48px);flex:0 0 clamp(28px,calc((100% - 40px)/10),48px);
     border-width:2px;border-radius:5px;padding:1px 0;gap:0;
   }
-  #gameStage .table #hand>#autoPlay .auto-ico{font-size:clamp(9px,2.2vw,15px)}
-  #gameStage .table #hand>#autoPlay .auto-label{font-size:clamp(9px,2.05vw,13px);line-height:1}
+  #gameStage .table #handRow>#autoPlay .auto-ico{font-size:clamp(9px,2.2vw,15px)}
+  #gameStage .table #handRow>#autoPlay .auto-label{font-size:clamp(9px,2.05vw,13px);line-height:1}
 }
 @media (max-width:849px) and (orientation:portrait){
-  #gameStage .table #hand>#autoPlay{width:var(--phone-card);flex:0 0 var(--phone-card)}
-  #gameStage .table #hand>#autoPlay .auto-ico{font-size:18px}
-  #gameStage .table #hand>#autoPlay .auto-label{font-size:12px}
+  #gameStage .table #handRow>#autoPlay{width:var(--phone-card);flex:0 0 var(--phone-card)}
+  #gameStage .table #handRow>#autoPlay .auto-ico{font-size:18px}
+  #gameStage .table #handRow>#autoPlay .auto-label{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
-  #gameStage .table #hand>#autoPlay{animation:none}
+  #gameStage .table #handRow>#autoPlay{animation:none}
 }
 
 /* ===== v4.0.3 ④: 올인 시 10억 코인 자동 충전 — 결과창 한 줄 안내 + 상단 토스트 ===== */
@@ -1735,11 +1735,81 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 #allInToast[hidden]{display:none}
 @keyframes v403-toast-pop{from{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.9)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
 </style>
+<style id="v405-style">
+/* ===== v4.0.5 ②: ⚡ 자동 치기 버튼을 손패 줄 우측 끝 고정 슬롯(#handRow)으로 분리 — 손패 9·5·1장 어디서든 좌표 고정 ===== */
+#gameStage .table #handRow{display:flex;align-items:flex-end;gap:clamp(3px,.55cqw,8px);min-width:0;min-height:0;height:100%;box-sizing:border-box}
+#gameStage .table #handRow>#hand{flex:1 1 0;min-width:0;height:100%}
+#gameStage .table #handRow>#autoPlay{flex:0 0 auto;margin-left:auto;align-self:flex-end;margin-bottom:8px;margin-right:4px}
+@media (max-height:520px) and (orientation:landscape) and (max-width:1000px){
+  #gameStage .table #handRow{gap:4px}
+  /* 손패 카드(10칸 기준 (100%-40)/10)와 같은 폭이 되도록 11칸 기준(간乙+버튼) — 9장+버튼이 한 줄에 꽉 차게 */
+  #gameStage .table #handRow>#autoPlay{width:clamp(28px,calc((100% - 46px)/11),48px);margin-bottom:3px;margin-right:1px}
+  /* v4.0.5 ④: 폰 가로에서 선택 안내가 떠도 바닥패가 눌리지 않도록 한 줄로 압축(안내 strong에 카운트다운 표시, 중복 phase 숰김) */
+  #gameStage .board-with-special:has(#capturePrompt:not([hidden])) #boardGuidance #phase{display:none}
+  #gameStage #boardGuidance:has(#capturePrompt:not([hidden])) #capturePrompt strong{display:inline;margin-right:8px}
+}
+@media (max-width:849px) and (orientation:portrait){
+  #gameStage .table #handRow{height:auto;align-items:center}
+  #gameStage .table #handRow>#hand{height:auto}
+  #gameStage .table #handRow>#autoPlay{align-self:center;margin-bottom:0;margin-right:2px}
+}
+
+/* ===== v4.0.5 ③④: 바닥패 2장 선택 — 7초 카운트다운 + 골드 네온 펄스 + 비대상 디밍 ===== */
+#gameStage #capturePrompt #captureCountdown{font-size:clamp(15px,1.7vw,22px);color:#ffe066;text-shadow:0 0 10px rgba(255,214,74,.55);letter-spacing:-.01em}
+#gameStage #capturePrompt.urgent{border-color:#ffb347!important;box-shadow:0 0 18px rgba(255,150,40,.55)!important}
+#gameStage #capturePrompt #captureCountdown.urgent{color:#ff9a1f;text-shadow:0 0 12px rgba(255,130,20,.85);animation:v405-count-urgent .45s ease-in-out infinite alternate}
+#gameStage #boardGuidance #phase.pick-urgent{color:#ffa02a!important;text-shadow:0 0 10px rgba(255,140,30,.75)}
+@keyframes v405-count-urgent{from{opacity:.72}to{opacity:1}}
+#gameStage #board .card.capture-choice{
+  border:4px solid #ffe066!important;outline:2px solid #fff8cc;outline-offset:1px;
+  box-shadow:0 0 0 2px #ffd24a,0 0 16px 4px rgba(255,222,102,.95),0 0 34px 8px rgba(255,170,30,.7),inset 0 0 12px rgba(255,246,194,.55);
+  z-index:6;position:relative;cursor:pointer;animation:v405-pick-pulse .7s ease-in-out infinite alternate;will-change:transform,filter;
+}
+@keyframes v405-pick-pulse{
+  0%{transform:translateY(-2px) scale(1);filter:brightness(1.02);box-shadow:0 0 0 2px #ffd24a,0 0 12px 2px rgba(255,214,74,.8),0 0 24px 4px rgba(255,170,30,.45),inset 0 0 8px rgba(255,246,194,.4)}
+  100%{transform:translateY(-6px) scale(1.05);filter:brightness(1.22);box-shadow:0 0 0 3px #fff0a8,0 0 24px 6px rgba(255,224,102,1),0 0 46px 12px rgba(255,170,30,.85),inset 0 0 14px rgba(255,246,194,.7)}
+}
+#gameStage #board .card.capture-dim{opacity:.55;filter:brightness(.72) saturate(.8);transition:opacity .15s ease,filter .15s ease}
+@media (prefers-reduced-motion:reduce){
+  #gameStage #board .card.capture-choice{animation:none;transform:translateY(-4px)}
+  #gameStage #capturePrompt #captureCountdown.urgent{animation:none}
+}
+
+/* ===== v4.0.5 ⑤: 따따블 3회 제한 안내 ===== */
+#resultDialog #resultQuadNote{margin:6px 0 0;padding:5px 10px;border-radius:10px;background:#3a2c12;border:1px solid #ffd86b;color:#ffe9a8;font-weight:800;font-size:clamp(11px,1.55vw,16px);line-height:1.28;text-align:center;word-break:keep-all}
+#resultDialog #resultQuadNote[hidden]{display:none}
+#goDialog[open] form:has(#goQuadButton[hidden]) #goDoubleButton{grid-column:1/-1}
+#threePpeokDialog #threePpeokQuadNote{margin:4px 0 0;font-size:clamp(10px,1.5vw,14px);font-weight:800;color:#ffe9a8;text-align:center}
+#threePpeokDialog #threePpeokQuadNote[hidden]{display:none}
+
+/* ===== v4.0.5 ⑥: 히든 버튼 장착 강조 + 불가 상태 안내 토스트 + 손패 강조 ===== */
+#gameStage .actions #hide.armed{
+  background:linear-gradient(180deg,#ffe27a 0%,#f0a524 48%,#7b3fd0 100%)!important;
+  border-color:#fff3b0!important;color:#2a1400!important;font-weight:900;
+  box-shadow:0 0 0 2px #ffe9a0,0 0 16px rgba(255,200,70,.95),0 0 30px rgba(150,90,255,.65),inset 0 1px 0 rgba(255,255,255,.6);
+  animation:v405-hide-armed .62s ease-in-out infinite alternate;
+  outline:none;
+}
+@keyframes v405-hide-armed{
+  from{filter:brightness(1);box-shadow:0 0 0 2px #ffe9a0,0 0 10px rgba(255,200,70,.8),0 0 22px rgba(150,90,255,.5),inset 0 1px 0 rgba(255,255,255,.55)}
+  to{filter:brightness(1.18);box-shadow:0 0 0 3px #fff6c6,0 0 20px rgba(255,214,90,1),0 0 36px rgba(160,100,255,.85),inset 0 1px 0 rgba(255,255,255,.7)}
+}
+#gameStage .actions #hide.unavailable{opacity:.5;filter:grayscale(.45);cursor:not-allowed}
+#gameStage .actions #hide.unavailable.armed{opacity:1;filter:none;cursor:pointer}
+#gameStage .actions #hide.shake{animation:v405-hide-shake .34s ease-in-out}
+@keyframes v405-hide-shake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#gameStage #hand>.card.hide-armed-card{border-color:#d9b8ff!important;box-shadow:0 0 0 1px #e6d2ff,0 0 12px rgba(186,140,255,.85),0 2px 4px #0008}
+#gameStage #hand>.card.hide-armed-card.matchable{border-color:#ffe08c!important;box-shadow:0 0 0 1px #ffe08c,0 0 14px rgba(255,214,90,.85)}
+#actionToast{position:fixed;left:50%;top:clamp(44px,8.5vh,84px);transform:translateX(-50%);z-index:9998;max-width:92vw;padding:7px 16px;border-radius:999px;background:linear-gradient(180deg,#2f4d3f,#14302a);color:#fff3c8;font-weight:900;font-size:clamp(12px,2vw,17px);line-height:1.25;border:1.5px solid #ffd86b;box-shadow:0 0 14px rgba(255,200,80,.55),0 6px 14px rgba(0,0,0,.45);text-align:center;white-space:normal;word-break:keep-all;animation:v405-action-toast .22s ease-out both}
+#actionToast[hidden]{display:none}
+@keyframes v405-action-toast{from{opacity:0;transform:translateX(-50%) translateY(-6px) scale(.94)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){#gameStage .actions #hide.armed,#gameStage .actions #hide.shake{animation:none}}
+</style>
 </head><body><div id="gameViewport">
 
 <div id="gameStage"><main>
 <div class="table">
-<div class="top-rail"><header id="gameInfo"><div><span class="version">v4.0.4 · 체험판</span><h1>히든맞고</h1></div></header><div id="cpuProfile" class="player-profile" aria-label="상대 계정"><span class="avatar char-avatar" role="img" id="cpuAvatar" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-01-nari.webp"></span><strong id="cpuName" class="char-name">나리</strong><span id="cpuBank" class="bank"><span class="bank-label">보유 코인</span><strong></strong></span><div class="level-progress"><div class="level-line"><span id="cpuLevel" class="level-number">Lv. 1</span><span id="cpuLevelPoints" class="level-points">0 / 1,000</span></div><progress id="cpuLevelMeter" class="level-meter" value="0" max="1000" aria-label="컴퓨터 레벨 승점"></progress></div><div class="records"><span id="cpuRecord" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span><span id="cpuVersus" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span></div><div class="char-bubble" id="cpuBubble" hidden></div></div></div>
+<div class="top-rail"><header id="gameInfo"><div><span class="version">v4.0.5 · 체험판</span><h1>히든맞고</h1></div></header><div id="cpuProfile" class="player-profile" aria-label="상대 계정"><span class="avatar char-avatar" role="img" id="cpuAvatar" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-01-nari.webp"></span><strong id="cpuName" class="char-name">나리</strong><span id="cpuBank" class="bank"><span class="bank-label">보유 코인</span><strong></strong></span><div class="level-progress"><div class="level-line"><span id="cpuLevel" class="level-number">Lv. 1</span><span id="cpuLevelPoints" class="level-points">0 / 1,000</span></div><progress id="cpuLevelMeter" class="level-meter" value="0" max="1000" aria-label="컴퓨터 레벨 승점"></progress></div><div class="records"><span id="cpuRecord" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span><span id="cpuVersus" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span></div><div class="char-bubble" id="cpuBubble" hidden></div></div></div>
 <div id="missionRail"><div id="seriesBox" hidden><div class="series-top"><strong id="seriesStatus"></strong><span id="seriesDoubleCount" hidden></span></div><span id="seriesStake"></span></div><div id="missionBox" class="mission-box" hidden><strong id="missionTitle"></strong><span id="missionKind"></span><small id="missionReward"></small><div id="missionProgress" class="mission-progress"></div><div id="missionCards" class="mission-cards"></div></div></div>
 <div id="cpuLine" class="line scores"><div class="score-stack"><strong id="cpuScore"></strong><span id="cpuPpeokCount" class="ppeok-count" title="이번 판 누적 뻑 횟수. 쓰리뻑은 첫 세 차례 연속일 때만 적용." hidden></span></div></div>
 <div id="cpuEat" class="capture" aria-label="컴퓨터가 먹은 패"></div>
@@ -1749,7 +1819,7 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 <div class="board-with-special"><div id="drawPile" aria-label="뒤집을 바닥패 더미"><div id="drawPileCards" aria-hidden="true"></div><span id="deckCount"></span></div><div id="openingOrder" hidden><h2>선공 결정 · 높은 패를 뽑으면 선공!</h2><p id="openingOrderStatus" role="status">선공 결정 · 덮인 패 8장 중 한 장을 고르세요.</p><div id="openingCards" aria-label="선공을 정하는 카드 8장"></div></div><div id="board" class="row board" aria-label="바닥패"></div><div id="boardGuidance"><div id="phase" aria-live="polite"></div>
 <div id="specialPickGuide" hidden><strong role="status">스페셜 히든패 3피 · 상대가 먹은 패를 눌러 한 장을 가져오세요.</strong> <span id="specialPickSeconds" role="timer" aria-live="off"></span></div>
 <div id="doubleRound" class="double-round" hidden>이번 판 승리 정산 ×2</div><p id="status" class="status" role="status"></p>
-<aside id="capturePrompt" class="capture-prompt" hidden role="status" aria-atomic="true"><strong>먹을 패를 선택해 주세요</strong><span id="captureOptions"></span><small>테두리가 빛나는 두 장 중 한 장을 누르세요.</small></aside></div></div>
+<aside id="capturePrompt" class="capture-prompt" hidden role="status" aria-atomic="true"><strong id="captureCountdown" class="capture-countdown" role="timer" aria-live="off">먹을 패를 선택해 주세요</strong><span id="captureOptions"></span><small>테두리가 빛나는 두 장 중 한 장을 누르세요.</small></aside></div></div>
 
 
 </section>
@@ -1762,7 +1832,7 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 <div id="youLine" class="line scores"><div class="score-stack"><strong id="youScore"></strong><span id="youPpeokCount" class="ppeok-count" title="이번 판 누적 뻑 횟수. 쓰리뻑은 첫 세 차례 연속일 때만 적용." hidden></span></div><span id="round" class="sub"></span></div>
 <div id="youEat" class="capture" aria-label="내가 먹은 패"></div>
 
-<div class="seat-play you-seat"><div id="youSeatEffects" class="seat-effects"><div id="hiddenArmedNotice" role="status" hidden>히든 사용! 숨길 손패를 고르세요.</div></div><div id="hand" class="row" aria-label="내 손패"><button class="hand-auto" id="autoPlay" type="button" aria-pressed="false" aria-label="자동 치기 꺼짐" title="자동 치기 꺼짐 · 누르면 내 차례에 손패를 자동으로 냅니다"><span class="auto-ico" aria-hidden="true">⚡</span><span class="auto-label">자동<br>치기</span></button></div></div>
+<div class="seat-play you-seat"><div id="youSeatEffects" class="seat-effects"><div id="hiddenArmedNotice" role="status" hidden>히든 사용! 숨길 손패를 고르세요.</div></div><div id="handRow"><div id="hand" class="row" aria-label="내 손패"></div><button class="hand-auto" id="autoPlay" type="button" aria-pressed="false" aria-label="자동 치기 꺼짐" title="자동 치기 꺼짐 · 누르면 내 차례에 손패를 자동으로 냅니다"><span class="auto-ico" aria-hidden="true">⚡</span><span class="auto-label">자동<br>치기</span></button></div></div>
 
 <div id="overlay" class="overlay" hidden aria-hidden="true"><div class="fx-title"></div></div>
 <div id="hiddenResults" class="hidden-results" hidden role="status" aria-atomic="true"></div>
@@ -1772,7 +1842,7 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 <div id="charSelect" class="char-select" hidden role="dialog" aria-modal="true" aria-labelledby="charTitle">
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v4.0.4 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v4.0.5 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -1838,8 +1908,8 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 <dialog id="accountDialog" aria-labelledby="accountTitle"><h2 id="accountTitle">체험판 닉네임</h2><form method="dialog"><input id="nickname" maxlength="20" aria-label="닉네임"><button class="control gold" value="save">저장</button><button class="control" value="cancel">취소</button></form></dialog>
 <dialog id="matchSetup" aria-labelledby="matchSetupTitle"><h2 id="matchSetupTitle">대국 설정</h2><form method="dialog"><fieldset class="ai-choice"><legend>AI 상대 선택</legend><label><input type="radio" name="aiChoice" value="rabbit"><span class="ai-emoji">🐰</span><span><strong>토끼</strong><small>1단계 · 기본 고</small></span></label><label><input type="radio" name="aiChoice" value="panda"><span class="ai-emoji">🐼</span><span><strong>판다</strong><small>2단계 · 고 / 낮은 점수 더블</small></span></label><label><input type="radio" name="aiChoice" value="fox" checked><span class="ai-emoji">🦊</span><span><strong>여우</strong><small>3단계 · 전략적 고 / 더블</small></span></label><label><input type="radio" name="aiChoice" value="tiger"><span class="ai-emoji">🐯</span><span><strong>호랑이</strong><small>4단계 · 공격적 고 / 더블</small></span></label><label><input type="radio" name="aiChoice" value="lion"><span class="ai-emoji">🦁</span><span><strong>사자</strong><small>5단계 · 적극적 고 / 더블</small></span></label></fieldset><fieldset class="match-choices rooms"><legend>1점당 판돈</legend><p id="roomBalance" aria-live="polite"></p><div class="match-options"><label><input type="radio" name="stakeChoice" value="1000" checked><strong>1천방</strong><small>제한 없음</small></label><label><input type="radio" name="stakeChoice" value="5000"><strong>5천방</strong><small>100만↑</small></label><label><input type="radio" name="stakeChoice" value="10000"><strong>1만방</strong><small>1,000만↑</small></label><label><input type="radio" name="stakeChoice" value="50000"><strong>5만방</strong><small>5,000만↑</small></label><label><input type="radio" name="stakeChoice" value="100000"><strong>10만방</strong><small>1억↑</small></label></div></fieldset><fieldset class="match-choices"><legend>연속 대국</legend><div class="match-options"><label><input type="radio" name="seriesChoice" value="1" checked><strong>단판</strong></label><label><input type="radio" name="seriesChoice" value="3"><strong>3판</strong></label><label><input type="radio" name="seriesChoice" value="5"><strong>5판</strong></label><label><input type="radio" name="seriesChoice" value="10"><strong>10판</strong></label><label><input type="radio" name="seriesChoice" value="continuous"><strong>계속</strong></label></div></fieldset><p class="cash-mini-line">무료 소셜 게임 · 실제 현금 환전 불가 · 게임 내 재화는 금전적 가치가 없습니다.</p>
 <div><button class="control" id="matchCancel" type="button" value="cancel">취소</button> <button class="control gold" id="matchStart" type="button" value="start">대국 시작</button></div></form></dialog>
-<dialog id="resultDialog" aria-labelledby="resultTitle"><div id="resultFit"><div class="result-heading"><div class="title-celebrate title-celebrate-left" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div><h2 id="resultTitle">대국 결과</h2><div class="title-celebrate title-celebrate-right" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div></div><div class="result-values"><div><span id="pointsLabel">내 획득 점수</span><strong id="resultPoints"></strong></div><div id="resultLevel"><span>승점 획득</span><strong id="resultLevelPoints"></strong><span id="resultLevelLabel"></span></div><div><span id="coinsLabel">획득 코인</span><strong id="resultCoins"></strong></div></div><p id="resultDetail"></p><p id="resultRecharge" class="result-recharge" hidden role="status"></p><p id="resultRoom" hidden></p><div id="resultStreak" role="status" hidden><div class="streak-claps" aria-hidden="true"><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span></div><div class="streak-text"><div class="streak-current" id="streakCurrent"></div><div class="streak-bonus" id="streakBonus"></div></div><div class="streak-claps" aria-hidden="true"><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span></div></div><div id="resultAchievement" role="status" hidden></div><div id="resultSettlements"><section class="settlement" aria-labelledby="scoreBreakdownTitle"><h3 id="scoreBreakdownTitle">점수 계산</h3><dl id="scoreLines"></dl></section><section class="settlement" aria-labelledby="coinBreakdownTitle"><h3 id="coinBreakdownTitle">코인 정산</h3><dl id="coinLines"></dl></section></div><form method="dialog"><button class="control" id="resultExit" value="exit" hidden>대국 종료</button><button class="control" id="resultDouble" value="double" hidden>묻고 더블 (×2)</button><button class="control" id="resultQuad" value="quad" hidden>묻고 따따블 (×4)</button><button class="control gold" id="resultNext" value="next">확인</button></form></div></dialog>
-<dialog id="threePpeokDialog" aria-labelledby="threePpeokTitle"><h2 id="threePpeokTitle">쓰리뻑 승리!</h2><strong id="threePpeokScore">7점</strong><p id="threePpeokPayout"></p><p id="threePpeokDoubleInfo"></p><form method="dialog"><button class="control" id="threePpeokDouble" value="double">묻고 더블 (×2)</button><button class="control" id="threePpeokQuad" value="quad" hidden>묻고 따따블 (×4)</button><button class="control" value="stop">그만하기</button></form></dialog>
+<dialog id="resultDialog" aria-labelledby="resultTitle"><div id="resultFit"><div class="result-heading"><div class="title-celebrate title-celebrate-left" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div><h2 id="resultTitle">대국 결과</h2><div class="title-celebrate title-celebrate-right" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div></div><div class="result-values"><div><span id="pointsLabel">내 획득 점수</span><strong id="resultPoints"></strong></div><div id="resultLevel"><span>승점 획득</span><strong id="resultLevelPoints"></strong><span id="resultLevelLabel"></span></div><div><span id="coinsLabel">획득 코인</span><strong id="resultCoins"></strong></div></div><p id="resultDetail"></p><p id="resultRecharge" class="result-recharge" hidden role="status"></p><p id="resultRoom" hidden></p><p id="resultQuadNote" class="result-quad-note" hidden role="status"></p><div id="resultStreak" role="status" hidden><div class="streak-claps" aria-hidden="true"><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span></div><div class="streak-text"><div class="streak-current" id="streakCurrent"></div><div class="streak-bonus" id="streakBonus"></div></div><div class="streak-claps" aria-hidden="true"><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span></div></div><div id="resultAchievement" role="status" hidden></div><div id="resultSettlements"><section class="settlement" aria-labelledby="scoreBreakdownTitle"><h3 id="scoreBreakdownTitle">점수 계산</h3><dl id="scoreLines"></dl></section><section class="settlement" aria-labelledby="coinBreakdownTitle"><h3 id="coinBreakdownTitle">코인 정산</h3><dl id="coinLines"></dl></section></div><form method="dialog"><button class="control" id="resultExit" value="exit" hidden>대국 종료</button><button class="control" id="resultDouble" value="double" hidden>묻고 더블 (×2)</button><button class="control" id="resultQuad" value="quad" hidden>묻고 따따블 (×4)</button><button class="control gold" id="resultNext" value="next">확인</button></form></div></dialog>
+<dialog id="threePpeokDialog" aria-labelledby="threePpeokTitle"><h2 id="threePpeokTitle">쓰리뻑 승리!</h2><strong id="threePpeokScore">7점</strong><p id="threePpeokPayout"></p><p id="threePpeokDoubleInfo"></p><p id="threePpeokQuadNote" hidden role="status"></p><form method="dialog"><button class="control" id="threePpeokDouble" value="double">묻고 더블 (×2)</button><button class="control" id="threePpeokQuad" value="quad" hidden>묻고 따따블 (×4)</button><button class="control" value="stop">그만하기</button></form></dialog>
 <dialog id="fourDialog" aria-labelledby="fourTitle"><h2 id="fourTitle">총통 · 고 / 스톱</h2><p id="fourInfo">같은 달 패 네 장을 받았어요. 고를 선택하면 첫 장을 낼 때 자동 흔들기, 나머지 세 장 폭탄 성공 시 승리 점수 4배! 스톱은 10점 즉시 정산입니다. 선택은 내 화면에만 표시돼요.</p><div id="fourCards" class="row"></div><form method="dialog"><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button></form></dialog>
 <dialog id="goDialog" aria-labelledby="goTitle"><h2 id="goTitle">고 / 스톱</h2><p id="goCountLabel"></p><div class="popup-scores"><div>내 현재 점수<strong id="goYouPoints"></strong></div><div>상대 현재 점수<strong id="goCpuPoints"></strong></div></div><div class="stop-summary"><h3>지금 스톱하면</h3><p id="stopFormula"></p><strong id="stopCoin"></strong><small id="stopLimit"></small></div><p id="goDoubleInfo"></p><form method="dialog"><button class="control" id="goCupButton" value="cup" hidden>9월 열끗 바꾸기</button><button class="control gold" value="go">고</button><button class="control" value="stop"><span>스톱</span><span id="stopAllIn" hidden>올인!</span></button><button class="control" id="goDoubleButton" value="double">묻고 더블 (×2)</button><button class="control" id="goQuadButton" value="quad">묻고 따따블 (×4)</button></form></dialog>
 
@@ -2121,7 +2191,8 @@ function aiDoubleAvailability(){
   const balances=Math.min(Math.max(0,Number(profile.balance)||0),Math.max(0,Number(profile.cpuBalance)||0));
   const cover=next=>Number.isFinite(next)&&Number.isSafeInteger(next*7)&&next*7<=balances;
   const next2=safeStake(stake*2), next4=safeStake(stake*4);
-  return {roomEligible,double:roomEligible&&next2>stake&&cover(next2),quad:roomEligible&&next4>stake&&cover(next4)};
+  /* v4.0.5 ⑤: 따따블 3회 완료(quadCount>=3) 후에는 AI도 따따블(×4) 불가 — 더블(×2)과 스톱만 */
+  return {roomEligible,double:roomEligible&&next2>stake&&cover(next2),quad:roomEligible&&quadChainAllowed()&&next4>stake&&cover(next4)};
 }
 function aiDoubleDecision(score){
   if(!game||game.ended)return 0;
@@ -2152,7 +2223,7 @@ function nextRoundPlan(current,deferPayout,balance){
   const eligible=canEnterRoom(current.stake,balance);
   return {total,next:wantsNext&&eligible,blocked:wantsNext&&!eligible,continuous:total===Infinity};
 }
-let series={stake:1000,total:1,round:1,doubleCount:0,doubleChallenge:false};
+let series={stake:1000,total:1,round:1,doubleCount:0,quadCount:0,doubleChallenge:false};
 const nextDoubleCount=(count,deferPayout)=>deferPayout?count+1:0;
 const coinsPerPoint=()=>game?.stake??series.stake;
 /* v4.0.2: 묻고 더블(×2)/묻고 따따블(×4) 무제한 체인 — 배수 상한 없음, 내부 MAX_STAKE 안전 상한만 적용 */
@@ -2160,6 +2231,19 @@ const MAX_STAKE=999999999999999;
 function safeStake(value){ const n=Math.round(Number(value)||0); return Math.max(1,Math.min(MAX_STAKE,Number.isFinite(n)?n:MAX_STAKE)); }
 function stakeMultiplier(stake=coinsPerPoint()){ return Math.max(1,Math.round((Number(stake)||series.stake||1)/Math.max(1,series.stake||1))); }
 function nextStakeFactor(factor){ const base=coinsPerPoint()||series.stake; return safeStake(base*(Number(factor)>=4?4:2)); }
+/* v4.0.5 ⑤: 묻고 따따블(×4) 최대 3회 — 체인의 따따블 횟수 series.quadCount(0→1→2→3)
+   · quadCount < 3: 묻고 더블(×2)·따따블(×4) 둘 다 가능 (MAX_STAKE 안전 상한·잔고 가드 유지)
+   · quadCount >= 3: 따따블(×4)만 차단, 묻고 더블(×2)은 계속 가능 (×64 → ×128 → …)
+   · 정산 완료(체인 종료) 시 0으로 초기화 */
+const MAX_QUAD_CHAIN=3;
+function quadChainCount(){ return Math.max(0,Math.min(MAX_QUAD_CHAIN,Math.trunc(Number(series.quadCount)||0))); }
+function quadChainAllowed(){ return quadChainCount()<MAX_QUAD_CHAIN; }
+function quadChainNote(){ return '따따블 3회 완료 · 묻고 더블(×2)만 가능'; }
+function deferInfoText(multNow,next2Mult,next2,next4Mult,next4){
+  const doubleLine='묻고 더블(×2) → 다음 판 ×'+next2Mult+' (점당 '+next2.toLocaleString('ko-KR')+'코인)';
+  if(!quadChainAllowed())return '현재 ×'+multNow+' · '+quadChainNote()+' · '+doubleLine+' · 정산 0코인';
+  return '현재 ×'+multNow+' · '+doubleLine+' · 묻고 따따블(×4) → 다음 판 ×'+next4Mult+' (점당 '+next4.toLocaleString('ko-KR')+'코인) · 정산 0코인';
+}
 const startingCoins=100_000_000;
 const cpuStartingCoins=1_000_000_000; /* v4.0.3: AI 올인 시 자동 충전액 10억 */
 let profile={name:'나',balance:startingCoins,cpuBalance:cpuStartingCoins,wins:0,losses:0,draws:0,nextDouble:false,level:1,levelPoints:0,cpuLevel:1,cpuLevelPoints:0,gameSpeed:"normal",aiCharacter:"fox",streak:0,bestStreak:0,streakMode:"normal",bestDoubleStreak:0,hiddenScanVoiceMuted:false,character:null,rival:null};
@@ -3079,7 +3163,9 @@ function sigBurst(node,kind='found',opts={}){
   SigFx.burst(wrap,r.left-wr.left+r.width/2,r.top-wr.top+r.height/2,kind==='use'?'use':'found',Math.max(96,r.width*2.6),opts);
 }
 /* v3.0.11: SFX v2 6종(자체 제작 사운드) — 외부 sprite 이미지 없음(Canvas 절차 연출) */
-const SIG_SFX={hidden_drop:.85,hidden_use:.9,hidden_find:.9,scan_use:.8,scan_find_success:.95,scan_find_fail:.85};
+/* v4.0.5 ①: 히든 사용 사운드(hidden_drop·hidden_use) 볼륨 다운 — 기존 .85/.9 → .38/.4 (약 45%, -6.5 ~ -7.0 dB)
+   히든 사용 순간 갑자기 크게 튀던 SFX v2 두 곡만 낮추고 다른 SFX·BGM(.2)은 유지 */
+const SIG_SFX={hidden_drop:.38,hidden_use:.4,hidden_find:.9,scan_use:.8,scan_find_success:.95,scan_find_fail:.85};
 const sigAudios={};
 function ootooFxSfx(name){
   if(muted)return;
@@ -3771,6 +3857,7 @@ function resetTransientUi(){
     const hr=el('hiddenResults'); if(hr)hr.hidden=true;
     el('openingCards')?.querySelector('.opening-first-flash')?.remove();
   }catch{}
+  try{cancelActiveCapturePick();}catch(error){}
 }
 function syncRoomChoices(){
   const inputs=[...el('matchSetup').querySelectorAll('[name=stakeChoice]')];
@@ -3866,7 +3953,7 @@ async function startMatchAfterChar(chars){
   if(!canEnterRoom(stake,profile.balance)){message('방 입장 조건을 충족하지 못했습니다.');return;}
   const previousSeries=series;
   const restart=Boolean(game&&!game.ended);
-  series={stake,total,round:1,doubleCount:0,doubleChallenge:false};
+  series={stake,total,round:1,doubleCount:0,quadCount:0,doubleChallenge:false};
   pendingChars=chosenChars??chars??null;
   await begin(undefined,stake,{previousSeries,selected,restart,rivalChanged,chars:chosenChars??chars});
 }
@@ -3902,6 +3989,8 @@ async function collectOpeningTableTong(owner,cards){
 }
 async function begin(firstPlayer,stake=series.stake,setup=null){
   if(el('start').disabled)return;
+  /* v4.0.5 ③: 새 판 시작 시 남아 있는 바닥패 선택 카운트다운·하이라이트 정리 */
+  try{cancelActiveCapturePick();}catch(error){}
   /* v4.0.3: 새 판/계속/더블 시작 시점에도 올인 잔고(0 이하 또는 방 최소 입장료·최소 판돈 미만)면 10억 자동 충전 */
   const beginRecharge=autoRechargeAllIn('begin',stake);
   if(beginRecharge.text)showAllInToast(beginRecharge.text);
@@ -4097,6 +4186,21 @@ function collectible(card,owner,marked,selected){
   game.captured[owner].push(card,...taken);
   return taken.length;
 }
+/* ============================================================
+   히든 맞고 v4.0.5 ③④ — 바닥패 2장 선택: 7초 카운트다운 + 타임아웃 랜덤 자동 선택
+   · 선택 대상 2장: .capture-choice 골드 네온 펄스 / 비대상 바닥패: .capture-dim 디밍
+   · 수동 클릭·키보드·타임아웃 어느 경로든 settle은 1회만(settled 가드) · 타이머 clearInterval
+   · 판 재시작/종료 시 cancelActiveCapturePick()으로 잔류 타이머·하이라이트 정리
+   ============================================================ */
+const CAPTURE_PICK_SECONDS=7;
+const capturePickLog=[];
+let activeCapturePickCancel=null;
+function cancelActiveCapturePick(){
+  if(!activeCapturePickCancel)return;
+  const cancel=activeCapturePickCancel;
+  activeCapturePickCancel=null;
+  try{cancel('cancel');}catch(error){}
+}
 async function selectCapture(matches,owner){
   if(matches.length!==2)return matches[0];
   if(owner===1)return aiCaptureChoice(matches);
@@ -4109,44 +4213,90 @@ async function selectCapture(matches,owner){
     }
     return first;
   }
-  el('phase').textContent='같은 달 패 2장';
-  message('');
   const prompt=el('capturePrompt');
+  const countdown=el('captureCountdown');
+  const phase=el('phase');
+  const board=el('board');
   const typeLabel=card=>({광:'광',십:'열끗',띠:'띠',피:piValue(card)===2?'쌍피':'피'})[typeOf(card)];
   el('captureOptions').textContent=monthLabel(first)+' · '+typeLabel(first)+' / '+typeLabel(second);
+  message('');
   prompt.hidden=false;
+  prompt.classList.remove('urgent');
   scheduleCardFit();
   speak('capture-choice',false,Boolean(game.pending));
-  const options=matches.map(card=>el('board').querySelector('[data-card="'+card.id+'"]'));
+  const options=matches.map(card=>board.querySelector('[data-card="'+card.id+'"]'));
+  const dimmed=[...board.querySelectorAll('.card')].filter(node=>!options.includes(node));
+  dimmed.forEach(node=>node.classList.add('capture-dim'));
   return new Promise(resolve=>{
+    let settled=false,timer=0,shown=CAPTURE_PICK_SECONDS;
+    const deadline=Date.now()+CAPTURE_PICK_SECONDS*1000;
+    const label=left=>'2장 중 1장 선택! ('+left+'초)';
+    const paint=left=>{
+      const value=Math.max(0,left);
+      const text=label(value);
+      if(countdown)countdown.textContent=text;
+      phase.textContent=text;
+      const urgent=value<=3;
+      prompt.classList.toggle('urgent',urgent);
+      if(countdown)countdown.classList.toggle('urgent',urgent);
+      phase.classList.toggle('pick-urgent',urgent);
+    };
     const bindings=options.map((node,index)=>{
       const key=event=>{
         if(event.key==='Enter'||event.key===' '){
           event.preventDefault();
-          pick();
+          pick(index);
         }
       };
-      const pick=()=>{
-        stopVoices();
-        for(const [element,click,keydown] of bindings){
-          element.classList.remove('capture-choice');
-          element.removeAttribute('role');
-          element.removeAttribute('tabindex');
-          element.removeEventListener('click',click);
-          element.removeEventListener('keydown',keydown);
-        }
-        prompt.hidden=true;
-        scheduleCardFit();
-        resolve(matches[index]);
-      };
+      const click=()=>pick(index);
       node.classList.add('capture-choice');
       node.setAttribute('role','button');
       node.tabIndex=0;
-      node.addEventListener('click',pick);
+      node.addEventListener('click',click);
       node.addEventListener('keydown',key);
-      return [node,pick,key];
+      return [node,click,key];
     });
-    options[0].focus();
+    const cleanup=()=>{
+      clearInterval(timer); timer=0;
+      prompt.hidden=true; prompt.classList.remove('urgent');
+      if(countdown){ countdown.textContent='먹을 패를 선택해 주세요'; countdown.classList.remove('urgent'); }
+      phase.classList.remove('pick-urgent');
+      for(const [element,click,keydown] of bindings){
+        element.classList.remove('capture-choice');
+        element.removeAttribute('role');
+        element.removeAttribute('tabindex');
+        element.removeEventListener('click',click);
+        element.removeEventListener('keydown',keydown);
+      }
+      for(const node of dimmed)node.classList.remove('capture-dim');
+      dimmed.length=0;
+      activeCapturePickCancel=null;
+      scheduleCardFit();
+    };
+    const finish=(index,auto)=>{
+      if(settled)return;
+      settled=true;
+      stopVoices();
+      cleanup();
+      capturePickLog.push({auto:Boolean(auto),index,t:Date.now(),seconds:CAPTURE_PICK_SECONDS});
+      resolve(matches[index]);
+    };
+    const pick=index=>finish(index,false);
+    activeCapturePickCancel=()=>{
+      if(settled)return;
+      settled=true;
+      stopVoices();
+      cleanup();
+    };
+    paint(CAPTURE_PICK_SECONDS);
+    timer=setInterval(()=>{
+      if(settled)return;
+      const remaining=deadline-Date.now();
+      if(remaining<=0){ finish(Math.random()<.5?0:1,true); return; }
+      const left=Math.ceil(remaining/1000);
+      if(left!==shown){ shown=left; paint(left); }
+    },100);
+    options[0]?.focus();
   });
 }
 // Compare actual total round scores, not already-earned category points.
@@ -4621,15 +4771,18 @@ async function finishOpeningTriple(owner,kind){
     const tNext2Mult=Math.max(2,Math.round(tNext2/Math.max(1,series.stake||1)));
     const tNext4Mult=Math.max(4,Math.round(tNext4/Math.max(1,series.stake||1)));
     const tCanDouble=eligible&&tNext2>(game.stake||series.stake);
-    const tCanQuad=eligible&&tNext4>(game.stake||series.stake);
+    const tQuadLocked=!quadChainAllowed();
+    const tCanQuad=eligible&&!tQuadLocked&&tNext4>(game.stake||series.stake);
     el('threePpeokDouble').disabled=!tCanDouble;
     el('threePpeokDouble').classList.remove('double-x4');
     el('threePpeokDouble').textContent='묻고 더블 (×2)';
     el('threePpeokDouble').title='다음 판 점당 '+tNext2.toLocaleString('ko-KR')+'코인 (×'+tNext2Mult+')';
     const tQuadBtn=el('threePpeokQuad');
-    if(tQuadBtn){tQuadBtn.hidden=false;tQuadBtn.disabled=!tCanQuad;tQuadBtn.textContent='묻고 따따블 (×4)';tQuadBtn.title='다음 판 점당 '+tNext4.toLocaleString('ko-KR')+'코인 (×'+tNext4Mult+')';}
+    if(tQuadBtn){tQuadBtn.hidden=tQuadLocked;tQuadBtn.disabled=!tCanQuad;tQuadBtn.textContent='묻고 따따블 (×4)';tQuadBtn.title='다음 판 점당 '+tNext4.toLocaleString('ko-KR')+'코인 (×'+tNext4Mult+')';}
+    const tQuadNote=el('threePpeokQuadNote');
+    if(tQuadNote){tQuadNote.hidden=!tQuadLocked;tQuadNote.textContent=tQuadLocked?quadChainNote():'';}
     el('threePpeokDoubleInfo').textContent=!eligible?roomLimitText(series.stake)+' · 다음 판 입장 불가'
-      :'현재 ×'+tMultNow+' · 묻고 더블(×2) → 다음 판 ×'+tNext2Mult+' (점당 '+tNext2.toLocaleString('ko-KR')+'코인) · 묻고 따따블(×4) → 다음 판 ×'+tNext4Mult+' (점당 '+tNext4.toLocaleString('ko-KR')+'코인) · 정산 0코인';
+      :deferInfoText(tMultNow,tNext2Mult,tNext2,tNext4Mult,tNext4);
     const decision=await choose(el('threePpeokDialog'),'stop');
     if(decision==='quad'&&tCanQuad)defer=4;
     else if(decision==='double'&&tCanDouble)defer=2;
@@ -5069,10 +5222,19 @@ function render(){
   const active=game&&!game.ended;
   const ready=active&&!game.busy;
   el('start').disabled=Boolean(game?.busy);
-  el('hide').disabled=!ready||!game.you.length||!canHide(0);
-  el('hiddenArmedNotice').hidden=!(ready&&game.armed);
-  el('hide').classList.toggle('mode',Boolean(game?.armed));
-  el('hide').setAttribute('aria-pressed',String(Boolean(game?.armed)));
+  /* v4.0.5 ⑥: 히든 불가 상태에서도 클릭하면 이유를 즉시 안내하도록 disabled/aria-disabled 잠그지 않고 .unavailable 스타일 + data-locked만 */
+  const hideReason=hideBlockedReason();
+  const hideUsable=!hideReason;
+  el('hide').disabled=false;
+  el('hide').dataset.locked=hideUsable?'0':'1';
+  el('hide').classList.toggle('unavailable',!hideUsable);
+  el('hide').title=hideUsable?'히든 사용 · 내 차례에 손패 한 장을 히든으로 냅니다':hideReason;
+  const hideArmed=Boolean(game?.armed);
+  el('hiddenArmedNotice').hidden=!(ready&&hideArmed);
+  el('hide').classList.toggle('mode',hideArmed);
+  el('hide').classList.toggle('armed',hideArmed);
+  el('hide').textContent=hideArmed?'히든 취소':'히든';
+  el('hide').setAttribute('aria-pressed',String(hideArmed));
   el('scan').disabled=!game?.scanChoosing&&(!ready||game.pending?.owner!==1||game.pending.scanned);
   el('scan').textContent=game?.scanChoosing?'스캔 취소':'스캔';
   el('scan').setAttribute('aria-pressed',String(Boolean(game?.scanChoosing)));
@@ -5132,6 +5294,8 @@ function render(){
     guaranteed:ready&&isGuaranteed(card),
     bombReady:ready&&canBombWith(card,game.you,visibleBoard(0))
   })),...blanks(0),...(game?.bonusHands[0]??[]).map(card=>face(card,{interactiveSlot:true,click:ready?()=>useHandBonus(card):null}))]);
+  /* v4.0.5 ⑥: 히든 장착 중에는 내 손패 카드들 테두리 강조 */
+  for(const node of el('hand').querySelectorAll(':scope > .card'))node.classList.toggle('hide-armed-card',Boolean(game?.armed));
   updateHandAutoPlaySlot();
   const board=el('board');
   const boardNodes=[];
@@ -5612,9 +5776,13 @@ function recordStreak(winner,voidGo,stake,deferPayout=false,roundMode='normal'){
 }
 function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   if(game.ended)return;
+  /* v4.0.5 ③: 대국 종료 시점에 바닥패 선택 타이머가 남아 있으면 정리 */
+  try{cancelActiveCapturePick();}catch(error){}
   const {lost,baseScore,goCount,go,subtotal,factors,score,computed,payout:quotedPayout,winnerLimited,loserLimited,allIn}=settlementQuote(winner,forcedScore,forcedReason);
-  /* v4.0.2: deferPayout=2(묻고 더블 ×2) / 4(묻고 따따블 ×4) — 현재 판돈에 ×2/×4를 곱해 무제한 체인(내부 MAX_STAKE 안전 상한) */
+  /* v4.0.2: deferPayout=2(묻고 더블 ×2) / 4(묻고 따따블 ×4) — 현재 판돈에 ×2/×4를 곱해 체인(내부 MAX_STAKE 안전 상한) */
   const deferMult=deferPayout?(Number(deferPayout)>=4?4:2):0;
+  /* v4.0.5 ⑤: 따따블 이월(finish 인자 4)은 체인 따따블 횟수 +1 — 정산 완료(체인 종료)는 결과창 close에서 0으로 초기화 */
+  if(deferMult>=4)series.quadCount=Math.min(MAX_QUAD_CHAIN,quadChainCount()+1);
   const payout=deferPayout?0:quotedPayout;
   const nextStake=deferMult?safeStake(coinsPerPoint()*deferMult):series.stake;
   const v400DeferMult=Math.max(2,Math.round(nextStake/Math.max(1,series.stake||1)));
@@ -5749,10 +5917,17 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   const rNext2Mult=Math.max(2,Math.round(rNext2/Math.max(1,series.stake||1)));
   const rNext4Mult=Math.max(4,Math.round(rNext4/Math.max(1,series.stake||1)));
   const rRoomEligible=canEnterRoom(series.stake,profile.balance);
-  /* v4.0.3: 묻고 더블(×2)/묻고 따따블(×4)는 이번 판을 이긴 내 쪽(winner===0)만 선택 가능 — AI 승리·나가리·무효판·이미 이월(deferPayout)에서는 완전 숨김 */
+  /* v4.0.5 ⑤: 따따블 3회 완료(quadCount>=3) 후에는 결과창에서도 따따블(×4)만 숨김 — 더블(×2)은 계속 가능 */
   const rBaseAllowed=winner===0&&!voidGo&&!deferPayout&&rRoomEligible;
+  const rQuadLocked=!quadChainAllowed();
   const v400DoubleAllowed=rBaseAllowed&&rNext2>(game.stake||series.stake);
-  const v400QuadAllowed=rBaseAllowed&&rNext4>(game.stake||series.stake);
+  const v400QuadAllowed=rBaseAllowed&&!rQuadLocked&&rNext4>(game.stake||series.stake);
+  const resultQuadNote=el('resultQuadNote');
+  if(resultQuadNote){
+    const showQuadNote=rBaseAllowed&&rQuadLocked;
+    resultQuadNote.hidden=!showQuadNote;
+    resultQuadNote.textContent=showQuadNote?quadChainNote():'';
+  }
   const doubleBtn=el('resultDouble');
   if(doubleBtn){
     doubleBtn.hidden=!v400DoubleAllowed;
@@ -5774,7 +5949,7 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   if(plan.next||v400DoubleAllowed||v400QuadAllowed){
     const nextStarter=winner??game.openingPlayer;
     dialog.addEventListener('close',()=>{
-      if(dialog.returnValue==='exit'){message('연속 대국 종료 · 다시 시작에서 방을 선택하세요.');return;}
+      if(dialog.returnValue==='exit'){series.quadCount=0;message('연속 대국 종료 · 다시 시작에서 방을 선택하세요.');return;}
       if(dialog.returnValue==='double'&&v400DoubleAllowed){
         series.round++;
         if(series.total!==Infinity&&series.round>series.total)series.total=series.round;
@@ -5785,15 +5960,21 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
       if(dialog.returnValue==='quad'&&v400QuadAllowed){
         series.round++;
         if(series.total!==Infinity&&series.round>series.total)series.total=series.round;
+        /* v4.0.5 ⑤: 결과창 묻고 따따블 직행도 체인 따따블 횟수 +1 (3회까지) */
+        series.quadCount=Math.min(MAX_QUAD_CHAIN,quadChainCount()+1);
         series.doubleCount=nextDoubleCount(series.doubleCount,true);
         void begin(nextStarter,nextStakeFactor(4));
         return;
       }
+      /* v4.0.5 ⑤: 이월(deferPayout)이 아닌 정산 완료로 결과창을 닫으면 체인 종료 → 따따블 횟수 0으로 초기화 */
+      if(!deferPayout)series.quadCount=0;
       if(!plan.next)return;
       series.round++;
       series.doubleCount=nextDoubleCount(series.doubleCount,deferPayout);
       void begin(nextStarter,nextStake);
     },{once:true});
+  }else if(!deferPayout){
+    series.quadCount=0;
   }
   dialog.showModal();
   fitResultDialog();
@@ -5986,16 +6167,18 @@ async function checkScore(owner){
       const goNextStake2=nextStakeFactor(2), goNextStake4=nextStakeFactor(4);
       const goNextMult2=Math.max(2,Math.round(goNextStake2/Math.max(1,series.stake||1)));
       const goNextMult4=Math.max(4,Math.round(goNextStake4/Math.max(1,series.stake||1)));
+      /* v4.0.5 ⑤: 따따블 3회 완료(quadCount>=3) 후에는 고/스톱 창에서도 따따블(×4) 버튼 숨김 + 안내 — 더블(×2)은 계속 가능 */
+      const goQuadLocked=!quadChainAllowed();
       const goDoubleAllowed=roomEligible&&goNextStake2>(game.stake||series.stake);
-      const goQuadAllowed=roomEligible&&goNextStake4>(game.stake||series.stake);
+      const goQuadAllowed=roomEligible&&!goQuadLocked&&goNextStake4>(game.stake||series.stake);
       el('goDoubleButton').disabled=!goDoubleAllowed;
       el('goDoubleButton').classList.remove('double-x4');
       el('goDoubleButton').textContent='묻고 더블 (×2)';
       el('goDoubleButton').title='다음 판 점당 '+goNextStake2.toLocaleString('ko-KR')+'코인 (×'+goNextMult2+')';
       const quadBtn=el('goQuadButton');
-      if(quadBtn){quadBtn.hidden=false;quadBtn.disabled=!goQuadAllowed;quadBtn.textContent='묻고 따따블 (×4)';quadBtn.title='다음 판 점당 '+goNextStake4.toLocaleString('ko-KR')+'코인 (×'+goNextMult4+')';}
+      if(quadBtn){quadBtn.hidden=goQuadLocked;quadBtn.disabled=!goQuadAllowed;quadBtn.textContent='묻고 따따블 (×4)';quadBtn.title='다음 판 점당 '+goNextStake4.toLocaleString('ko-KR')+'코인 (×'+goNextMult4+')';}
       el('goDoubleInfo').textContent=!roomEligible?roomLimitText(series.stake)+' · 다음 판 입장 불가'
-        :'현재 ×'+goMultNow+' · 묻고 더블(×2) → 다음 판 ×'+goNextMult2+' (점당 '+goNextStake2.toLocaleString('ko-KR')+'코인) · 묻고 따따블(×4) → 다음 판 ×'+goNextMult4+' (점당 '+goNextStake4.toLocaleString('ko-KR')+'코인) · 정산 0코인';
+        :deferInfoText(goMultNow,goNextMult2,goNextStake2,goNextMult4,goNextStake4);
       const cup=ownCup();
       el('goCupButton').hidden=!cup;
       speak('points');
@@ -6173,7 +6356,13 @@ async function play(card){
   if(!game||game.busy||game.ended||(card?!game.you.includes(card):!game.debt[0]))return;
   stopVoices();
   unlock();
-  const hidden=Boolean(card)&&game.armed&&canHide(0);
+  /* v4.0.5 ⑥: 히든 장착 중이라도 폭탄·따닥 패는 기존 로직대로 일반 출패 — 제목 없이 장착이 풀리지 않도록 미리 안내 */
+  let hidden=Boolean(card)&&game.armed&&canHide(0);
+  if(hidden){
+    const bombNow=canBombWith(card,game.you,game.board);
+    const autoPairNow=game.drawsLeft>1&&game.you.filter(item=>item.month===card.month).length===2&&game.board.filter(item=>item.month===card.month).length===2;
+    if(bombNow||autoPairNow){ hidden=false; showActionToast('폭탄·따닥 패는 히든 대신 일반 출패로 진행돼요'); }
+  }
   game.busy=true;
   game.armed=false;
   render();
@@ -6238,13 +6427,27 @@ el('guideMute').onclick=()=>{
 };
 updateGuideMute();
 el('hide').onclick=()=>{
-  if(!game||game.busy||game.ended||!canHide(0))return;
-  stopVoices();
+  /* v4.0.5 ⑥: 불가 상태에서도 묵묵부답 대신 이유를 즉시 안내 + 버튼 살짝 흔들기 */
+  const blocked=hideBlockedReason();
+  if(blocked){ showActionToast(blocked); shakeHideButton(); return; }
+  /* v4.0.5 ⑥: 자동 치기 ON 상태에서 히든을 누르면 자동 치기를 즉시 멈춰 경합 없이 장착되도록 */
+  if(autoPlayOn)setAutoPlay(false);
+  try{stopVoices();}catch(error){}
   game.armed=!game.armed;
-  message(game.armed?'':'히든 선택을 취소했습니다.');
-  if(game.armed)announceHiddenUse();
+  message(game.armed?'히든 준비 완료! 낼 손패 한 장을 고르세요.':'히든 선택을 취소했습니다.');
+  if(game.armed){ try{announceHiddenUse();}catch(error){} }
   render();
 };
+/* v4.0.5 ⑥: 히든 버튼이 지금 눌러도 되는지 — 안 되면 그 이유 문구, 되면 '' */
+function hideBlockedReason(){
+  if(!game||game.ended)return game&&game.ended?'대국이 끝나 이번 판에는 히든을 쓸 수 없어요':'대국을 시작하면 히든을 쓸 수 있어요';
+  if(el('openingOrder')&&!el('openingOrder').hidden)return '선공 결정 중에는 히든을 쓸 수 없어요';
+  if(game.busy)return '잠시만요 · 차례가 오가는 중이에요';
+  if(game.turns[0]===0)return '첫 턴에는 히든을 쓸 수 없어요';
+  if(game.hideUsed[0])return '이번 판 히든은 이미 사용했어요';
+  if(!game.you.length)return '낼 손패가 없어요';
+  return '';
+}
 message('한 판을 시작하면 효과음이 재생됩니다.');
 render();
 el('rulesButton').onclick=()=>el('rulesDialog').showModal();
@@ -6283,7 +6486,7 @@ settingsDialog.addEventListener('change',event=>{
 });
 /* ---------- v4.0.1: 데이터 백업 / 다른 주소에서 가져오기 (hiddenMatgoProfile + hiddenMatgoCoins) ---------- */
 const SAVE_APP_TAG='hidden-matgo';
-const SAVE_VERSION='4.0.4';
+const SAVE_VERSION='4.0.5';
 const SAVE_MAX_COINS=999999999999999;
 const SAVE_MAX_COUNT=9999999;
 function backupSay(text,isError){
@@ -6650,6 +6853,8 @@ function autoPlayStep(){
       autoPlayReflect('wait'); scheduleAutoPlay(220); return;
     }
     if(game.busy){ autoPlayReflect('on'); scheduleAutoPlay(180); return; }
+    /* v4.0.5 ⑥: 히든 장착 중에는 자동으로 패를 내지 않고 대기 — 히든 상태 유지 */
+    if(game.armed){ autoPlayReflect('wait'); scheduleAutoPlay(220); return; }
     const target=autoHandChoice();
     if(!target){ autoPlayReflect('on'); scheduleAutoPlay(260); return; }
     autoPlayReflect('on');
@@ -6737,6 +6942,22 @@ function showAllInToast(text){
   clearTimeout(allInToastTimer);
   allInToastTimer=setTimeout(()=>{ box.hidden=true; },3400);
 }
+/* v4.0.5 ⑥: 히든 불가 사유 등 짧은 행동 안내 토스트(상단 중앙) + 히든 버튼 흔들기 */
+let actionToastTimer=0;
+function showActionToast(text){
+  if(!text)return;
+  let box=el('actionToast');
+  if(!box){ box=document.createElement('div'); box.id='actionToast'; box.setAttribute('role','status'); box.setAttribute('aria-live','polite'); document.body.append(box); }
+  box.textContent=text; box.hidden=false;
+  box.style.animation='none'; void box.offsetWidth; box.style.animation='';
+  clearTimeout(actionToastTimer);
+  actionToastTimer=setTimeout(()=>{ box.hidden=true; },2000);
+}
+function shakeHideButton(){
+  const btn=el('hide'); if(!btn)return;
+  btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+  setTimeout(()=>btn.classList.remove('shake'),380);
+}
 globalThis.__hiddenMatgoV403={
   ...globalThis.__hiddenMatgoV402,
   previewCharacterVoice,
@@ -6758,6 +6979,22 @@ globalThis.__hiddenMatgoV404={
   ...globalThis.__hiddenMatgoV403,
   allInRechargeValue,
   initAutoRechargeAllIn:initAutoRechargeAllInV404,
+};
+/* v4.0.5 훅: 볼륨·자동치기 고정·바닥패 7초 선택·따따블 3회 제한·히든 장착 안내 검증용 */
+globalThis.__hiddenMatgoV405={
+  ...globalThis.__hiddenMatgoV404,
+  SIG_SFX,
+  CAPTURE_PICK_SECONDS,
+  capturePickLog,
+  cancelActiveCapturePick,
+  capturePickActive:()=>Boolean(activeCapturePickCancel),
+  MAX_QUAD_CHAIN,
+  quadChainCount,
+  quadChainAllowed,
+  quadChainNote,
+  deferInfoText,
+  showActionToast,
+  actionToastState:()=>{ const b=el('actionToast'); return b?{hidden:b.hidden,text:b.textContent}:null; },
 };
 initAutoRechargeAllInV404();
 </script></body></html>
