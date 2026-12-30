@@ -1,5 +1,19 @@
 # Hidden Matgo (히든 맞고) v3.0.08 작업 메모
 
+## v3.0.10 (2026-12-30) — GPT v0.1.133 병합: 첫 수 연따닥(첫 따닥 · 연속 2따닥 · 쓰리따닥)
+
+- 병합 원본: Drive `Hidden-Matgo-v0.1.133.zip`(id `1RBjvaVdJOLp3es-PAwq3lt7F_aZm3ZW_`, 5,932,681 B) vs `Hidden-Matgo-v0.1.132.zip`(id `1hw9sBc9cdR618eBwz5n4trsWUKG_o8Mw`) — 델타는 `index.html` 11헝크(연따닥 규칙) + `README.txt`·`AGENTS.md` 문서뿐, 자산 171개는 해시 동일. 패치 스크립트 `work/v3010/patch_v3010.py`.
+- 버전: `<title>히든맞고 v3.0.10</title>` / `.version` `v3.0.10 · 체험판` / eyebrow `HIDDEN MATGO v3.0.10 · CHARACTER SELECT`.
+- **JS(v3.0.09 코드 위에 무손실 이식)**:
+  - `game.openingTtadak=[[],[]]` 추가. `openingPpeokAwards` → `openingComboAwards=[1,5,10]` + `openingComboLabels={ppeok:['첫 뻑','첫 2연속 뻑','쓰리뻑'],ttadak:['첫 따닥','연속 2따닥','쓰리따닥']}`, `openingRounds/isOpeningCombo/isOpeningTriple/isOpeningTripleWin`.
+  - `finishThreePpeok(owner)` → `finishOpeningTriple(owner,kind)`(`#threePpeokTitle` = `reason+' 승리!'`, v3.0.08/09의 ×2/×4 버튼·`chooseTimed`·`phase()` 유지). 뻑·따닥 공용 `resolveOpeningBonus(owner,turnIndex,kind,voiceOverride)` 도입 — 뻑의 `ppeokChain`·11월 오동 `ppeok-ddong` 음성·`autoRechargeBroke`·`animateCoinsTransfer` 유지.
+  - 일반 `showTurn`: `if(!final&&(combo==='ttadak'||combo==='auto-ttadak')) await resolveOpeningBonus(owner,game.turns[owner],'ttadak')`. 히든 공개 `reveal`: `pending.combo==='ttadak'` → 같은 호출. 히든 세 번째 차례 조기 종료: `isOpeningTriple(owner,game.pending.turnIndex,game.pending.combo)`(뻑·따닥 공용).
+  - `settlementQuote`의 `fixedWin=isOpeningTripleWin(forcedReason)`, `finish()` 제목 `상대/쓰리따닥 승리`(+`v308DeferName ×mult`), 정산 코인 행은 `['ppeok','ttadak']` 루프(`openingNet`), `during=beforeBalance-startBalance-openingNet-cardNet-midPlayerRecharge`.
+  - v3 전용 보정: `v301ShortFxLabel('ttadak')`이 `쓰리따닥!/연속 2따닥!/첫 따닥!/따닥!` 표시, `playEffect`에 `v3010SilentBonus`(첫 수 연따닥 보상 팝업은 `voiceEnabled=false,soundEnabled=false`로 불려 캐릭터 반응·`fxImpact` 콤보 VFX를 겹치지 않게 생략 — 일반 따닥 경로가 피 보상·소리를 이미 처리).
+- **검증**: `node --check` 인라인 스크립트 2개 OK. Playwright(`work/v3010/verify_v3010.js`, 1280×720·844×390·1920×1080·740×360 각 1라운드 자동 대국) 콘솔/page 에러 0·요청 실패 0·오버플로 0·겹침 0. `probe_tadak.js`·`probe_tadak2.js`·`probe_tadak3.js`·`probe_tadak4.js`·`probe_ppeok.js`: ① 플레이어 첫따닥 +1,000 → 연속 2따닥 +5,000 → 쓰리따닥 +10,000, 다이얼로그 `쓰리따닥 승리!`·7점·`그만하기 +7,000 코인`, 결과 정산 행 3개 ② CPU `상대 쓰리따닥 승리 · 묻고 더블 ×2`·−16,000 ③ 연속 끊김 false·뻑과 독립 ④ 실제 `showTurn` 일반 따닥·`hideMove+reveal` 히든 따닥·`takeTurn` 히든 쓰리따닥 즉시 승리 ⑤ 뻑 3연속 `쓰리뻑 승리!` 회귀 정상. 스샷 `work/v3010/shots/`·`shot_tadak_triple_dialog.png`.
+- **《바투》 자산**: `assets/v0.2.0/batoo/` 15개(1.28MB)와 `batooSfx/batooFog/batooSweep/batooBurst`·`bgm_rvs.mp3` BGM은 v3.0.10에서도 그대로. v0.4.0 ClosedTest의 절차적 대체(`SIG_*`·`sigSfx`·`bgmPulse`)는 별도 버전 과제.
+
+
 ## v3.0.09 (2026-12-25) — 백로그 16종 + 승패 후 묻고 더블(×2)/따따블(×4) 체인
 
 - 버전: `<title>히든맞고 v3.0.09</title>` / `.version` `v3.0.09 · 체험판` / eyebrow `HIDDEN MATGO v3.0.09 · CHARACTER SELECT`. 패치 원본 = `work/v3009/index_v308.html`(fdc5b69) + `work/v3009/v309.css` + `work/v3009/v309_helpers.js` → `work/v3009/patch_v309.py`로 재적용. 폰트 `assets/v3.0.09/fonts/Jua-Regular.woff2`(Google Fonts Jua, 로컬 @font-face).
