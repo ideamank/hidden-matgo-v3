@@ -1,3 +1,29 @@
+## v4.0.4 (2026-12-31) — 올인 10억 즉시 충전(마이너스 잔고 10억 리셋) + 로드·시작 버튼·세이브 가져오기 즉시 충전 + 선공 보너스패 후 #phase 복원
+
+- 버전: `<title>히든맞고 v4.0.4</title>` / `.version` `v4.0.4 · 체험판` / eyebrow `HIDDEN MATGO v4.0.4 · CHARACTER SELECT` / `SAVE_VERSION '4.0.4'`.
+- 브랜치: `v4.0.4`(worktree `/workspace/work/hm-v404`, 기준 `d5ef7ea` = v4.0.3) → `main` fast-forward 머지·푸시 → GitHub Pages 배포.
+- **수정 파일**: `index.html`만(40 insertions / 9 deletions). 패치 스크립트 없이 worktree 직접 편집. 인라인 스크립트 1개 `node --check` OK(`work/hm-v404/inline_check.js`).
+- **① 마이너스 잔고 리셋**(`autoRechargeAllIn`, ~6700행):
+  - `allInRechargeValue(balance)`: `!Number.isFinite(b)||b<=0` → `ALLIN_RECHARGE_COINS`(1,000,000,000) **리셋**, `0<b<minimum` → `Math.max(b+ALLIN_RECHARGE_COINS, ALLIN_RECHARGE_COINS)`.
+  - `autoRechargeAllIn(where,nextStake)`: 내 잔고·AI 잔고 모두 `allInRechargeValue` 적용. `out`/`allInRechargeLog`에 `resetMe,resetCpu,beforeMe,beforeCpu` 기록. 내·AI 동시 충전 토스트 문구 `{cpuName()}도 10억 코인 자동 충전!`.
+  - `allInNeedsRecharge(balance, stake, point)` 조건(≤0/비유한 또는 `< max(roomMinimum[stake], point)`)은 v4.0.3 그대로 — 정상 잔고는 무변경.
+- **② 페이지 최초 로드 즉시 충전**: 인라인 스크립트 맨 끝 `initAutoRechargeAllInV404()` → `autoRechargeAllIn('init')` → 충전 시 `showAllInToast`. (`ALLIN_RECHARGE_COINS` 등 const TDZ 때문에 `wallet()` 직후가 아니라 스크립트 끝에서 호출.)
+- **③ `한 판 시작` 클릭 즉시**: `startMatch()`의 가드 직후·`openCharSelect('match')` 전에 `autoRechargeAllIn('start-button')` + 토스트.
+- **④ 세이브 가져오기 직후**: `applySaveBackupText()`의 `saveProfile(); wallet();` 뒤 `autoRechargeAllIn('backup-import')` + 토스트. (가져오기 검증 `backupRead`는 음수 코인을 거부하므로 실제 경로는 `0 코인` 세이브 → 10억 리셋.)
+- **⑤ `begin()` 끝 `#phase` 복원**: `game.busy=false; render();` 뒤 `if(game&&!game.ended) el('phase').textContent = openingPlayer===1 ? '내 차례 · 첫 턴에는 히든을 쓸 수 없어요' : '내 차례';` — 선공+시작 보너스패 지급(`bonusEffect`)이 남긴 `나 · 추가 히든패 지급 · 1피` 제거. (game에 `turn` 필드는 없고 `begin()` 종료 시점은 항상 내가 낼 차례.)
+- **훅**: `globalThis.__hiddenMatgoV404 = {...__hiddenMatgoV403, allInRechargeValue, initAutoRechargeAllIn}` (V403 훅 유지).
+- **검증(`work/v404/verify_v404.js` → `verify_v404_all.json`, 로그 `verify_all.log`)**: 1280×720·740×360 모두 errors 0·failed 0·batoo 0.
+  - 시드 프로필: `hiddenMatgoProfile`(+`startingCoinsV84:true` 등)·`hiddenMatgoCoins`를 `addInitScript`로 심고 로드 직후(클릭 0회) 측정.
+  - ① `balance=0` → wallet `1,000,000,000`, `hiddenMatgoCoins='1000000000'`, 저장 balance 1e9, 토스트 visible·문구 `올인! 10억 코인 자동 충전 완료! (다시 달려볼까요?)`, log `[init, resetMe:true, beforeMe:0]` / 새로고침 → wallet 1e9·토스트 숨김·log 0.
+  - ② `balance=-3,500,000,000` → `1,000,000,000`, 저장 확인, log `[init, resetMe:true, beforeMe:-3500000000]`.
+  - ③ `cpuBalance=-2,000,000,000` → `1,000,000,000`(저장 포함, 기존 `saveProfile` cpuBalance<=0 폴백이 먼저 10억으로 정규화). 단위: `autoRechargeAllIn` 내·AI `-70억/-20억` → 둘 다 1e9(`resetMe/resetCpu:true`), `500/5,000만`(10만방 min 1억) → `1,000,000,500/1,050,000,000`(`reset:false`); `allInRechargeValue(-20억/-400억/0/NaN/null)=1e9`.
+  - ④ `balance=15,000,000,000` → 무변경·log 0·토스트 숨김.
+  - ⑤ 잔고 `-1,000,000,000` 세팅 후 `#start` 클릭 → `charSelect` 열림과 동시에 balance 1e9·토스트·log `start-button`.
+  - ⑥ `begin(0,1000)`(Math.random 0.05 고정으로 보너스패 2장 `joker·hidden-bonus` 지급) → busy false, openingPlayer 0, `#phase` `내 차례`, 손패 10장.
+  - ⑦ 이어서 `profile.balance=-4,000,000,000`으로 두고 `finish(1,20)` → balance 1e9·저장 `'1000000000'`·`#resultRecharge` `🔋 올인! …`·토스트·코인 내역 `올인! 10억 코인 자동 충전`·log `finish resetMe:true beforeMe:-4000000000`.
+  - ⑧ `applySaveBackupText`(0 코인) → 1e9·토스트·log `backup-import`; 150억 가져오기 → 무변경·log +0.
+- 보존: v4.0.3 기능 코드 무변경(캐릭터 자동 목소리, 선공 8장·더미 5겹, 손패 자리 자동 치기 `#hand > #autoPlay`, 묻고 더블/따따블 승리 시에만, `batoo` 0, 심의 문구). `hiddenMatgoProfile`·`hiddenMatgoCoins` 키/구조 동일.
+
 ## v4.0.3 (2026-12-30) — 캐릭터 클릭 자동 목소리 + 선공 8장 퍼뜨리기·더미 확대 + 손패 빈 자리 카드형 자동 치기 + 결과창 승리 시에만 묻고 더블/따따블 + 올인 10억 자동 충전
 
 - 버전: `<title>히든맞고 v4.0.3</title>` / `.version` `v4.0.3 · 체험판` / eyebrow `HIDDEN MATGO v4.0.3 · CHARACTER SELECT` / `SAVE_VERSION '4.0.3'`.
