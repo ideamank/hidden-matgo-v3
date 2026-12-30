@@ -1,3 +1,19 @@
+# 히든 맞고 v4.0.1 — 100억+ 세이브 복구(데이터 백업 / 불러오기) + '더미 19장' 한 줄 정리
+
+- **v4.0.1 요약 (v4.0.0 `07e6461` 위에 추가)**
+  - **설정 창 안 '데이터 백업 / 불러오기' 섹션**: 옛 ChatGPT 데모(`hidden-matgo-demo.ideamank777.chatgpt.site`, 같은 `hiddenMatgoProfile`·`hiddenMatgoCoins` 키)에 100억+ 코인·전적·연승·레벨을 모아 둔 세이브를 새 주소에서 그대로 복구.
+    - `[내 데이터 복사]`: 현재 `hiddenMatgoProfile` + `hiddenMatgoCoins`를 한 줄 JSON(`{app,version,savedAt,hiddenMatgoProfile,hiddenMatgoCoins}`)으로 클립보드 복사(실패 시 입력칸에 채워 전체 선택 + 안내).
+    - `[다른 주소에서 가져오기]`: 입력칸 펼침·포커스 → 붙여넣기 → `[적용하기]`.
+    - **안전 검증**: 빈칸·깨진 JSON·배열·코인 없음·음수·NaN이면 기존 기록 무변경 + 빨간 안내. 코인은 `0 ~ 999,999,999,999,999` 클램프, 전적·연승·레벨·XP는 정수 클램프, 알 수 없는 키는 무시.
+    - **유연한 형식 수용**: `{hiddenMatgoProfile, hiddenMatgoCoins}` 봉투(프로필이 객체든 문자열이든), 프로필 JSON 원문, 순수 숫자(코인만·콤마 허용), 이중 이스케이프 문자열, `winStreak`/`xp` 별칭.
+    - 적용 시 직전 세이브 1개를 `localStorage.hiddenMatgoProfileBackup`에 자동 보관 → `profile`·UI(`wallet()`) 즉시 갱신 + `복구 완료! ○○ 코인 · ○승 ○패` 메시지 → 새로고침 후에도 유지(`streakRulesV116`·`startingCoinsV43/55/84` 보정으로 첫 실행 마이그레이션에 연승·코인이 덮이지 않음).
+  - **더미 라벨 한 줄**: `#drawPile #deckCount{white-space:nowrap}` → `더미 19장` (v4.0.0의 `더미 19 / 장` 1글자 줄바꿈 제거, 4해상도 Range 줄 수 1·카드 겹침 0).
+  - **설정 창 컴팩트 CSS(v4.0.1)**: `521px ≤ 높이 ≤ 820px`(1280×720)에서 속도 3종·안내·백업 섹션을 압축하고, 폰 가로(≤520px)에서는 제목·버튼·입력칸·메시지를 더 작게 → 4해상도 모두 설정 창 스크롤 0(펼침·복구 메시지 표시 상태 포함).
+  - **버전**: `<title>히든맞고 v4.0.1</title>` · `.version` `v4.0.1 · 체험판` · 캐릭터 선택 eyebrow `HIDDEN MATGO v4.0.1 · CHARACTER SELECT`.
+  - **검증**: Playwright 4해상도(1280×720·1920×1080·844×390·740×360) — 105억(`10,500,000,000`) + `485승 334패` 가상 `hiddenMatgoProfile`(문자열 이중 이스케이프 봉투) 적용 → UI·`localStorage` 즉시 반영 + 새로고침 유지 · 빈칸/깨진 JSON 무손상 · 직전 백업 자동 보관 · 잘못된 형식 9종 · `더미 ○장` 한 줄 · 콘솔/page error 0 · failed 0 · `batoo` 0.
+  - 옛 사이트 콘솔 한 줄(가장 짧음): `copy(localStorage.hiddenMatgoProfile)` — 두 키 모두 담으려면 `copy(JSON.stringify({hiddenMatgoProfile:localStorage.hiddenMatgoProfile,hiddenMatgoCoins:localStorage.hiddenMatgoCoins}))`.
+- 테스트 주소: https://ideamank.github.io/hidden-matgo-v3/
+
 # 히든 맞고 v4.0.0 — 딥그린 클래식 3열 UI 전면 교체 + 최신 기능 풀 이식
 
 - **v4.0.0 요약 (딥그린 클래식 `v0.1.133` 3열 UI로 전면 교체)**

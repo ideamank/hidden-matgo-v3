@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>히든맞고 v4.0.0</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>히든맞고 v4.0.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091410;color:#f7ecd1;font:16px system-ui,sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.55}button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 main{max-width:1000px;margin:auto;padding:24px 18px}header,section,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:3px 0;font:700 clamp(32px,6vw,56px) Georgia,serif;letter-spacing:-.065em}small,.sub{color:#b9c4ac}.version{color:#dbb86d;letter-spacing:.16em}button.control{border:1px solid #82704a;background:#26372b;border-radius:10px;padding:9px 13px}.gold{background:#d9ae63!important;color:#211709!important;font-weight:bold}.table{position:relative;isolation:isolate;overflow:hidden;border:1px solid #a58449;border-radius:20px;margin-top:18px;padding:18px;background:radial-gradient(ellipse at 50% 50%,#265742,#132c22 76%);box-shadow:inset 0 0 0 6px #10251c,0 12px 32px #0006}.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-content:center;min-height:102px;padding:8px 0}.board{min-height:190px;border-block:1px solid #e9d69039;margin:12px 0;background:repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 7px);border-radius:10px}.card{width:clamp(46px,7.1vw,64px);height:calc(clamp(46px,7.1vw,64px)*1.42);padding:3px;position:relative;display:grid;place-items:center;border:2px solid #ab412e;border-radius:6px;background:#faebcc;color:#37291a;box-shadow:0 3px 4px #0008}.card:not(:disabled):hover{translate:0 -4px;border-color:#ffe08c}.card:disabled{opacity:1}.card i{font:normal clamp(20px,4vw,34px) Georgia,serif;color:var(--ink,#1d5f49);text-shadow:1px 1px #b9a879}.card small{position:absolute;top:3px;left:4px;color:#6b412d;font-size:10px}.card span{position:absolute;bottom:4px;font-size:9px;color:#604424}.back{background:repeating-linear-gradient(45deg,#202e29 0 6px,#354737 6px 8px);border-color:#be984e;color:#ffe6ac}.back i{color:#f7d797}.sealed{border-color:#f5d782;box-shadow:0 0 19px #edab5b99}.mode{outline:2px solid #f4d482}.actions{justify-content:center;flex-wrap:wrap;margin-top:8px}.status{text-align:center;min-height:48px;margin:10px 0 0;color:#f7e5b4}.rules{margin-top:16px;font-size:13px;line-height:1.6}.scores strong{color:#f5d793}.overlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:4;overflow:hidden}.overlay>.card{position:absolute;top:calc(50% + 36px);z-index:2}.overlay[hidden]{display:none}.fx-title{text-align:center;z-index:1;font-weight:900;font-size:clamp(22px,5vw,38px);color:#fff2c3;text-shadow:0 2px 15px #000,0 0 20px var(--glow);background:#101b14de;border:1px solid var(--glow);padding:8px 22px;border-radius:40px;animation:pop .65s both}.overlay::before{content:"";position:absolute;width:min(58vw,290px);aspect-ratio:1;border:3px solid var(--glow);border-radius:50%;box-shadow:0 0 45px var(--glow),inset 0 0 30px var(--glow);animation:ring .7s both}.hiddenFx{--glow:#b99af8}.scanFx{--glow:#7effc9}.missFx{--glow:#8baebd}.revealFx{--glow:#ffbd61}.revealFx::before{animation:burst .75s both;background:repeating-conic-gradient(transparent 0 15deg,#ffdf7f 16deg,transparent 20deg 30deg)}@keyframes pop{0%{opacity:0;transform:scale(.8)}20%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}@keyframes ring{from{opacity:0;transform:scale(1.4)}30%{opacity:1}to{opacity:0;transform:scale(.38)}}@keyframes burst{from{opacity:1;transform:scale(.15) rotate(-15deg)}to{opacity:0;transform:scale(2) rotate(18deg)}}.shown{animation:none}@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.12s!important}}@media(max-width:540px){main{padding:12px}.table{padding:12px}.row{gap:5px}.board{min-height:145px}.line{font-size:13px}.actions{gap:6px}.rules{margin-top:9px}}
@@ -1592,11 +1592,65 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
   .char-buttons button{min-height:30px;padding:3px 10px;font-size:12px;border-radius:9px}
   .char-head .eyebrow{font-size:8px}
 }
-</style></head><body><div id="gameViewport">
+</style>
+<style id="v401-backup-style">
+/* ===== v4.0.1: 세이브 백업 / 다른 주소에서 가져오기 + 더미 라벨 한 줄 ===== */
+#drawPile #deckCount{white-space:nowrap}
+.backup-box{display:block;margin:12px 0 0;padding:10px 12px;border:1px solid #a78a54;border-radius:10px;background:#10281e;color:#f3e7c8}
+.backup-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.backup-head h3{margin:0;font-size:16px;font-weight:900;color:#ffe08c;line-height:1.25}
+.backup-note{font-size:11px;color:#b9d0bf;white-space:nowrap}
+.backup-hint{margin:0 0 8px;font-size:12px;line-height:1.45;color:#d3e4d8}
+.backup-controls{display:flex;gap:8px;flex-wrap:wrap}
+.backup-box button.control{color:#fff3d0;font-size:13px;font-weight:800;border:1px solid #c7a45e;border-radius:9px;padding:7px 12px;background:#1c3a2d;box-shadow:none;min-height:36px;line-height:1.2}
+.backup-box button.control:active{filter:brightness(1.15)}
+.backup-box button.control.gold{border-color:#f4d188}
+.backup-import{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px;align-items:stretch}
+.backup-import[hidden]{display:none}
+.backup-input{width:100%;min-width:0;min-height:36px;max-height:96px;resize:vertical;border:1px solid #c7a45e;border-radius:9px;background:#0b1f17;color:#fff3d0;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:6px 8px}
+.backup-input::placeholder{color:#8fa697}
+.backup-input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.backup-import button.control{min-height:36px}
+.backup-msg{margin:6px 0 0;font-size:12px;line-height:1.4;font-weight:800;color:#ffe08c}
+.backup-msg.err{color:#ffb4a3}
+.backup-msg:empty{display:none}
+/* 1280×720 등 중간 높이: 백업 섹션이 들어와도 설정 창 스크롤 0 */
+@media (min-height:521px) and (max-height:820px){
+  #settingsDialog{padding:14px 22px}
+  #settingsDialog #settingsTitle{font-size:27px;margin:0 0 6px}
+  .speed-options{gap:6px;margin:4px 0 8px}
+  .speed-options legend{font-size:17px;margin-bottom:4px}
+  .speed-options label{padding:8px 12px;gap:2px 10px}
+  .speed-options strong{font-size:19px}
+  .speed-options small{font-size:14px}
+  #settingsDialog p.sub{margin:4px 0;font-size:13px}
+  .backup-box{margin-top:6px;padding:8px 10px}
+  .backup-hint{margin-bottom:6px;font-size:11.5px}
+  #settingsDialog .legal-box{margin-top:6px;padding:7px 10px;font-size:11px;line-height:1.4}
+  #settingsDialog .legal-links a.control{font-size:11px;padding:5px 9px}
+  #settingsDialog form{margin-top:6px}
+  #settingsDialog form button{min-height:38px;padding:6px 22px;font-size:17px}
+}
+/* 폰 가로(짧은 화면): 백업 섹션 컴팩트 */
+@media (max-height:520px){
+  #settingsDialog .backup-box{margin:3px 0 0!important;padding:3px 7px 5px!important;border-radius:8px!important}
+  #settingsDialog .backup-head{margin-bottom:1px;justify-content:flex-start}
+  #settingsDialog .backup-head h3{font-size:10.5px}
+  #settingsDialog .backup-note{display:none}
+  #settingsDialog .backup-hint{display:none}
+  #settingsDialog .backup-controls{gap:4px}
+  #settingsDialog .backup-box button.control{min-height:22px!important;padding:1px 8px!important;font-size:10px!important;border-radius:6px!important;line-height:1.15}
+  #settingsDialog .backup-import{margin-top:3px;gap:4px}
+  #settingsDialog .backup-input{min-height:24px;height:24px;max-height:48px;font-size:10px;padding:2px 6px;border-radius:6px}
+  #settingsDialog .backup-import button.control{min-height:24px!important;padding:1px 10px!important}
+  #settingsDialog .backup-msg{margin-top:3px;font-size:10px;line-height:1.45}
+}
+</style>
+</head><body><div id="gameViewport">
 
 <div id="gameStage"><main>
 <div class="table">
-<div class="top-rail"><header id="gameInfo"><div><span class="version">v4.0.0 · 체험판</span><h1>히든맞고</h1></div></header><div id="cpuProfile" class="player-profile" aria-label="상대 계정"><span class="avatar char-avatar" role="img" id="cpuAvatar" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-01-nari.webp"></span><strong id="cpuName" class="char-name">나리</strong><span id="cpuBank" class="bank"><span class="bank-label">보유 코인</span><strong></strong></span><div class="level-progress"><div class="level-line"><span id="cpuLevel" class="level-number">Lv. 1</span><span id="cpuLevelPoints" class="level-points">0 / 1,000</span></div><progress id="cpuLevelMeter" class="level-meter" value="0" max="1000" aria-label="컴퓨터 레벨 승점"></progress></div><div class="records"><span id="cpuRecord" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span><span id="cpuVersus" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span></div><div class="char-bubble" id="cpuBubble" hidden></div></div></div>
+<div class="top-rail"><header id="gameInfo"><div><span class="version">v4.0.1 · 체험판</span><h1>히든맞고</h1></div></header><div id="cpuProfile" class="player-profile" aria-label="상대 계정"><span class="avatar char-avatar" role="img" id="cpuAvatar" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-01-nari.webp"></span><strong id="cpuName" class="char-name">나리</strong><span id="cpuBank" class="bank"><span class="bank-label">보유 코인</span><strong></strong></span><div class="level-progress"><div class="level-line"><span id="cpuLevel" class="level-number">Lv. 1</span><span id="cpuLevelPoints" class="level-points">0 / 1,000</span></div><progress id="cpuLevelMeter" class="level-meter" value="0" max="1000" aria-label="컴퓨터 레벨 승점"></progress></div><div class="records"><span id="cpuRecord" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span><span id="cpuVersus" class="record-row"><span class="record-label"></span><span class="record-wins"></span><span class="record-losses"></span></span></div><div class="char-bubble" id="cpuBubble" hidden></div></div></div>
 <div id="missionRail"><div id="seriesBox" hidden><div class="series-top"><strong id="seriesStatus"></strong><span id="seriesDoubleCount" hidden></span></div><span id="seriesStake"></span></div><div id="missionBox" class="mission-box" hidden><strong id="missionTitle"></strong><span id="missionKind"></span><small id="missionReward"></small><div id="missionProgress" class="mission-progress"></div><div id="missionCards" class="mission-cards"></div></div></div>
 <div id="cpuLine" class="line scores"><div class="score-stack"><strong id="cpuScore"></strong><span id="cpuPpeokCount" class="ppeok-count" title="이번 판 누적 뻑 횟수. 쓰리뻑은 첫 세 차례 연속일 때만 적용." hidden></span></div></div>
 <div id="cpuEat" class="capture" aria-label="컴퓨터가 먹은 패"></div>
@@ -1628,7 +1682,7 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 <div id="charSelect" class="char-select" hidden role="dialog" aria-modal="true" aria-labelledby="charTitle">
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v4.0.0 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v4.0.1 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -1690,7 +1744,7 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 <dialog id="cupMoveDialog" aria-labelledby="cupMoveTitle"><h2 id="cupMoveTitle">9월 열끗을 쌍피로 옮길까요?</h2><p id="cupMoveScore"></p><div id="cupMoveCard" class="row"></div><form method="dialog"><button class="control gold" value="double">쌍피로 옮기기</button><button class="control" value="animal">열끗 유지</button></form></dialog>
 <dialog id="septemberDialog" aria-labelledby="septemberTitle"><h2 id="septemberTitle">9월 열끗 사용 선택</h2><p id="septemberScore"></p><div id="septemberCard" class="row"></div><form method="dialog"><button class="control gold" value="animal">열끗으로 쓰기</button><button class="control" value="double">쌍피로 쓰기</button></form></dialog>
 <dialog id="shakeDialog" aria-labelledby="shakeTitle"><h2 id="shakeTitle">흔들기</h2><p id="shakeInfo"></p><div id="shakeCards" class="row"></div><form method="dialog"><button class="control gold" value="shake">흔들기</button><button class="control" value="pass">그냥 버리기</button></form></dialog>
-<dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle">설정</h2><fieldset class="speed-options"><legend>게임 속도</legend><label><input type="radio" name="gameSpeed" value="normal"> <strong>보통</strong><small>기본 진행</small></label><label><input type="radio" name="gameSpeed" value="fast"> <strong>빠르게</strong><small>일반 대기 약 30% 단축</small></label><label><input type="radio" name="gameSpeed" value="rapid"> <strong>초고속</strong><small>일반 대기 약 55% 단축</small></label></fieldset><p class="sub">음성 안내 중에도 진행되며 특수패 선택 시간은 그대로입니다.</p><div class="legal-box" role="note"><strong>무료 소셜 게임 안내</strong>본 게임은 실제 현금 환전이 불가능한 무료 소셜 게임입니다. 게임 내 재화는 금전적 가치가 없습니다.<div class="legal-links"><a class="control" href="./licenses.html">저작권·오픈소스 라이선스</a><a class="control" href="./privacy.html">개인정보 처리방침</a></div></div><form method="dialog"><button class="control gold">닫기</button></form></dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle">설정</h2><fieldset class="speed-options"><legend>게임 속도</legend><label><input type="radio" name="gameSpeed" value="normal"> <strong>보통</strong><small>기본 진행</small></label><label><input type="radio" name="gameSpeed" value="fast"> <strong>빠르게</strong><small>일반 대기 약 30% 단축</small></label><label><input type="radio" name="gameSpeed" value="rapid"> <strong>초고속</strong><small>일반 대기 약 55% 단축</small></label></fieldset><p class="sub">음성 안내 중에도 진행되며 특수패 선택 시간은 그대로입니다.</p><section class="backup-box" id="backupBox" aria-labelledby="backupTitle"><div class="backup-head"><h3 id="backupTitle">데이터 백업 / 불러오기</h3><span class="backup-note">이 브라우저에만 저장</span></div><p class="backup-hint">옛 주소(chatgpt.site)에서 내 데이터를 한 줄 복사해 붙여넣으면 코인·전적·연승·레벨을 그대로 되살립니다.</p><div class="backup-controls"><button class="control" id="backupCopy" type="button">내 데이터 복사</button><button class="control" id="backupImportToggle" type="button" aria-expanded="false" aria-controls="backupImportRow">다른 주소에서 가져오기</button></div><div class="backup-import" id="backupImportRow" hidden><textarea id="backupInput" class="backup-input" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="복사한 한 줄 데이터를 여기에 붙여넣기 (Ctrl+V)" aria-label="가져올 세이브 데이터 한 줄"></textarea><button class="control gold" id="backupApply" type="button">적용하기</button></div><p class="backup-msg" id="backupMsg" role="status" aria-live="polite"></p></section><div class="legal-box" role="note"><strong>무료 소셜 게임 안내</strong>본 게임은 실제 현금 환전이 불가능한 무료 소셜 게임입니다. 게임 내 재화는 금전적 가치가 없습니다.<div class="legal-links"><a class="control" href="./licenses.html">저작권·오픈소스 라이선스</a><a class="control" href="./privacy.html">개인정보 처리방침</a></div></div><form method="dialog"><button class="control gold">닫기</button></form></dialog>
 <dialog id="accountDialog" aria-labelledby="accountTitle"><h2 id="accountTitle">체험판 닉네임</h2><form method="dialog"><input id="nickname" maxlength="20" aria-label="닉네임"><button class="control gold" value="save">저장</button><button class="control" value="cancel">취소</button></form></dialog>
 <dialog id="matchSetup" aria-labelledby="matchSetupTitle"><h2 id="matchSetupTitle">대국 설정</h2><form method="dialog"><fieldset class="ai-choice"><legend>AI 상대 선택</legend><label><input type="radio" name="aiChoice" value="rabbit"><span class="ai-emoji">🐰</span><span><strong>토끼</strong><small>1단계 · 기본 고</small></span></label><label><input type="radio" name="aiChoice" value="panda"><span class="ai-emoji">🐼</span><span><strong>판다</strong><small>2단계 · 고 / 낮은 점수 더블</small></span></label><label><input type="radio" name="aiChoice" value="fox" checked><span class="ai-emoji">🦊</span><span><strong>여우</strong><small>3단계 · 전략적 고 / 더블</small></span></label><label><input type="radio" name="aiChoice" value="tiger"><span class="ai-emoji">🐯</span><span><strong>호랑이</strong><small>4단계 · 공격적 고 / 더블</small></span></label><label><input type="radio" name="aiChoice" value="lion"><span class="ai-emoji">🦁</span><span><strong>사자</strong><small>5단계 · 적극적 고 / 더블</small></span></label></fieldset><fieldset class="match-choices rooms"><legend>1점당 판돈</legend><p id="roomBalance" aria-live="polite"></p><div class="match-options"><label><input type="radio" name="stakeChoice" value="1000" checked><strong>1천방</strong><small>제한 없음</small></label><label><input type="radio" name="stakeChoice" value="5000"><strong>5천방</strong><small>100만↑</small></label><label><input type="radio" name="stakeChoice" value="10000"><strong>1만방</strong><small>1,000만↑</small></label><label><input type="radio" name="stakeChoice" value="50000"><strong>5만방</strong><small>5,000만↑</small></label><label><input type="radio" name="stakeChoice" value="100000"><strong>10만방</strong><small>1억↑</small></label></div></fieldset><fieldset class="match-choices"><legend>연속 대국</legend><div class="match-options"><label><input type="radio" name="seriesChoice" value="1" checked><strong>단판</strong></label><label><input type="radio" name="seriesChoice" value="3"><strong>3판</strong></label><label><input type="radio" name="seriesChoice" value="5"><strong>5판</strong></label><label><input type="radio" name="seriesChoice" value="10"><strong>10판</strong></label><label><input type="radio" name="seriesChoice" value="continuous"><strong>계속</strong></label></div></fieldset><p class="cash-mini-line">무료 소셜 게임 · 실제 현금 환전 불가 · 게임 내 재화는 금전적 가치가 없습니다.</p>
 <div><button class="control" id="matchCancel" type="button" value="cancel">취소</button> <button class="control gold" id="matchStart" type="button" value="start">대국 시작</button></div></form></dialog>
@@ -6011,7 +6065,180 @@ settingsDialog.addEventListener('change',event=>{
     saveProfile();
   }
 });
-let fitFrame=0;
+/* ---------- v4.0.1: 데이터 백업 / 다른 주소에서 가져오기 (hiddenMatgoProfile + hiddenMatgoCoins) ---------- */
+const SAVE_APP_TAG='hidden-matgo';
+const SAVE_VERSION='4.0.1';
+const SAVE_MAX_COINS=999999999999999;
+const SAVE_MAX_COUNT=9999999;
+function backupSay(text,isError){
+  const box=el('backupMsg');
+  if(!box)return;
+  box.textContent=text||'';
+  box.classList.toggle('err',!!isError);
+}
+function backupIsObject(value){
+  return !!value&&typeof value==='object'&&!Array.isArray(value);
+}
+function backupParseLoose(raw){
+  let text=String(raw??'').replace(/^\uFEFF/,'').trim();
+  if(!text)return undefined;
+  if(/^-?[\d,\s]+$/.test(text)&&text.includes(',')){
+    const commaNumber=Number(text.replace(/[,\s]/g,''));
+    if(Number.isFinite(commaNumber))return commaNumber;
+  }
+  for(let depth=0;depth<4&&typeof text==='string';depth++){
+    const trimmed=text.trim();
+    if(!trimmed)return undefined;
+    let parsed;
+    try{parsed=JSON.parse(trimmed);}catch{return undefined;}
+    if(typeof parsed!=='string')return parsed;
+    text=parsed;
+  }
+  return undefined;
+}
+function backupDeepObject(value){
+  for(let depth=0;depth<4&&typeof value==='string';depth++){
+    try{value=JSON.parse(value.trim());}catch{return null;}
+  }
+  return backupIsObject(value)?value:null;
+}
+function backupInt(value,min,max,fallback){
+  const n=typeof value==='string'?Number(value.replace(/,/g,'').trim()):Number(value);
+  if(!Number.isFinite(n))return fallback;
+  return Math.min(max,Math.max(min,Math.floor(n)));
+}
+function backupRead(raw){
+  const keepNote=' (기존 기록은 그대로입니다)';
+  const parsed=backupParseLoose(raw);
+  if(parsed===undefined)throw new Error('데이터를 읽지 못했어요. 복사한 내용을 한 줄 그대로 다시 붙여넣어 주세요.'+keepNote);
+  let source=null;
+  let coinsRaw;
+  if(typeof parsed==='number'){
+    coinsRaw=parsed;
+  }else{
+    const obj=backupIsObject(parsed)?parsed:null;
+    if(!obj)throw new Error('복구할 세이브 데이터가 아니에요. 복사한 내용을 그대로 다시 붙여넣어 주세요.'+keepNote);
+    if('hiddenMatgoProfile' in obj||'hiddenMatgoCoins' in obj||'profile' in obj||'coins' in obj){
+      source=backupDeepObject(obj.hiddenMatgoProfile??obj.profile??null);
+      coinsRaw=obj.hiddenMatgoCoins??obj.coins;
+    }else if(['balance','wins','losses','draws','streak','winStreak','level','levelPoints','xp'].some(key=>key in obj)){
+      source=obj;
+    }else{
+      throw new Error('복구할 세이브 데이터를 찾지 못했어요. 복사한 내용을 그대로 다시 붙여넣어 주세요.'+keepNote);
+    }
+  }
+  const hasCoins=coinsRaw!==undefined&&coinsRaw!==null&&String(coinsRaw).trim()!=='';
+  const coinSource=hasCoins?coinsRaw:(source?source.balance:undefined);
+  const coins=Number(typeof coinSource==='string'?coinSource.replace(/,/g,'').trim():coinSource);
+  if(!Number.isFinite(coins))throw new Error('코인 정보가 없어 적용하지 않았어요.'+keepNote);
+  if(coins<0)throw new Error('코인 숫자가 올바르지 않아 적용하지 않았어요.'+keepNote);
+  const fields={balance:Math.min(SAVE_MAX_COINS,Math.floor(coins))};
+  if(source){
+    if('name' in source){
+      const name=String(source.name??'').trim().slice(0,20);
+      fields.name=(!name||name==='게스트')?'나':name;
+    }
+    if('level' in source)fields.level=backupInt(source.level,1,10000,profile.level);
+    if('levelPoints' in source||'xp' in source)fields.levelPoints=backupInt(source.levelPoints??source.xp,0,pointsNeeded(fields.level??profile.level),0);
+    if('wins' in source)fields.wins=backupInt(source.wins,0,SAVE_MAX_COUNT,profile.wins);
+    if('losses' in source)fields.losses=backupInt(source.losses,0,SAVE_MAX_COUNT,profile.losses);
+    if('draws' in source)fields.draws=backupInt(source.draws,0,SAVE_MAX_COUNT,profile.draws);
+    const streakRaw='streak' in source?source.streak:source.winStreak;
+    if(streakRaw!==undefined)fields.streak=backupInt(streakRaw,0,100000,profile.streak);
+    if('bestStreak' in source)fields.bestStreak=backupInt(source.bestStreak,0,100000,profile.bestStreak);
+    if(source.streakMode==='normal'||source.streakMode==='double')fields.streakMode=source.streakMode;
+    if('bestDoubleStreak' in source)fields.bestDoubleStreak=backupInt(source.bestDoubleStreak,0,100000,profile.bestDoubleStreak);
+    if('legacyStreak' in source)fields.legacyStreak=backupInt(source.legacyStreak,0,100000,0);
+    if('legacyBestStreak' in source)fields.legacyBestStreak=backupInt(source.legacyBestStreak,0,100000,0);
+    if('cpuBalance' in source)fields.cpuBalance=backupInt(source.cpuBalance,1,SAVE_MAX_COINS,profile.cpuBalance);
+    if('cpuLevel' in source)fields.cpuLevel=backupInt(source.cpuLevel,1,10000,profile.cpuLevel);
+    if('cpuLevelPoints' in source)fields.cpuLevelPoints=backupInt(source.cpuLevelPoints,0,pointsNeeded(fields.cpuLevel??profile.cpuLevel),0);
+    if(typeof source.aiCharacter==='string'&&aiCharacters&&aiCharacters[source.aiCharacter])fields.aiCharacter=source.aiCharacter;
+    if(typeof source.gameSpeed==='string'&&speedOptions[source.gameSpeed])fields.gameSpeed=source.gameSpeed;
+    if(typeof source.hiddenScanVoiceMuted==='boolean')fields.hiddenScanVoiceMuted=source.hiddenScanVoiceMuted;
+    if(typeof source.nextDouble==='boolean')fields.nextDouble=source.nextDouble;
+    if('character' in source){
+      const id=source.character;
+      fields.character=(!id||typeof id==='string')&&(!id||CHARS.some(c=>c.id===id))?(id||null):profile.character;
+    }
+    if('rival' in source){
+      const id=source.rival;
+      fields.rival=(!id||typeof id==='string')&&(!id||id==='random'||CHARS.some(c=>c.id===id))?(id||null):profile.rival;
+    }
+  }
+  return fields;
+}
+function buildSaveBackupText(){
+  let storedProfile=null;
+  let storedCoins=null;
+  try{
+    try{storedProfile=JSON.parse(localStorage.getItem('hiddenMatgoProfile')||'null');}catch{storedProfile=null;}
+    storedCoins=localStorage.getItem('hiddenMatgoCoins');
+  }catch{}
+  if(!backupIsObject(storedProfile))storedProfile={...profile};
+  if(storedCoins===null||storedCoins===''||!Number.isFinite(Number(storedCoins)))storedCoins=String(Number(profile.balance)||0);
+  return JSON.stringify({app:SAVE_APP_TAG,version:SAVE_VERSION,savedAt:new Date().toISOString(),hiddenMatgoProfile:storedProfile,hiddenMatgoCoins:String(storedCoins)});
+}
+function applySaveBackupText(raw){
+  const fields=backupRead(raw);
+  let previousProfile=null;
+  let previousCoins=null;
+  try{
+    try{previousProfile=JSON.parse(localStorage.getItem('hiddenMatgoProfile')||'null');}catch{previousProfile=null;}
+    if(!backupIsObject(previousProfile))previousProfile={...profile};
+    previousCoins=localStorage.getItem('hiddenMatgoCoins');
+  }catch{}
+  if(previousCoins===null||previousCoins===''||!Number.isFinite(Number(previousCoins)))previousCoins=String(profile.balance);
+  try{
+    localStorage.setItem('hiddenMatgoProfileBackup',JSON.stringify({app:SAVE_APP_TAG,version:SAVE_VERSION,savedAt:new Date().toISOString(),hiddenMatgoProfile:previousProfile,hiddenMatgoCoins:String(previousCoins)}));
+  }catch{}
+  profile={...profile,...fields};
+  // 옛 주소에서 가져온 세이브가 첫 실행 마이그레이션(연승 초기화·코인 하한 보정)에 덮이지 않게 한다.
+  profile.streakRulesV116=true;
+  profile.startingCoinsV43=true;profile.startingCoinsV55=true;profile.startingCoinsV84=true;
+  if(!profile.name||profile.name==='게스트')profile.name='나';
+  if(!Number.isFinite(profile.cpuBalance)||profile.cpuBalance<=0)profile.cpuBalance=cpuStartingCoins;
+  saveProfile();
+  wallet();
+  try{updateGuideMute();}catch{}
+  const mode=speedOptions[profile.gameSpeed]?profile.gameSpeed:'normal';
+  for(const input of settingsDialog.querySelectorAll('[name=gameSpeed]'))input.checked=input.value===mode;
+  return profile;
+}
+el('backupImportToggle').onclick=()=>{
+  const row=el('backupImportRow');
+  const open=row.hidden;
+  row.hidden=!open;
+  el('backupImportToggle').setAttribute('aria-expanded',String(open));
+  if(open){const input=el('backupInput');try{input.focus();input.select();}catch{}}
+};
+el('backupCopy').onclick=()=>{
+  const text=buildSaveBackupText();
+  const summary=profile.balance.toLocaleString('ko-KR')+' 코인 · '+profile.wins+'승 '+profile.losses+'패';
+  const fallback=()=>{
+    const row=el('backupImportRow');
+    row.hidden=false;
+    el('backupImportToggle').setAttribute('aria-expanded','true');
+    const input=el('backupInput');
+    input.value=text;
+    try{input.focus();input.select();}catch{}
+    backupSay('클립보드 복사가 막혀 있어 아래 칸에 담았어요. 선택된 내용을 직접 복사해 두세요. ('+summary+')',false);
+  };
+  if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+    navigator.clipboard.writeText(text).then(()=>{
+      backupSay('현재 데이터를 복사했어요. 다른 주소에서 붙여넣어 보관하세요. ('+summary+')',false);
+    }).catch(fallback);
+  }else fallback();
+};
+el('backupApply').onclick=()=>{
+  try{
+    const updated=applySaveBackupText(el('backupInput').value);
+    backupSay('복구 완료! '+updated.balance.toLocaleString('ko-KR')+' 코인 · '+updated.wins+'승 '+updated.losses+'패',false);
+    el('backupInput').value='';
+  }catch(error){
+    backupSay(error&&error.message?error.message:'데이터를 읽지 못했어요. 복사한 내용을 그대로 다시 붙여넣어 주세요. (기존 기록은 그대로입니다)',true);
+  }
+};let fitFrame=0;
 function fitCards(parent,property,areas,maximum){
   // Bottom-aligned wrapped hands may overflow upwards without increasing scrollHeight.
   // Check actual card geometry as well as scroll extents.
