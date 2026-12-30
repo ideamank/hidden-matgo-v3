@@ -1,3 +1,17 @@
+# 히든 맞고 v4.0.0 — 딥그린 클래식 3열 UI 전면 교체 + 최신 기능 풀 이식
+
+- **v4.0.0 요약 (딥그린 클래식 `v0.1.133` 3열 UI로 전면 교체)**
+  - **베이스 UI**: `Hidden-Matgo-v0.1.133.zip`의 딥그린+골드 3열 클래식 레이아웃(좌측 프로필·전적·버튼 패널 + 중앙 딥그린 보드·더미·손패 + 우측 점수·획득패)을 원형 그대로 사용. 기존 민트 리마스터(`v3.0.11`, `1cc8b9e`)는 `backup/v3.0.11-mint` 브랜치로 보존(롤백 가능).
+  - **10인 글로벌 캐릭터**: 내 캐릭터 → 상대 캐릭터 2단계 선택 모달(딥그린/골드 톤), 10인 얼굴·이름·태그·설명·목소리 듣기(`assets/v0.2.0/chars|voice`), 좌측 프로필 카드에 고해상도 얼굴·이름·역할 표시, 말풍선·아바타 반응(멘트 TTS/샘플 폴백), 하단 `캐릭터` 버튼(또는 아바타 클릭)으로 언제든 변경. 기존 5종 AI 성향(`토끼·판다·여우·호랑이·사자`) 저장값과 호환 — 저장된 캐릭터가 없으면 기존 AI 성향(예: 호랑이)에 배정된 캐릭터가 기본 상대로 나온다.
+  - **선공 결정 = 덮인 패 8장(4+4) + 가운데 더미**: 월 라벨 말풍선, `OO님 先` 방사 섬광, `aria-label="선공을 정하는 카드 8장"`.
+  - **고/스톱 창 2×2 4버튼**: 윗줄 `[1고]`(골드)·`[스톱]`(로즈) / 아랫줄 `[묻고 더블]`(보라·×2)·`[묻고 따따블]`(진한 크림슨 `#dc2626→#991b1b→#7f1d1d`, 흰 글자·×4). ×4 판에서는 따따블 숨김·더블 비활성(`×4 최대 · 더 고하기만`). `defer=4` → `nextStake=min(coinsPerPoint()*4, series.stake*4)` 동일 경로(정산 0코인·연승 유지).
+  - **결과창·쓰리뻑/쓰리따닥 승리창 `🔥 묻고 따따블 (×4)` 직행 버튼**(`#resultQuad`·`#threePpeokQuad`) + ×4 상한 체크. 결과창 `묻고 더블 (×2)`(`#resultDouble`)·쓰리뻑 `#threePpeokDouble`도 함께 이식.
+  - **100% 자체 제작 연출·음원**(`batoo|bgm_rvs` 0건): `SigFx` Canvas 하얀 연기(`sigFog`)·금색 스윕(`sigSweep`)·골드/화이트 H 버스트(`sigBurst`), `A안 UP` 북소리 BGM(`assets/v3.0.11/sfx/bgm_tension_drum.mp3`, `loop=true`, `BGM_VOLUME=.2`), `SFX v2` 6종(`hidden_drop·hidden_use·hidden_find·scan_use·scan_find_success·scan_find_fail`) 전부 연결(상대 스캔 성공/실패 포함). 패 낭독 TTS 제거 가드(`CARD_DETAIL_VOICE_RE`·`announceReveal` 무음) 유지.
+  - **v0.4.0 심의·법적 문구 6건**: 게임 방법 상단 비환전 배너(`p.cash-banner`), 설정 안 `div.legal-box`(저작권·라이선스 / 개인정보 처리방침 링크), 대국 설정 하단 `p.cash-mini-line`, 루트 `licenses.html`(18,137 B) + 게임 방법 footer 링크, `privacy.html` 링크, 화폐 표기는 전부 `코인`(`원` 0건).
+  - **버전**: `<title>히든맞고 v4.0.0</title>` · `.version` `v4.0.0 · 체험판`.
+  - **검증**: Playwright 4해상도(1280×720·1920×1080·844×390·740×360) 전부 콘솔/page error 0 · failed 요청 0 · `batoo` 요청 0 · SFX 6종+BGM 요청 확인 · 고/스톱 4버튼 겹침0/잘림0 · 묻고 따따블 클릭 → `mult=4`·정산 0코인·연승 유지 → ×4 판 따따블 숨김 → 스톱 정산 ×4 · 결과창/쓰리뻑 ×4 직행 → 다음 판 ×4 · licenses/privacy 200. 결과 `work/v400/verify_<해상도>.json`, 스샷 `work/v400/shots/v400_<해상도>_*.png`. 상세는 `AGENTS.md`의 "v4.0.0" 절.
+- 테스트 주소: https://ideamank.github.io/hidden-matgo-v3/
+
 # 히든 맞고 v3.0.11 — 묻고 더블(×2) 옆 묻고 따따블(×4) 버튼
 
 - **v3.0.11 요약**
