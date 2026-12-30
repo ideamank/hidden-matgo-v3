@@ -1153,8 +1153,8 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 @keyframes fx-banner{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}24%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-64%) scale(.96)}}
 
 /* ---------- 오투게임 시그니처: 안개 · 스윕 · 스캔 레이더 ---------- */
-.batoo-layer{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden;border-radius:10px}
-.batoo-layer canvas{width:100%;height:100%;display:block}
+.sig-fx-layer{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden;border-radius:10px}
+.sig-fx-layer canvas{width:100%;height:100%;display:block}
 .gold-sweep{position:absolute;left:0;right:0;height:24%;top:-26%;z-index:10;pointer-events:none;background:linear-gradient(180deg,transparent,#ffe9a855 30%,#fff7d6 50%,#ffd76b88 70%,transparent);mix-blend-mode:screen;filter:blur(1px);animation:gold-sweep .95s ease-in-out both}
 @keyframes gold-sweep{0%{top:-26%;opacity:0}10%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
 .scan-radar{position:absolute;inset:0;pointer-events:none;z-index:8;border-radius:10px;overflow:hidden}
@@ -7007,7 +7007,7 @@ html,body,button,input,select,textarea,dialog,#gameViewport,#gameViewport *,#toa
 <div class="v301-rule lemon"><b>🌈 무지개 히든패</b><span>1~3피 + 상대 피 1장</span></div>
 <div class="v301-rule lav"><b>✨ 스페셜 히든패</b><span>3피 + 상대 패 1장 뺏기</span></div>
 <div class="v301-rule peach"><b>🎴 9월 열끗</b><span>열끗 ↔ 쌍피 무제한 · 총점 증가·7점 이상 자동 안내</span></div>
-<div class="v301-rule pink"><b>💥 히든 보너스</b><span>+피 1장 · 쓰리뻑 = 7점 즉시 승리</span></div>
+<div class="v301-rule pink"><b>💥 히든 보너스</b><span>+피 1장 · 쓰리뻑 = 7점 즉시 승리 · 쓰리따닥 = 7점 승리 확정(그만하기 / 묻고 더블·따따블)<br>⚡ 첫 수 연따닥: 1·2·3차례 연속 시 1·5·10배</span></div>
 </div>
 </div>
 <button id="streakGuideButton" class="streak-guide-trigger" type="button" aria-label="연승 보너스 · 묻고 더블 도전">
@@ -8078,7 +8078,7 @@ function dismissTransientPopups(){
     }
     const results=el('hiddenResults'); if(results){results.hidden=true;results.replaceChildren();}
     const fx=el('fxLayer'); if(fx)fx.replaceChildren();
-    document.querySelectorAll('#gameStage .batoo-layer,#gameStage .scan-radar,#gameStage .gold-sweep,#gameStage .hidden-fog').forEach(node=>node.remove());
+    document.querySelectorAll('#gameStage .sig-fx-layer,#gameStage .scan-radar,#gameStage .gold-sweep,#gameStage .hidden-fog').forEach(node=>node.remove());
   }catch{}
   try{ if(typeof clearParties==='function')clearParties(); }catch{}
 }
@@ -8090,7 +8090,7 @@ function resetTransientUi(){
     const overlay=el('overlay');
     if(overlay){overlay.hidden=true;overlay.className='overlay';overlay.querySelector('.fx-title')?.replaceChildren();}
     const results=el('hiddenResults'); if(results){results.hidden=true;results.replaceChildren();}
-    document.querySelectorAll('#gameStage .reveal-cards,#gameStage .profile-bonus,#gameStage .batoo-layer,#gameStage .scan-radar,#gameStage .gold-sweep,#gameStage .hidden-fog').forEach(node=>node.remove());
+    document.querySelectorAll('#gameStage .reveal-cards,#gameStage .profile-bonus,#gameStage .sig-fx-layer,#gameStage .scan-radar,#gameStage .gold-sweep,#gameStage .hidden-fog').forEach(node=>node.remove());
     for(const node of document.querySelectorAll('#board .revealed-hidden,#board .hidden-ghost'))node.classList.remove('revealed-hidden','hidden-ghost');
   }catch{}
 }
@@ -10842,8 +10842,8 @@ function scan(){
   message('스캔할 바닥패 또는 빈자리를 선택하세요~',0);
   sound('scanSweep');
   speak('scan');
-  batooSfx('scan_use');
-  batooSweep(900);
+  ootooFxSfx('scan_use');
+  sigSweep(900);
   scanRadar();
   charSay(0,'scan');
   render();
@@ -10929,22 +10929,22 @@ async function scanCard(card,node){
   const sweep=playEffect('scanFx','스캔 사용',900);
   sound('scanSweep');
   await sweep;
-  batooSweep(950);
+  sigSweep(950);
   const result=resolveScan(pending,card,0);
   if(result.hit&&card){
     puff(node);
     scanPulse(node);
-    batooBurst(node,'found');
+    sigBurst(node,'found');
     /* v0.2.5: 스캔으로 히든을 찾았을 때(성공)만 — 오투게임 스캔 적중 사운드(깨지는 사운드) */
-    batooSfx('scan_find_success');
+    ootooFxSfx('scan_find_success');
     await pausePresentation(900);
   }else if(result.hit){
     const found=face(result.found,{shown:true});
     found.classList.add('revealed-hidden');
     if(node.id==='scanEmptySlot'){ node.replaceChildren(found); node.classList.add('v309-slot-found'); }
     else node.replaceWith(found);
-    batooBurst(found,'found');
-    batooSfx('scan_find_success');
+    sigBurst(found,'found');
+    ootooFxSfx('scan_find_success');
     sound('scanPop');
     await pausePresentation(650);
   }
@@ -10953,7 +10953,7 @@ async function scanCard(card,node){
   message(scanResultText(result),0);
   render();
   /* v0.2.5: 실패는 밝은 팡파레 없이 어둡게 꺾여 떨어지는 좌절 사운드만 */
-  if(!result.hit)scanFailFx();
+  if(!result.hit){ ootooFxSfx('scan_find_fail'); scanFailFx(); }  /* v3.0.11: SFX v2 scan_find_fail 연결 */
   if(result.hit)sound('scanFx');
   await Promise.all([playEffect(result.hit?'scanFx':'missFx',label,1500,true,0,result.hit,result.hit?'scan-ok':'scan-no'),showScanResult(result)]);
   phase(label+' · '+matchLine(result.hit?'scanOk':'scanMiss'),0);
@@ -10974,12 +10974,12 @@ function showHiddenFog(){
   fog.append(document.createElement('i'),document.createElement('i'));
   el('board').parentElement.append(fog);
   setTimeout(()=>fog.remove(),speedMs(1300));
-  batooFog();
+  sigFog();
 }
 async function hideMove(card,owner,submittedTarget){
   game.hideUsed[owner]=true;
   showHiddenFog();
-  batooSfx('hidden_drop');
+  ootooFxSfx('hidden_drop');
   if(owner===0){ charSay(0,'hidden',{force:true}); sound('hiddenFx'); try{ v309UseMark('히든 사용',0); }catch{} }
   const notice=owner===1?playEffect('hiddenFx',pickPhrase('lbl:hiddenFx-opp',V035_POOLS.hiddenOpp),3000,true,1):null;
   const {card:drawn,bonus}=popDraw();
@@ -10999,7 +10999,8 @@ async function hideMove(card,owner,submittedTarget){
     await previewPlacement(card,handTarget,Boolean(handTarget)&&combo!=='ppeok');
     await pausePresentation(790);
   }
-  batooBurst(el('board').querySelector('[data-card="'+card.id+'"]')||el(owner===0?'hand':'cpu'),'use',{duration:1500});
+  ootooFxSfx('hidden_use');  /* v3.0.11: SFX v2 hidden_use — 히든 패가 바닥에 놓이는(발동) 순간 */
+  sigBurst(el('board').querySelector('[data-card="'+card.id+'"]')||el(owner===0?'hand':'cpu'),'use',{duration:1500});
   if(combo==='ppeok'){
     game.board.push(card,drawn);
     recordPpeok(card.month,owner,true);
@@ -11116,8 +11117,8 @@ async function reveal(){
   if(!pending||g.ended)return;
   /* v3.0.04: 새 판 선공 결정 중에는 이전 판의 히든 공개 연출을 절대 진행하지 않는다 */
   if(el('openingOrder')&&!el('openingOrder').hidden)return;
-  batooSfx('hidden_find');
-  setTimeout(()=>batooBurst(el(pending.owner===1?'cpuEat':'youEat'),'found',{duration:1500}),260);
+  ootooFxSfx('hidden_find');
+  setTimeout(()=>sigBurst(el(pending.owner===1?'cpuEat':'youEat'),'found',{duration:1500}),260);
   const who=pending.owner===0?'내':'상대';
   const ghosts=pending.owner===1?visibleBoard(0).filter(card=>!game.board.includes(card)):[];
   const remaining=game.board.filter(card=>pending.marked.has(card.id));
@@ -11661,6 +11662,8 @@ async function maybeComputerScan(){
   phase(label,1);
   message(scanResultText(result),1);
   sound('scanSweep');
+  sigSweep(900);
+  ootooFxSfx(result.hit?'scan_find_success':'scan_find_fail');  /* v3.0.11: 상대 스캔도 같은 시그니처 사운드 */
   await Promise.all([playEffect(result.hit?'scanFx':'missFx',label,1000,true,1,true,result.hit?'scan-ok':'scan-no'),showScanResult(result)]);
   if(result.transferred)await checkMissions(true);
 }
@@ -12264,98 +12267,523 @@ function fxImpact(kind,label,owner=0){
   else if(kind==='qualify'){ if(/흔[들듭든]/.test(label||'')){ fxPop('흔들기 ×2',{cls:'neon ev-shake',color:'#eab4ff',y:36}); } }
   else if(kind==='missionFx'){ triggerShake(2); fxPop('MISSION!',{cls:'neon ev-mission',color:'#ffe48e',y:30}); }
 }
-/* ---------- 오투게임 시그니처: 히든 안개 · 금색 스윕 · 발견 불꽃 ---------- */
-const BX_BASE='./assets/v0.2.0/batoo/';
-const BX_SHEETS={
-  fog:[{src:BX_BASE+'propose_hidden_01.webp',fw:170,fh:170,cols:3,rows:3},{src:BX_BASE+'propose_hidden_02.webp',fw:170,fh:170,cols:3,rows:3},{src:BX_BASE+'propose_hidden_03.webp',fw:170,fh:170,cols:3,rows:3}],
-  found:[{src:BX_BASE+'found_hidden_01.webp',fw:128,fh:128,cols:4,rows:4},{src:BX_BASE+'found_hidden_02.webp',fw:128,fh:128,cols:4,rows:4}],
-  use:[{src:BX_BASE+'use_hidden_01.webp',fw:128,fh:128,cols:4,rows:4},{src:BX_BASE+'use_hidden_02.webp',fw:128,fh:128,cols:4,rows:4}]
-};
-const BX_COUNTS={fog:25,found:32,use:29};
-const BX_IMGS={};
-function bxImg(src){
-  let rec=BX_IMGS[src];
-  if(!rec){
-    const img=new Image(); rec=BX_IMGS[src]={img,ready:false};
-    img.onload=()=>{rec.ready=true;}; img.onerror=()=>{rec.ready=false;};
-    img.decoding='async'; img.src=src;
+/* ---------- 오투게임 시그니처 v2 (v3.0.11): 100% 자체 제작 Canvas 2D 절차 연출 ----------
+   하얀색 연기(순백·진주 + 쿨실버 뭉게구름) · 금색 스윕 레이저 · 발광 H 버스트 — 외부 이미지 0 · 보라색 RGB 0 */
+const SIG_FX_BASE='./assets/v3.0.11/sfx/';
+const SigFx=(function(){
+  /* ---- 유틸: 결정론적 난수 · 이징 · 스프라이트 ---- */
+  function rng(seed){ let s=seed>>>0; return function(){ s=(s+0x6D2B79F5)>>>0; let t=Math.imul(s^(s>>>15),1|s); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+  function clamp01(v){ return v<0?0:(v>1?1:v); }
+  function easeOutCubic(v){ v=clamp01(v); return 1-Math.pow(1-v,3); }
+  function easeOutQuad(v){ v=clamp01(v); return 1-(1-v)*(1-v); }
+  function smooth(v){ v=clamp01(v); return v*v*(3-2*v); }
+  const spriteCache={};
+  function emberSprite(){
+    if(spriteCache.ember)return spriteCache.ember;
+    const S=64, cv=document.createElement('canvas'); cv.width=S; cv.height=S;
+    const c=cv.getContext('2d'); if(!c)return null;
+    const gr=c.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
+    gr.addColorStop(0,'rgba(255,252,232,1)');
+    gr.addColorStop(0.16,'rgba(255,232,160,0.95)');
+    gr.addColorStop(0.42,'rgba(255,196,72,0.55)');
+    gr.addColorStop(0.75,'rgba(255,150,30,0.14)');
+    gr.addColorStop(1,'rgba(255,140,20,0)');
+    c.fillStyle=gr; c.fillRect(0,0,S,S);
+    spriteCache.ember=cv; return cv;
   }
-  return rec;
-}
-function bxPreload(){
-  for(const list of Object.values(BX_SHEETS))for(const d of list)bxImg(d.src);
-  bxImg(BX_BASE+'propose_hdscan.webp');
-}
-function bxFrame(kind,index){
-  const list=BX_SHEETS[kind]; if(!list)return {img:null,ready:false,sx:0,sy:0,sw:0,sh:0};
-  const per=list[0].cols*list[0].rows;
-  let si=Math.floor(index/per); if(si>=list.length)si=list.length-1; if(si<0)si=0;
-  const local=index-si*per; const d=list[si]; const rec=bxImg(d.src);
-  return {img:rec.img,ready:rec.ready,sx:(local%d.cols)*d.fw,sy:Math.floor(local/d.cols)*d.fh,sw:d.fw,sh:d.fh};
-}
-function bxWrap(){return document.querySelector('#gameStage .board-with-special')||document.querySelector('#gameStage .shared');}
-function bxAnimate(kind,opts={}){
-  const wrap=bxWrap(); if(!wrap)return;
-  const old=wrap.querySelector('.batoo-layer.bx-'+kind); if(old)old.remove();
-  const layer=document.createElement('div'); layer.className='batoo-layer bx-'+kind; layer.setAttribute('aria-hidden','true');
-  const canvas=document.createElement('canvas');
-  const w=Math.max(1,wrap.clientWidth), h=Math.max(1,wrap.clientHeight), dpr=Math.min(2,window.devicePixelRatio||1);
-  canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
-  layer.append(canvas); wrap.append(layer);
-  const ctx=canvas.getContext('2d'); if(!ctx){layer.remove();return;}
-  const count=BX_COUNTS[kind]||1;
-  const duration=opts.duration||(kind==='fog'?2350:kind==='sweep'?960:1900);
-  const holdRatio=opts.holdRatio||(kind==='fog'?.86:.92);
-  const center=opts.center||{x:w/2,y:h/2};
-  const size=opts.size||Math.min(w,h)*.46;
-  const start=performance.now(); let raf=0;
-  const draw=now=>{
-    const t=Math.max(0,Math.min(1,(now-start)/duration));
-    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
-    if(kind==='sweep'){
-      const rec=bxImg(BX_BASE+'propose_hdscan.webp');
-      const barH=h*.24, y=-barH+(h+barH)*t;
-      const edge=Math.min(1,t/.07)*Math.min(1,(1-t)/.1);
-      ctx.globalAlpha=Math.max(0,Math.min(1,edge));
-      if(rec.ready)ctx.drawImage(rec.img,0,0,rec.img.width,rec.img.height,0,y,w,barH);
-      ctx.globalAlpha=1;
-    }else{
-      const frameT=Math.min(1,t/holdRatio);
-      const idx=Math.min(count-1,Math.floor(frameT*count));
-      const src=bxFrame(kind,idx);
-      const alpha=t>holdRatio?Math.max(0,1-(t-holdRatio)/(1-holdRatio)):1;
-      ctx.globalAlpha=alpha;
-      if(src.ready){
-        if(kind==='fog')ctx.drawImage(src.img,src.sx,src.sy,src.sw,src.sh,0,0,w,h);
-        else ctx.drawImage(src.img,src.sx,src.sy,src.sw,src.sh,center.x-size/2,center.y-size/2,size,size);
-      }
-      ctx.globalAlpha=1;
+
+  /* ---- 레이어/캔버스 ---- */
+  function layerFor(wrap,kind){
+    const layer=document.createElement('div');
+    layer.className='sig-fx-layer sig-'+kind;
+    layer.setAttribute('aria-hidden','true');
+    const canvas=document.createElement('canvas');
+    const w=Math.max(1,Math.round(wrap.clientWidth||wrap.offsetWidth||1));
+    const h=Math.max(1,Math.round(wrap.clientHeight||wrap.offsetHeight||1));
+    const dpr=Math.min(2,window.devicePixelRatio||1);
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    canvas.style.width='100%'; canvas.style.height='100%'; canvas.style.display='block';
+    layer.appendChild(canvas); wrap.appendChild(layer);
+    let ctx=null; try{ ctx=canvas.getContext('2d'); }catch(_){ ctx=null; }
+    return {layer:layer,canvas:canvas,ctx:ctx,w:w,h:h,dpr:dpr};
+  }
+
+  /* ---- ① fog: 하얀색 연기 확산 + 은백색 불씨 ---- */
+  const FOG_HOLD=0.80;
+  const fogSpriteCache={};
+  /* 뭉게뭉게 구름 덩어리 모양의 연기 스프라이트 — 작은 로브 여러 개를 겹쳐 가장자리가 울퉁불퉁하다 */
+  function fogPuff(name,r,g,b,lumps){
+    if(fogSpriteCache[name])return fogSpriteCache[name];
+    const S=160, cv=document.createElement('canvas'); cv.width=S; cv.height=S;
+    const c=cv.getContext('2d'); if(!c)return null;
+    let seed=0x9E3779B9;
+    for(let k=0;k<name.length;k++)seed=(Math.imul(seed^name.charCodeAt(k),0x85EBCA6B))>>>0;
+    const rand=rng(seed), n=lumps||7;
+    for(let i=0;i<n;i++){
+      const ang=(i===0)?0:rand()*Math.PI*2;
+      const off=(i===0)?0:(0.08+rand()*0.09)*S;
+      const lr=(i===0?0.25:0.13+rand()*0.09)*S;
+      const lx=S/2+Math.cos(ang)*off, ly=S/2+Math.sin(ang)*off;
+      const gr=c.createRadialGradient(lx,ly,0,lx,ly,lr);
+      gr.addColorStop(0,'rgba('+r+','+g+','+b+',0.95)');
+      gr.addColorStop(0.40,'rgba('+r+','+g+','+b+',0.76)');
+      gr.addColorStop(0.68,'rgba('+r+','+g+','+b+',0.40)');
+      gr.addColorStop(0.86,'rgba('+r+','+g+','+b+',0.14)');
+      gr.addColorStop(1,'rgba('+r+','+g+','+b+',0)');
+      c.fillStyle=gr; c.beginPath(); c.arc(lx,ly,lr,0,Math.PI*2); c.fill();
     }
-    if(t<1)raf=requestAnimationFrame(draw); else layer.remove();
-  };
-  raf=requestAnimationFrame(draw);
-}
-function batooFog(){ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) bxAnimate('fog'); }
-function batooSweep(ms=960){ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) bxAnimate('sweep',{duration:Math.max(350,ms)}); }
-function batooBurst(node,kind='found',opts={}){
+    fogSpriteCache[name]=cv; return cv;
+  }
+  function fogEmberSprite(tint){
+    const key=tint==='cream'?'fogEmberCream':'fogEmber';
+    if(spriteCache[key])return spriteCache[key];
+    const S=64, cv=document.createElement('canvas'); cv.width=S; cv.height=S;
+    const c=cv.getContext('2d'); if(!c)return null;
+    const gr=c.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
+    if(tint==='cream'){
+      /* 아주 은은한 크림화이트(샴페인) 포인트 */
+      gr.addColorStop(0,'rgba(255,254,246,1)');
+      gr.addColorStop(0.20,'rgba(255,246,222,0.95)');
+      gr.addColorStop(0.48,'rgba(244,232,202,0.50)');
+      gr.addColorStop(0.78,'rgba(232,220,192,0.13)');
+      gr.addColorStop(1,'rgba(224,210,180,0)');
+    }else{
+      /* 은백색 불씨 */
+      gr.addColorStop(0,'rgba(255,255,255,1)');
+      gr.addColorStop(0.20,'rgba(240,246,254,0.95)');
+      gr.addColorStop(0.48,'rgba(214,226,242,0.52)');
+      gr.addColorStop(0.78,'rgba(196,210,230,0.14)');
+      gr.addColorStop(1,'rgba(188,202,224,0)');
+    }
+    c.fillStyle=gr; c.fillRect(0,0,S,S);
+    spriteCache[key]=cv; return cv;
+  }
+  function buildFog(w,h,opts){
+    const rand=rng(0x0F0618);
+    const cx=(opts.center&&opts.center.x!=null)?opts.center.x:w/2;
+    const cy=(opts.center&&opts.center.y!=null)?opts.center.y:h/2;
+    const R=Math.min(w,h)*0.5, MT=Math.min(w,h);
+    /* 하얀색 연기 팔레트 — 밝은 순백·진주 코어 + 옅은 쿨실버 연기 음영 */
+    const PEARL=[[255,255,255],[246,248,252],[232,238,246]];
+    const SILVER=[[188,198,214],[208,216,228]];
+    const puffs=[]; let i;
+    for(i=0;i<54;i++){
+      const a=rand()*Math.PI*2, pi=(rand()*PEARL.length)|0;
+      puffs.push({
+        a:a, d0:(0.02+rand()*0.13)*R, dist:(0.20+rand()*0.60)*R,
+        r:(0.10+rand()*0.17)*MT, rot:(rand()<0.5?-1:1)*(0.30+rand()*1.15),
+        lit:PEARL[pi], shade:SILVER[(pi+(rand()<0.5?0:1))%SILVER.length],
+        a0:0.26+rand()*0.24, s0:0.13+rand()*0.15,
+        core:i%3===0, delay:rand()*0.30, ysq:0.82+rand()*0.22
+      });
+    }
+    const embers=[];
+    for(i=0;i<72;i++){
+      const ea=rand()*Math.PI*2, ed=Math.sqrt(rand())*0.48*MT;
+      embers.push({ x:cx+Math.cos(ea)*ed, y:cy+Math.sin(ea)*ed, born:0.02+rand()*0.56, dur:0.24+rand()*0.24,
+        rise:(0.07+rand()*0.19)*MT, sway:4+rand()*13, freq:1.2+rand()*2.2, ph:rand()*Math.PI*2,
+        size:2.4+rand()*4.8, peak:0.62+rand()*0.38, cream:i%6===0 });
+    }
+    const swirls=[];
+    for(i=0;i<7;i++){
+      swirls.push({ a0:rand()*Math.PI*2, turns:0.42+rand()*0.55, dir:rand()<0.5?1:-1,
+        r0:(0.05+rand()*0.08)*R, r1:(0.40+rand()*0.40)*R, w:1.8+rand()*3.2,
+        /* 은백색 빛줄기 — 3개마다 아주 은은한 크림화이트(샴페인) 포인트 */
+        col:(i%3===0)?[255,246,226]:((i%3===1)?[255,255,255]:[232,240,252]),
+        alpha:0.20+rand()*0.20, delay:rand()*0.10 });
+    }
+    return {cx:cx,cy:cy,R:R,MT:MT,puffs:puffs,embers:embers,swirls:swirls};
+  }
+  function drawFog(ctx,w,h,t,st){
+    const fade=t>FOG_HOLD?smooth(1-(t-FOG_HOLD)/(1-FOG_HOLD)):1;
+    const holdT=clamp01(t/FOG_HOLD);
+    const cx=st.cx, cy=st.cy, R=st.R;
+    let i;
+    ctx.save();
+    /* ① 넓은 쿨실버 연기 바탕 — 밝은 판 위에서도 흰 연기의 윤곽이 또렷하게 뜨도록 뒤를 받쳐준다 */
+    ctx.globalCompositeOperation='source-over';
+    const veil=fogPuff('fogSilverVeil',206,214,228,9);
+    if(veil){
+      const vr=R*(0.82+0.95*easeOutCubic(holdT));
+      ctx.globalAlpha=0.20*Math.sin(Math.min(1,t/0.30)*Math.PI*0.5)*fade;
+      ctx.drawImage(veil,cx-vr,cy-vr*0.94,vr*2,vr*1.88);
+    }
+    /* ② 진주빛 중심 번짐 (순백 코어) */
+    const bloom=fogPuff('fogPearlBloom',255,255,255,8);
+    if(bloom){
+      const br=R*(0.62+0.78*easeOutCubic(holdT));
+      ctx.globalAlpha=0.34*Math.sin(Math.min(1,t/0.26)*Math.PI*0.5)*fade;
+      ctx.drawImage(bloom,cx-br,cy-br*0.94,br*2,br*1.88);
+    }
+    /* ③ 하얀 연기 덩어리들: 중심에서 바깥으로 소용돌이치며 퍼진다 —
+       쿨실버 음영(아래·오른쪽) 위에 진주빛 하이라이트(위·왼쪽)를 겹쳐 입체적인 뭉게구름 연기로 */
+    for(i=0;i<st.puffs.length;i++){
+      const p=st.puffs[i];
+      const lt=clamp01((t-p.delay)/(FOG_HOLD*0.94-p.delay));
+      if(lt<=0)continue;
+      const e=easeOutCubic(lt);
+      const ang=p.a+p.rot*lt, d=p.d0+p.dist*e;
+      const x=cx+Math.cos(ang)*d, y=cy+Math.sin(ang)*d*p.ysq;
+      const rad=p.r*(0.30+0.95*e);
+      const born=Math.sin(Math.min(1,lt*2.6)*Math.PI*0.5)*fade;
+      const sh=fogPuff('fogShade_'+p.shade[0]+'_'+p.shade[1]+'_'+p.shade[2],p.shade[0],p.shade[1],p.shade[2],7);
+      if(sh){
+        const sr=rad*1.14;
+        ctx.globalAlpha=p.s0*born;
+        ctx.drawImage(sh,x-sr+rad*0.10,y-sr+rad*0.13,sr*2,sr*2);
+      }
+      const litS=fogPuff('fogLit_'+p.lit[0]+'_'+p.lit[1]+'_'+p.lit[2],p.lit[0],p.lit[1],p.lit[2],8);
+      if(litS){
+        const lr=rad*0.92;
+        ctx.globalAlpha=p.a0*born;
+        ctx.drawImage(litS,x-lr-rad*0.08,y-lr-rad*0.13,lr*2,lr*2);
+      }
+      if(p.core){
+        const co=fogPuff('fogCore',255,255,255,6);
+        if(co){
+          const cr=rad*0.46;
+          ctx.globalAlpha=p.a0*0.72*born;
+          ctx.drawImage(co,x-cr-rad*0.12,y-cr-rad*0.18,cr*2,cr*2);
+        }
+      }
+    }
+    /* ④ 퍼져나가는 은백색 파동 고리 2겹 */
+    ctx.globalCompositeOperation='lighter';
+    for(let k=0;k<2;k++){
+      const rt=clamp01((t-k*0.10)/(FOG_HOLD-0.10));
+      if(rt<=0)continue;
+      const rr=R*(0.10+0.82*easeOutCubic(rt));
+      ctx.globalAlpha=(1-rt)*(1-rt)*0.34*fade;
+      ctx.strokeStyle=k===0?'rgba(255,255,255,1)':'rgba(220,230,245,1)';
+      ctx.lineWidth=2.4-k*0.6;
+      ctx.beginPath(); ctx.arc(cx,cy,rr,0,Math.PI*2); ctx.stroke();
+    }
+    ctx.globalCompositeOperation='source-over';
+    /* ⑤ 소용돌이치는 은백색 빛줄기 (아주 은은한 크림화이트 포인트) */
+    ctx.globalCompositeOperation='lighter';
+    ctx.lineCap='round';
+    for(let s=0;s<st.swirls.length;s++){
+      const sw=st.swirls[s];
+      const stt=clamp01((t-sw.delay)/(FOG_HOLD*0.95));
+      if(stt<=0)continue;
+      const pMax=easeOutCubic(stt), segs=44;
+      for(let q=0;q<segs;q++){
+        const p0=q/segs, p1=(q+1)/segs;
+        if(p0>=pMax)break;
+        const pa=Math.sin(Math.PI*Math.min(1,p0*1.04))*sw.alpha*fade;
+        if(pa<=0.004)continue;
+        const aa0=sw.a0+sw.dir*sw.turns*Math.PI*2*p0, aa1=sw.a0+sw.dir*sw.turns*Math.PI*2*p1;
+        const rr0=sw.r0+(sw.r1-sw.r0)*p0, rr1=sw.r0+(sw.r1-sw.r0)*p1;
+        ctx.globalAlpha=pa;
+        ctx.strokeStyle='rgb('+sw.col[0]+','+sw.col[1]+','+sw.col[2]+')';
+        ctx.lineWidth=sw.w*(0.4+0.85*Math.sin(Math.PI*p0));
+        ctx.beginPath();
+        ctx.moveTo(cx+Math.cos(aa0)*rr0,cy+Math.sin(aa0)*rr0*0.92);
+        ctx.lineTo(cx+Math.cos(aa1)*rr1,cy+Math.sin(aa1)*rr1*0.92);
+        ctx.stroke();
+      }
+    }
+    /* ⑥ 은백색 불씨(일부는 옅은 크림화이트): 위로 천천히 떠오르며 반짝 */
+    const emSilver=fogEmberSprite('silver'), emCream=fogEmberSprite('cream');
+    ctx.globalCompositeOperation='lighter';
+    for(i=0;i<st.embers.length;i++){
+      const em2=st.embers[i];
+      const life=(t-em2.born)/em2.dur;
+      if(life<=0||life>=1)continue;
+      const ex=em2.x+Math.sin(life*em2.freq*Math.PI*2+em2.ph)*em2.sway*(0.35+life);
+      const ey=em2.y-em2.rise*easeOutQuad(life);
+      const tw=0.72+0.28*Math.sin(life*19+em2.ph*3);
+      const ea2=Math.sin(life*Math.PI)*em2.peak*tw*fade;
+      const em=(em2.cream&&emCream)?emCream:emSilver;
+      if(em){
+        ctx.globalAlpha=ea2;
+        const s2=em2.size*(0.7+0.5*life);
+        ctx.drawImage(em,ex-s2,ey-s2,s2*2,s2*2);
+      }
+    }
+    ctx.globalCompositeOperation='source-over';
+    ctx.globalAlpha=1;
+    ctx.restore();
+  }
+
+  /* ---- ② use / found : 파동 고리 버스트 + 발광 H 마커 (보라색 없이 화이트·골드) ---- */
+  function buildBurst(w,h,kind,opts){
+    const rand=rng(kind==='use'?0x05E10A:0x0F0D5A);
+    const c=opts.center||{x:w/2,y:h/2};
+    const size=Math.max(70,Number(opts.size)||Math.min(w,h)*0.42);
+    let rings=[], sparks=[], i;
+    if(kind==='use'){
+      /* 히든 발동: 흰/금빛 파동 고리 4겹 + 금빛 불꽃 */
+      rings=[
+        {d:0.00,dur:0.52,s0:0.10,s1:1.10,w:4.2,col:[255,250,230],a:0.95},
+        {d:0.09,dur:0.52,s0:0.08,s1:0.92,w:3.4,col:[255,211,92],a:0.88},
+        {d:0.20,dur:0.50,s0:0.06,s1:1.28,w:2.4,col:[255,255,255],a:0.62},
+        {d:0.32,dur:0.46,s0:0.05,s1:1.00,w:2.0,col:[255,196,72],a:0.55}
+      ];
+      for(i=0;i<30;i++){
+        const sa=rand()*Math.PI*2, sd=(0.45+rand()*0.95)*size;
+        sparks.push({a:sa,dist:sd,delay:rand()*0.12,dur:0.42+rand()*0.2,size:2.6+rand()*4.4,warm:rand()<0.55,peak:0.6+rand()*0.4,rot:(rand()-0.5)*0.6});
+      }
+    }else{
+      /* 스캔 적중/히든 공개: 금빛/흰빛 파동 고리 + 다이아 별 + H 마커 */
+      rings=[
+        {d:0.00,dur:0.46,s0:0.14,s1:0.92,w:3.8,col:[255,214,96],a:0.95},
+        {d:0.08,dur:0.48,s0:0.10,s1:1.16,w:3.0,col:[255,252,236],a:0.9},
+        {d:0.18,dur:0.46,s0:0.08,s1:0.72,w:2.2,col:[255,232,150],a:0.66}
+      ];
+      for(i=0;i<24;i++){
+        const fa=rand()*Math.PI*2, fd=(0.4+rand()*0.9)*size;
+        sparks.push({a:fa,dist:fd,delay:rand()*0.10,dur:0.38+rand()*0.2,size:2.4+rand()*4.0,warm:rand()<0.4,peak:0.6+rand()*0.4,rot:(rand()-0.5)*0.6});
+      }
+    }
+    return {c:c,size:size,rings:rings,sparks:sparks,kind:kind};
+  }
+  function drawBurst(ctx,w,h,t,st){
+    const c=st.c, size=st.size;
+    const fade=t>0.86?smooth(1-(t-0.86)/0.14):1;
+    let i;
+    ctx.save();
+    /* 중심 섬광 (아주 짧게) */
+    const flashT=clamp01(t/0.22);
+    if(flashT<1){
+      ctx.globalCompositeOperation='lighter';
+      const fr=size*(0.35+0.95*easeOutCubic(flashT));
+      const fg=ctx.createRadialGradient(c.x,c.y,0,c.x,c.y,fr);
+      const fa=(1-flashT)*(1-flashT)*(st.kind==='use'?0.95:1.0);
+      fg.addColorStop(0,'rgba(255,255,255,'+fa+')');
+      fg.addColorStop(0.28,'rgba(255,236,172,'+(fa*0.72)+')');
+      fg.addColorStop(0.62,'rgba(255,196,84,'+(fa*0.28)+')');
+      fg.addColorStop(1,'rgba(255,170,40,0)');
+      ctx.fillStyle=fg;
+      ctx.beginPath(); ctx.arc(c.x,c.y,fr,0,Math.PI*2); ctx.fill();
+    }
+    /* 파동 고리들 */
+    ctx.globalCompositeOperation='lighter';
+    for(i=0;i<st.rings.length;i++){
+      const r=st.rings[i];
+      const lp=clamp01((t-r.d)/r.dur);
+      if(lp<=0||lp>=1)continue;
+      const rad=size*(r.s0+(r.s1-r.s0)*easeOutCubic(lp));
+      const alpha=Math.pow(1-lp,1.5)*r.a*fade;
+      if(alpha<=0.004)continue;
+      ctx.globalAlpha=alpha;
+      ctx.strokeStyle='rgb('+r.col[0]+','+r.col[1]+','+r.col[2]+')';
+      ctx.lineWidth=Math.max(0.8,r.w*(1-lp*0.55));
+      ctx.beginPath(); ctx.arc(c.x,c.y,rad,0,Math.PI*2); ctx.stroke();
+    }
+    /* 불꽃 파티클 (바깥으로 튀며 사그라짐) */
+    const em=emberSprite();
+    ctx.globalCompositeOperation='lighter';
+    for(i=0;i<st.sparks.length;i++){
+      const s=st.sparks[i];
+      const sl=clamp01((t-s.delay)/s.dur);
+      if(sl<=0||sl>=1)continue;
+      const dist=s.dist*easeOutCubic(sl);
+      const sx=c.x+Math.cos(s.a+s.rot*sl)*dist;
+      const sy=c.y+Math.sin(s.a+s.rot*sl)*dist+10*sl*sl;
+      const sa2=Math.pow(1-sl,1.25)*s.peak*fade;
+      ctx.globalAlpha=sa2;
+      if(em){ const ss=s.size*(1-sl*0.35); ctx.drawImage(em,sx-ss,sy-ss,ss*2,ss*2); }
+      /* 짧은 금빛 궤적 */
+      ctx.globalAlpha=sa2*0.6;
+      ctx.strokeStyle=s.warm?'rgba(255,206,90,1)':'rgba(255,248,224,1)';
+      ctx.lineWidth=Math.max(0.8,s.size*0.28);
+      ctx.lineCap='round';
+      ctx.beginPath();
+      ctx.moveTo(sx,sy);
+      ctx.lineTo(sx-Math.cos(s.a+s.rot*sl)*(6+5*sl),sy-Math.sin(s.a+s.rot*sl)*(6+5*sl)-1);
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation='source-over';
+    /* H 마커 배지 (중심) — 히든 발동·스캔 적중 모두 화이트/골드 발광 */
+    const ba=clamp01((t-0.02)/0.10)*(t>0.64?Math.max(0,1-(t-0.64)/0.24):1)*fade;
+    if(ba>0.01){
+      const pulse=1+0.06*Math.sin(t*34);
+      const bs=size*(st.kind==='use'?0.30:0.34)*pulse;
+      ctx.save();
+      ctx.translate(c.x,c.y);
+      ctx.globalAlpha=ba;
+      /* 다이아몬드 테두리 */
+      ctx.save();
+      ctx.rotate(Math.PI/4);
+      ctx.fillStyle=st.kind==='use'?'rgba(255,244,212,0.32)':'rgba(255,196,64,0.30)';
+      ctx.strokeStyle=st.kind==='use'?'rgba(255,250,232,0.96)':'rgba(255,226,122,0.98)';
+      ctx.lineWidth=Math.max(1.6,bs*0.085);
+      ctx.shadowColor=st.kind==='use'?'rgba(255,232,168,0.95)':'rgba(255,206,80,0.95)';
+      ctx.shadowBlur=Math.max(8,bs*0.5);
+      ctx.beginPath();
+      ctx.rect(-bs*0.78,-bs*0.78,bs*1.56,bs*1.56);
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+      /* H 글자 */
+      ctx.shadowColor=st.kind==='use'?'rgba(255,236,170,0.95)':'rgba(255,210,90,0.95)';
+      ctx.shadowBlur=Math.max(6,bs*0.42);
+      ctx.fillStyle='#fffbea';
+      ctx.font='1000 '+Math.max(11,Math.round(bs*1.02))+'px system-ui,sans-serif';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText('H',0,bs*0.05);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  /* ---- ③ sweep: 금색 스윕 레이저 바 ---- */
+  function buildSweep(w,h){
+    const rand=rng(0x5C4E18), sparks=[];
+    for(let i=0;i<64;i++){
+      sparks.push({x:rand()*w,y:rand()*h,drift:(rand()-0.5)*16,life:0.075+rand()*0.085,size:1.1+rand()*2.2,peak:0.35+rand()*0.55});
+    }
+    return {sparks:sparks};
+  }
+  function drawSweep(ctx,w,h,t,st,durMs){
+    const bh=h*0.22;
+    const y=-bh+(h+2*bh)*t;
+    let edge=Math.min(1,t/0.06)*Math.min(1,(1-t)/0.08);
+    edge=clamp01(edge);
+    ctx.save();
+    /* 1) 빔 뒤를 따라오는 금빛 잔광 (위쪽) */
+    const tailH=Math.min(Math.max(0,y),bh*2.4);
+    if(tailH>0){
+      const tg=ctx.createLinearGradient(0,y-tailH,0,y);
+      tg.addColorStop(0,'rgba(255,196,70,0)');
+      tg.addColorStop(0.55,'rgba(255,204,86,'+(0.09*edge)+')');
+      tg.addColorStop(1,'rgba(255,228,140,'+(0.36*edge)+')');
+      ctx.fillStyle=tg; ctx.fillRect(0,y-tailH,w,tailH);
+    }
+    /* 2) 빔 아래로 퍼지는 부드러운 금빛 */
+    const underH=bh*1.05;
+    if(y<h){
+      const ug=ctx.createLinearGradient(0,y,0,y+underH);
+      ug.addColorStop(0,'rgba(255,214,100,'+(0.30*edge)+')');
+      ug.addColorStop(0.45,'rgba(255,200,80,'+(0.10*edge)+')');
+      ug.addColorStop(1,'rgba(255,190,60,0)');
+      ctx.fillStyle=ug; ctx.fillRect(0,y,w,underH);
+    }
+    /* 3) 반짝이는 금빛 티끌 (빔이 지나간 자리에 잠깐 남는다) */
+    ctx.globalCompositeOperation='lighter';
+    const span2=h+2*bh;
+    for(let i=0;i<st.sparks.length;i++){
+      const sp=st.sparks[i];
+      const tc=(sp.y+bh)/span2;
+      const sAge=(t-tc)*durMs/1000;
+      if(sAge<0||sAge>sp.life)continue;
+      const lp=sAge/sp.life;
+      const sa=(1-lp)*sp.peak*edge;
+      const px=sp.x+sp.drift*lp;
+      const py=sp.y+14*lp;
+      ctx.globalAlpha=sa;
+      ctx.fillStyle='rgba(255,236,168,1)';
+      ctx.beginPath(); ctx.arc(px,py,sp.size,0,Math.PI*2); ctx.fill();
+      ctx.globalAlpha=sa*0.55;
+      ctx.fillRect(px-0.5,py-sp.size*3.4,1,sp.size*6.8);
+      ctx.fillRect(px-sp.size*2.2,py-0.5,sp.size*4.4,1);
+    }
+    ctx.globalCompositeOperation='source-over';
+    /* 4) 레이저 빔 코어 (가로로 가장자리가 투명한 금빛 그라디언트) */
+    if(y>-bh*1.5&&y<h+bh*1.5){
+      const hg=ctx.createLinearGradient(0,0,w,0);
+      hg.addColorStop(0,'rgba(255,190,60,0)');
+      hg.addColorStop(0.07,'rgba(255,206,90,'+(0.60*edge)+')');
+      hg.addColorStop(0.32,'rgba(255,232,158,'+(0.95*edge)+')');
+      hg.addColorStop(0.5,'rgba(255,252,232,'+edge+')');
+      hg.addColorStop(0.68,'rgba(255,232,158,'+(0.95*edge)+')');
+      hg.addColorStop(0.93,'rgba(255,206,90,'+(0.60*edge)+')');
+      hg.addColorStop(1,'rgba(255,190,60,0)');
+      ctx.globalCompositeOperation='lighter';
+      /* 넓은 부드러운 밴드 */
+      const bandH=Math.max(6,h*0.022);
+      ctx.globalAlpha=edge*0.5;
+      ctx.fillStyle=hg;
+      ctx.fillRect(0,y-bandH,w,bandH*2);
+      /* 날카로운 코어 라인 */
+      ctx.globalAlpha=edge;
+      ctx.shadowColor='rgba(255,200,64,0.95)';
+      ctx.shadowBlur=Math.min(30,Math.max(10,h*0.045));
+      ctx.fillRect(0,y-Math.max(1.2,h*0.0035),w,Math.max(2.4,h*0.007));
+      ctx.shadowBlur=0;
+      /* 얇은 금빛 보조선 (위·아래) */
+      ctx.globalAlpha=edge*0.7;
+      ctx.fillRect(0,y-bandH*0.55,w,1);
+      ctx.fillRect(0,y+bandH*0.55,w,1);
+      ctx.globalCompositeOperation='source-over';
+    }
+    ctx.restore();
+  }
+
+  /* ---- 애니메이션 루프 ---- */
+  function animate(wrap,kind,opts){
+    if(!wrap)return null;
+    opts=opts||{};
+    const old=wrap.querySelector('.sig-fx-layer.sig-'+kind);
+    if(old&&old.parentNode)old.parentNode.removeChild(old);
+    const sc=layerFor(wrap,kind);
+    const ctx=sc.ctx;
+    if(!ctx){ if(sc.layer.parentNode)sc.layer.parentNode.removeChild(sc.layer); return null; }
+    const duration=Math.max(200,Number(opts.duration)||(kind==='fog'?2350:(kind==='sweep'?960:2200)));
+    const st=kind==='fog'?buildFog(sc.w,sc.h,opts):kind==='sweep'?buildSweep(sc.w,sc.h):buildBurst(sc.w,sc.h,kind,opts);
+    let start=0, raf=0, done=false;
+    function draw(t){
+      ctx.setTransform(sc.dpr,0,0,sc.dpr,0,0);
+      ctx.clearRect(0,0,sc.w,sc.h);
+      ctx.globalAlpha=1;
+      if(kind==='fog')drawFog(ctx,sc.w,sc.h,t,st);
+      else if(kind==='sweep')drawSweep(ctx,sc.w,sc.h,t,st,duration);
+      else drawBurst(ctx,sc.w,sc.h,t,st);
+    }
+    function tick(now){
+      if(done)return;
+      if(!start)start=now;
+      const t=Math.min(1,(now-start)/duration);
+      draw(t);
+      if(t<1)raf=requestAnimationFrame(tick); else cleanup();
+    }
+    function cleanup(){
+      if(done)return;
+      done=true;
+      if(raf)cancelAnimationFrame(raf);
+      if(sc.layer.parentNode)sc.layer.parentNode.removeChild(sc.layer);
+    }
+    draw(0);
+    raf=requestAnimationFrame(tick);
+    return {stop:cleanup,element:sc.layer};
+  }
+  function fog(wrap,opts){ return animate(wrap,'fog',Object.assign({duration:2350},opts||{})); }
+  function sweep(wrap,ms,opts){ return animate(wrap,'sweep',Object.assign({duration:Math.max(300,Number(ms)||960)},opts||{})); }
+  function burst(wrap,x,y,kind,size,opts){ kind=kind==='use'?'use':'found'; return animate(wrap,kind,Object.assign({center:{x:x,y:y},size:size||180},opts||{})); }
+  return {fog:fog,sweep:sweep,burst:burst};
+})();
+function sigWrap(){return document.querySelector('#gameStage .board-with-special')||document.querySelector('#gameStage .shared');}
+function sigFog(){ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) SigFx.fog(sigWrap()); }
+function sigSweep(ms=960){ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) SigFx.sweep(sigWrap(),ms); }
+function sigBurst(node,kind='found',opts={}){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const wrap=bxWrap(); if(!wrap||!node)return;
+  const wrap=sigWrap(); if(!wrap||!node)return;
   const wr=wrap.getBoundingClientRect(), r=node.getBoundingClientRect();
   if(!wr.width||!r.width)return;
-  bxAnimate(kind==='use'?'use':'found',{center:{x:r.left-wr.left+r.width/2,y:r.top-wr.top+r.height/2},size:Math.max(96,r.width*2.6),...opts});
+  SigFx.burst(wrap,r.left-wr.left+r.width/2,r.top-wr.top+r.height/2,kind==='use'?'use':'found',Math.max(96,r.width*2.6),opts);
 }
-const BX_SFX={hidden_drop:.85,hidden_use:.9,hidden_find:.9,scan_use:.8,scan_find_success:.95,scan_find_fail:.85};
-const bxAudios={};
-function batooSfx(name){
+/* v3.0.11: SFX v2 6종(자체 제작 사운드) — 외부 sprite 이미지 없음(Canvas 절차 연출) */
+const SIG_SFX={hidden_drop:.85,hidden_use:.9,hidden_find:.9,scan_use:.8,scan_find_success:.95,scan_find_fail:.85};
+const sigAudios={};
+function ootooFxSfx(name){
   if(muted)return;
   try{
-    let base=bxAudios[name];
-    if(!base){ base=new Audio(BX_BASE+name+'.mp3'); base.preload='auto'; bxAudios[name]=base; }
-    const node=base.cloneNode(); node.volume=BX_SFX[name]??.85; node.play().catch(()=>{});
+    let base=sigAudios[name];
+    if(!base){ base=new Audio(SIG_FX_BASE+name+'.mp3'); base.preload='auto'; sigAudios[name]=base; }
+    const node=base.cloneNode(true); node.volume=SIG_SFX[name]??.85; node.play().catch(()=>{});
   }catch{}
 }
+const sigSfx=ootooFxSfx;
+function sigWarmSfx(){
+  try{ for(const name of Object.keys(SIG_SFX)){ if(!sigAudios[name]){ const a=new Audio(SIG_FX_BASE+name+'.mp3'); a.preload='auto'; sigAudios[name]=a; } } }catch{}
+}
+function sigPreload(){
+  /* v3.0.11: 첫 터치(pointerdown) 때 SFX v2 6종을 미리 받아 둔다 — 히든/스캔 순간 지연 0 */
+  window.addEventListener('pointerdown',sigWarmSfx,{once:true});
+}
 function scanRadar(){
-  const wrap=bxWrap(); if(!wrap)return;
+  const wrap=sigWrap(); if(!wrap)return;
   wrap.querySelector('.scan-radar')?.remove();
   const radar=document.createElement('div'); radar.className='scan-radar'; radar.setAttribute('aria-hidden','true');
   radar.append(document.createElement('i'),document.createElement('i'),document.createElement('i'));
@@ -12388,19 +12816,20 @@ function scanPulse(node){
   node.append(pulse); setTimeout(()=>pulse.remove(),900);
 }
 
-/* ---------- 북소리 BGM (BGM_RVS) ---------- */
-const bgmAudio=new Audio(BX_BASE+'bgm_rvs.mp3');
-bgmAudio.loop=true; bgmAudio.preload='auto'; bgmAudio.volume=.34;
+/* ---------- 북소리 BGM (v3.0.11 A안 UP · 자체 제작 ootoo-drum · 은은한 루프) ---------- */
+const BGM_VOLUME=.2;  /* LOUD 원본(-12dB mean) 기준 — 옛 북소리 BGM × .34(-27dB)와 같은 체감 음량 */
+const bgmAudio=new Audio(SIG_FX_BASE+'bgm_tension_drum.mp3');
+bgmAudio.loop=true; bgmAudio.preload='auto'; bgmAudio.volume=BGM_VOLUME;
 let bgmOn=false;
 function bgmStart(){
   bgmOn=true; if(muted)return;
-  try{ bgmAudio.volume=.34; const p=bgmAudio.play(); if(p&&p.catch)p.catch(()=>{}); }catch{}
+  try{ bgmAudio.volume=BGM_VOLUME; const p=bgmAudio.play(); if(p&&p.catch)p.catch(()=>{}); }catch{}
 }
 function bgmStop(fade=false){
   bgmOn=false;
   if(!fade){ try{bgmAudio.pause();}catch{} return; }
   let v=bgmAudio.volume;
-  const timer=setInterval(()=>{ v=Math.max(0,v-.045); try{bgmAudio.volume=v;}catch{} if(v<=0){clearInterval(timer); try{bgmAudio.pause();}catch{} try{bgmAudio.volume=.34;}catch{} } },70);
+  const timer=setInterval(()=>{ v=Math.max(0,v-.02); try{bgmAudio.volume=v;}catch{} if(v<=0){clearInterval(timer); try{bgmAudio.pause();}catch{} try{bgmAudio.volume=BGM_VOLUME;}catch{} } },70);
 }
 
 /* ---------- 캐릭터 엔진 ---------- */
@@ -12683,7 +13112,7 @@ if(profile.rival&&profile.rival!=='random'){ try{ const rc=getChar(profile.rival
 matchChars=defaultChars();
 el('characterButton').onclick=()=>openCharSelect('quick');
 refreshCharacterVisuals();
-bxPreload();
+sigPreload();
 
 /* ---------- 타격감 강화 레이어 (한게임·피망 맞고급) ---------- */
 function impactLayer(kind,beat,now){
