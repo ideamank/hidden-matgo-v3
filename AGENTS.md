@@ -1,3 +1,46 @@
+## v4.0.3 (2026-12-30) — 캐릭터 클릭 자동 목소리 + 선공 8장 퍼뜨리기·더미 확대 + 손패 빈 자리 카드형 자동 치기 + 결과창 승리 시에만 묻고 더블/따따블 + 올인 10억 자동 충전
+
+- 버전: `<title>히든맞고 v4.0.3</title>` / `.version` `v4.0.3 · 체험판` / eyebrow `HIDDEN MATGO v4.0.3 · CHARACTER SELECT` / `SAVE_VERSION '4.0.3'`.
+- 브랜치: `v4.0.3`(worktree `/workspace/work/hm-v403`, 기준 `114644e` = v4.0.2) → `main` fast-forward 머지·푸시 → GitHub Pages 배포.
+- **패치(재현)**: `work/v403/patch_v403.py` — `114644e`의 `index.html`(백업 `work/v403/index_orig.html`)에 `work/v403/blocks/v403_style.css`(v402 자동치기 스타일 블록 교체, `<style id="v403-style">`) + `blocks/v403_script.js`(`</script>` 앞) 삽입 + 앵커 치환(카운트 assert). `node --check` 인라인 스크립트 1개 OK.
+- **① 캐릭터 카드 클릭 자동 목소리**:
+  - `stopCharAudio()`: `charSampleToken++`·`clearTimeout(charSampleAudio._stop)`·`charSampleAudio.pause()`·`onerror=null`·`speechSynthesis.cancel()`·`charSpeechBusyUntil=0`.
+  - `previewCharacterVoice(char,maxSec)` (신규): `muted`이면 `false`(아무것도 안 함) → `stopCharAudio()` → `charVoiceLog.push({id,name,path:'sample'|'tts',t})` → `char.voice` 있으면 `charSampleAudio.src=char.voice; playbackRate=char.sampleRate; play()`(실패 `onerror`/`catch` 시 1회만 `speakText(char, pickCharLine(char,'greet'))`로 폴백), 없으면 바로 `speakText`. `playCharSample()`은 `previewCharacterVoice()` 래퍼.
+  - `renderCharSelect()`: 캐릭터 카드 `b.dataset.charId=c.id`, `b.title='… 누르면 목소리를 들려줘요'`, `onclick`에서 선택→`renderCharSelect()`→`playUiTick()`→`muted ? stopCharAudio() : previewCharacterVoice(c)`. 랜덤 카드 `onclick`은 `stopCharAudio()`만(미재생). `#charVoiceBtn`은 `previewCharacterVoice(pick)`(단계 2 랜덤 선택 시 `s.me` 목소리, 기존 유지). `#charNext`(1→2)·`#charBack`에서 `stopCharAudio()`.
+  - 검증 훅: `__hiddenMatgoV403.previewCharacterVoice`·`charVoiceLog`.
+- **② 선공 결정 8장 퍼뜨리기 + 더미 확대**:
+  - `placeOpeningCard(node,index)`: 9열 그리드 — 왼쪽 바깥(col1, k<2) / 왼쪽 안쪽(col3) / 더미(col5, `1 / span 2`) / 오른쪽 안쪽(col7) / 오른쪽 바깥(col9), row `(k%2)+1`; `node.style.setProperty('--opening-tilt', side===0?(k<2?-3:-1.3):(k<2?1.3:3)+'deg')`.
+  - 더미 5겹: `for(let i=0;i<5;i++)` `face({id:'opening-deck-'+i...},{back:true})`, CSS `left: i*--opening-deck-dx; bottom: i*--opening-deck-dy; z-index: calc(20 - i)`, 앞 카드(i=0)가 맨 위(완전 노출), 뒤 카드가 위·오른쪽으로 비켜 3D 두께.
+  - `fitOpeningCards()`: `rowGap=clamp(4..8, h*.045)`, `edge=clamp(6..140, w*.14)`, `byHeight=((h-rowGap)/2)/1.625`, `byWidth=(w-2*edge-8)/5.75`, `size=clamp(16..92, floor(min))`; `deckW=round(size*1.75)`, `deckDx=clamp(1.2..3.4, deckW*.036)`, `deckDy=clamp(1.6..4, deckW*.046)`, `deckTw=deckW+4dx`, `deckTh=round(deckW*1.625+4dy)`; CSS 변수 `--opening-width/row-gap/inner-gap/edge/deck-w/deck-h/deck-tw/deck-th/deck-dx/deck-dy` 설정. 그리드: `var(--opening-width) 1fr var(--opening-width) 1fr var(--opening-deck-tw) 1fr var(--opening-width) 1fr var(--opening-width)`(4개 `1fr` 균등 간격, `padding-inline: var(--opening-edge)`, `column-gap:0`).
+  - 실측(겹침·이탈·스크롤 0): 1280×720 퍼짐 639px(기존 319)·더미 96×152(51×83) / 740×360 380px(149)·40×63(21×34) / 844×390 441px(172)·46×72(24×40) / 1920×1080 1177px(490)·154×244(86×140). 8장 모두 `rotate` 적용(non-none 8/8).
+- **③ 자동 치기 → 손패 줄 빈 자리 카드형 슬롯**:
+  - HTML: `.actions`의 5번째 `#autoPlay` 제거(4버튼 복귀, v402 5열/5행 CSS 제거) → `#hand` 안 `<button class="hand-auto" id="autoPlay" aria-pressed="false" …><span class="auto-ico">⚡</span><span class="auto-label">자동<br>치기</span></button>`.
+  - `syncCardChildren()`: `if(!kept.has(child)&&child.id!=='autoPlay')child.remove()` — `#autoPlay`는 렌더마다 유지, 항상 `#hand` 마지막 자식. `render()`의 손패 `syncCardChildren(...)` 직후 `updateHandAutoPlaySlot()`.
+  - `updateHandAutoPlaySlot()`: `active = game && !game.ended && el('openingOrder').hidden`; `count = #hand > .card 수`; `show = active && 1<=count<=9`; `btn.hidden=!show`(CSS `#hand>#autoPlay{display:none}` / `:not([hidden]){display:flex}`). 손패 10장(첫 턴)·대국 전·종료·선공 결정 중 숨김, 9장 이하부터 카드와 같은 폭(`--fit-play-card`/`--play-card`, 폰 가로 `clamp(28px,calc((100% - 40px)/10),48px)`, 세로 `--phone-card`)·8:13 비율·하단 정렬.
+  - `autoPlayReflect(state)`: `on`/`waiting` 클래스·aria·`dataset.state` 유지 + `.auto-label` `자동<br>치기`(OFF)/`자동<br>중`(ON)/`선택<br>대기`(waiting), `.auto-ico` `⚡`/`▶`/`⏸`, `updateHandAutoPlaySlot()` 호출.
+  - CSS(`v403-style`): OFF 에메랄드 radial-gradient + `2px solid #ffd86b` + 골드 박스섀도(펄스 `v403-auto-glow`) / ON `linear-gradient(#fff2a6,#ffc04a,#ff8f1f)` + `v403-auto-pulse` / `.waiting` 브론즈 그라데이션. 폰 가로 2px 테두리·`auto-label` `clamp(9px,2.05vw,13px)`.
+  - ON으로 새 판 시작 시: 10장 동안 버튼 숨김 → 내 차례 자동 1장 착수(220~420ms) → 9장이 되는 즉시 버튼 ON 표시로 해제 가능.
+  - 검증 훅: `__hiddenMatgoV403.updateHandAutoPlaySlot`.
+- **④ 결과창·쓰리뻑 승리창 버튼 — 내 승리 시에만**:
+  - `finish()`: `rBaseAllowed = winner===0 && !voidGo && !deferPayout && rRoomEligible` (기존 `winner!==null`). AI 승리·나가리·무효·이월에서 `#resultDouble`·`#resultQuad` `hidden=true`·`disabled=true`, `close` 핸들러도 `v400DoubleAllowed/v400QuadAllowed` 가드라 이월 불가.
+  - `#threePpeokDialog`는 `finishOpeningTriple(owner)`의 `owner===0` 분기에서만 열림(AI 승리는 `finish(1,7,reason,defer)` 직행) — 실측: 내 쓰리뻑 승리 → 승리창 `#threePpeokDouble`·`#threePpeokQuad` 표시·활성, 결과창 두 버튼 표시 / AI 쓰리뻑 → 승리창 미오픈·결과창 두 버튼 숨김(`상대 쓰리뻑 승리`).
+- **⑤ 올인 시 10억 자동 충전**:
+  - 상수 `ALLIN_RECHARGE_COINS=1_000_000_000`, `ALLIN_RECHARGE_TEXT='올인! 10억 코인 자동 충전 완료! (다시 달려볼까요?)'`, `allInRechargeLog=[]`.
+  - `allInNeedsRecharge(balance, stake=series.stake, point=coinsPerPoint())`: `!finite || balance<=0 || balance < max(roomMinimum[stake]||0, point)`.
+  - `autoRechargeAllIn(where, nextStake)`: 내 잔고·AI 잔고 각각 해당 시 `+1,000,000,000` → `saveProfile(); wallet();` (즉시 저장) → `text` = 내 충전 시 `ALLIN_RECHARGE_TEXT`, AI 충전 시 `{cpuName()} 올인! 10억 코인 자동 충전!`(둘 다면 ` · ` 결합), `allInRechargeLog.push({where,me,cpu,t,balance,cpuBalance})`.
+  - 호출: `finish()`의 `profile.balance+=streakResult.bonus;` 직후(`allInRecharge` — 코인 정산 내역에 `올인! 10억 코인 자동 충전 +1,000,000,000 코인` 행, 결과창 `#resultRecharge` `🔋 …` 한 줄, `#allInToast` 토스트); `begin()` 최상단(`beginRecharge` — 계속/더블/새 판, 시작 메시지 앞에 안내 문구, 토스트); `startMatchAfterChar()`의 `resetTransientUi()` 직후(`setupRecharge` — 대국 설정 방 선택지·잔고에 즉시 반영, 토스트).
+  - `cpuStartingCoins` `500_000_000` → `1_000_000_000`(AI 기본·복구 상한 폴백도 10억). 정상 잔고(150억 등)는 `allInRechargeLog` 0·잔고 무변경.
+  - UI: `#allInToast`(골드 토스트, 3.4초), `#resultRecharge`(결과창 녹색/골드 한 줄). `saveProfile`의 `cpuBalance<=0 → cpuStartingCoins` 폴백보다 먼저 충전하므로 10억이 저장됨.
+- **검증(`work/v403/verify_v403.js` → `verify_<해상도>.json`, `work/v403/verify_triple.js` → `verify_triple_<해상도>.json`)**: 1280×720·1920×1080·844×390·740×360 전부 errs 0·failed 0·batoo 0.
+  - 캐릭터: 3번째 카드(니아 `03-nia.mp3`) 클릭 → `Audio.play` +1·`speechSynthesis.cancel` +1·`pause` +1·`charVoiceLog` +1 / 연속 5번째(레오 `05-leo.mp3`) → 동일 +1(이전 중단 후 새 음성만) / 음소거 → play·speak·log 증분 0회(선택만 변경) / 같은 카드 재클릭·`#charVoiceBtn` 재생 +1 / 샘플 없는 캐릭터 → `speak` +1(인사 대사) / 샘플 `play()` reject → `speak` +1 폴백 / 상대 캐릭터 단계 랜덤 카드 → play 0·log 0·cancel +1 / 상대 3번째(니아) → play +1·log +1 / `#charVoiceBtn` +1.
+  - 선공: 8장·5겹·겹침 0·이탈 0·스크롤 0·기울기 8장 — 위 실측 수치.
+  - 손패 슬롯: 10장 → hidden·actions `[start,hide,guideMute,scan]`·hand 밖 아님 / 수동 1장(턴 0→1·10→9) → 등장·`sameW/sameH/aligned/rightOfCards/insideHand` true·텍스트 `⚡/자동/치기`·border `2px rgb(255,216,107)`·shadow·`v403-auto-glow` / ON → `aria-pressed=true`·`state=on`·텍스트 `▶/자동/중`·키 `'1'`·`v403-auto-pulse` / 설정 팝업 → `state=waiting`·텍스트 `⏸/선택/대기` / 자동 진행 → 턴 1→2·손패 9→8, OFF 후 8장에서도 슬롯 유지·오버플로 0.
+  - 결과창: AI 승리(60점·−60,000) → `#resultDouble`/`#resultQuad` hidden·disabled·비표시, 보이는 버튼은 `계속 (2 / 5)`만 / 내 승리 → 두 버튼 표시·활성(`묻고 더블 (×2)`·`묻고 따따블 (×4)`), 결과창 스크롤 0 / 쓰리뻑: 위 ④.
+  - 올인: 150억 상태 로그 0 → 잔고 0에서 패배 정산 → `profile.balance=1,000,000,000`·`hiddenMatgoCoins='1000000000'`·wallet `1,000,000,000`·`#resultRecharge` `🔋 올인! 10억 코인 자동 충전 완료! (다시 달려볼까요?)`·코인 내역 `올인! 10억 코인 자동 충전`·토스트·blocked false·`계속 (2 / 5)` / 계속 → 잔고 정확히 1,000,000,000 유지(이중 충전 없음·logLen 그대로) / AI 잔고 0에서 내 승리 → `cpuBalance=1,000,000,000`·저장·`🔋 클로이 올인! 10억 코인 자동 충전!` / 잔고 0에서 `한 판 시작` → 대국 설정 시점 `match-setup` 충전·토스트·방 비활성 0·`hiddenMatgoCoins='1000000000'` → `대국 시작` 후 선공 결정 화면에서도 유지.
+  - 보존: 150억(`15,000,000,000`·485승 336패·일반 6연승·Lv.7) 복구·새로고침 후 유지·충전 로그 0 / 무제한 체인 ×4(고/스톱 4버튼 활성·`현재 ×4 … ×8 … ×16`)→따따블 ×16→더블 ×32→AI 랜덤 따따블 ×128(정산 0·잔고 변동 0·결과창 버튼 숨김) / `더미 22장` 한 줄(`nowrap`, rect 1줄) / SigFx(`sigFog`·`bgm_tension_drum`·SFX 6종) / 심의 문구 6건(cash-banner·legal-box·cash-mini-line·licenses 링크 2·privacy 링크 1·`원` 0건) / `batoo|bgm_rvs` 0건.
+- 스크린샷: `work/v403/shots/v403_<해상도>_{opening_8spread,hand_autoplay_slot,hand_autoplay_on,hand_autoplay_waiting,hand_10cards_hidden,ai_win_no_double,my_win_double_buttons,allin_recharge,recharge_toast}.png`, 1280·740 `go_x4_buttons.png`·`triple_mine_dialog.png`·`triple_ai_no_double.png`.
+- **참고**: `hiddenMatgoProfile`·`hiddenMatgoCoins` 키/구조 무변경, `hiddenMatgoAutoPlay` 별도 키 유지. v4.0.2의 폰 가로 `info-actions` 글자 미세 넘침은 기존 그대로.
+
 ## v4.0.2 (2026-12-30) — 자동 치기 이식 + 무제한 묻고 더블(×2)/따따블(×4) 체인 + AI 랜덤 더블/따따블
 
 - 버전: `<title>히든맞고 v4.0.2</title>` / `.version` `v4.0.2 · 체험판` / eyebrow `HIDDEN MATGO v4.0.2 · CHARACTER SELECT` / `SAVE_VERSION '4.0.2'`.

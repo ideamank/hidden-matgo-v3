@@ -1,3 +1,24 @@
+# 히든 맞고 v4.0.3 — 캐릭터 클릭 자동 목소리 + 선공 8장 퍼뜨리기·더미 확대 + 손패 빈 자리 카드형 자동 치기 + 결과창 승리 시에만 묻고 더블/따따블 + 올인 10억 자동 충전
+
+- **v4.0.3 요약 (v4.0.2 `114644e` 위에 추가)**
+  - **캐릭터 선택 모달 — 카드 클릭 자동 목소리**: `내 캐릭터`·`상대 캐릭터` 2단계 모두 캐릭터 카드를 클릭하면 `[🔊 목소리 듣기]` 없이 `previewCharacterVoice(char)`가 즉시 실행.
+    - 먼저 `stopCharAudio()`로 이전 음성(`charSampleAudio.pause()` + `speechSynthesis.cancel()`)을 깔끔히 중단한 뒤, 샘플 오디오(`char.voice`, 10명 모두 `assets/v0.2.0/voice/*.mp3` 존재)를 재생. 샘플이 없거나 재생 실패(`onerror`/`play()` reject)하면 `speakText()` 한국어 TTS(캐릭터 첫 인사 대사, 피치·속도 반영)로 폴백.
+    - **음소거(`muted`)** 상태에서는 자동 재생 0회(조용히 건너뜀, 선택만 반영). **`랜덤` 상대 카드**는 아직 캐릭터가 확정되지 않으므로 이전 음성만 정지하고 새로 재생하지 않음. `[목소리 듣기]` 버튼·`다음`/`이전` 단계 이동 시 음성 정리는 그대로 유지.
+    - 각 카드에 `data-char-id`·`title`("누르면 목소리를 들려줘요") 추가, `charVoiceLog`(경로 `sample`/`tts`) 기록.
+  - **선공 결정 8장 퍼뜨리기 + 가운데 더미 패 높이·두께 확대**: 9열 그리드(왼쪽 바깥·안쪽 / 더미 / 오른쪽 안쪽·바깥, 4개의 `1fr` 트랙이 남는 폭을 균등 분배, 좌우 여백 14%)로 8장을 테이블 폭 약 72%까지 균등 배치하고 카드마다 ±1.3~3° 미세 기울기(`--opening-tilt`)를 줌. 가운데 더미는 카드 폭 1.75배·**5겹 스택**(dx·dy 두께 오프셋, z-index 역순)으로 확대.
+    - 1280×720: 퍼짐 639px(기존 319) · 더미 96×152(기존 51×83) / 740×360: 퍼짐 380px(기존 149) · 더미 40×63(기존 21×34) / 844×390: 441px·46×72 / 1920×1080: 1177px·154×244. 4해상도 카드·더미 겹침 0·패널 이탈 0·스크롤 0.
+  - **자동 치기 버튼 → 손패 줄 빈 자리(카드형 슬롯)**: 왼쪽 액션 바는 원래 4버튼(`다시 시작`·`히든`·`음소거`·`스캔`)으로 복귀. `#autoPlay`는 `#hand` 오른쪽 끝 카드 슬롯으로 이동(같은 폭·8:13 비율·하단 정렬).
+    - **표시 규칙**: 손패 10장 이상·대국 전·대국 종료·선공 결정 중에는 숨김 → 손패가 1~9장이면 오른쪽 빈 자리에 등장. `ON` 상태로 새 판을 시작하면 10장 동안 버튼이 숨겨지고, 내 차례에 자동으로 1장을 내는 즉시 9장이 되며 버튼이 ON 상태로 나타나 해제 가능(`hiddenMatgoAutoPlay` 키 유지). 자동 치기 로직(OFF/ON/`waiting`·`isTrusted` 클릭 해제·고/스톱 일시 정지 등)은 v4.0.2 그대로.
+    - **눈에 띄는 카드형 버튼**: OFF = 에메랄드 그라데이션 + 2px 골드 테두리 `#ffd86b` + 골드 외곽 광채(펄스) + `⚡ 자동/치기` 흰 굵은 2줄. ON = 골드→앰버 그라데이션 + 짙은 글자 + `▶ 자동/중`. `waiting` = 브론즈/오렌지 + `⏸ 선택/대기`. 폰 가로(≤520px)에서도 같은 폭·또렷한 글씨.
+  - **결과창 묻고 더블(×2)/묻고 따따블(×4) — 내가 이긴 판에서만**: `finish()`의 `rBaseAllowed`를 `winner===0`으로 제한 → AI 승리·나가리·무효판·이미 이월(`deferPayout`)에서는 `#resultDouble`·`#resultQuad` 둘 다 완전 숨김(하단 버튼은 `계속/그만치기`만). 내 승리 시엔 기존처럼 둘 다 활성. 쓰리뻑/쓰리따닥 승리창(`#threePpeokDialog`)은 내 승리(`owner===0`)에서만 열리고 AI 승리 시엔 열리지 않으며 결과창 버튼도 숨김을 전수 확인.
+  - **올인 시 10억 코인 자동 충전**: `autoRechargeAllIn()` — `profile.balance`/`profile.cpuBalance`가 0 이하이거나 `max(방 최소 입장료 roomMinimum[series.stake], 최소 판돈)` 미만이면 **+1,000,000,000 (10억 코인)** 즉시 충전·저장(`hiddenMatgoProfile`·`hiddenMatgoCoins`).
+    - 호출 지점: 정산 `finish()`(올인 패배·승리 직후 결과창), `begin()`(계속/더블/새 판), `startMatchAfterChar()`(대국 설정 열 때 — 방 선택지 입장 가능 즉시 반영). AI 잔고도 같은 규칙으로 10억 충전, `cpuStartingCoins` 500,000,000 → 1,000,000,000.
+    - 안내: 결과창 `#resultRecharge` 한 줄(`🔋 올인! 10억 코인 자동 충전 완료! (다시 달려볼까요?)`), 코인 정산 내역 `올인! 10억 코인 자동 충전 +1,000,000,000 코인`, 상단 골드 토스트 `#allInToast`, 시작 메시지. 결과창의 `보유 코인 부족으로 연속 대국 종료` 차단 해제. 정상 잔고(예: 150억)는 절대 변경 없음.
+  - **버전**: `<title>히든맞고 v4.0.3</title>` · `.version` `v4.0.3 · 체험판` · eyebrow `HIDDEN MATGO v4.0.3 · CHARACTER SELECT` · `SAVE_VERSION '4.0.3'`.
+  - **검증**: Playwright 4해상도(1280×720·1920×1080·844×390·740×360) `work/v403/verify_v403.js` → `verify_<해상도>.json`, `work/v403/verify_triple.js` → `verify_triple_<해상도>.json` — 전부 콘솔/page error 0·failed 0·`batoo` 0. 캐릭터 카드 클릭 자동 재생(샘플 mp3→TTS 폴백·연속 클릭 cancel/pause·음소거 0회·상대 단계·랜덤 미재생·목소리 듣기 유지), 선공 8장 퍼짐/더미 확대/겹침0, 손패 10장 숨김→9장 등장(동일 폭·정렬)→ON 자동 착수(턴 1→2·손패 9→8)→`waiting`→OFF, AI 승리 결과창 버튼 숨김·내 승리 버튼 표시·쓰리뻑 승리창 가드, 올인 10억 자동 충전(결과창·계속·새 판 시작·AI 잔고·저장), 정상 150억(`15,000,000,000`·485승 336패) 복구·무변경·충전 로그 0, 무제한 ×2/×4 체인(×4→×16→×32→AI 따따블 ×128), `더미 ○장` 한 줄, SigFx·SFX v2 6종·`bgm_tension_drum`·심의 문구 6건·`원` 0건 보존.
+  - **스크린샷**: `work/v403/shots/v403_<해상도>_{opening_8spread,hand_autoplay_slot,hand_autoplay_on,hand_autoplay_waiting,hand_10cards_hidden,ai_win_no_double,my_win_double_buttons,allin_recharge,recharge_toast}.png`, 1280·740 추가 `go_x4_buttons.png`·`triple_mine_dialog.png`·`triple_ai_no_double.png` (필수: `v403_1280x720_opening_8spread.png`, `v403_740x360_opening_8spread.png`, `v403_1280x720_hand_autoplay_slot.png`, `v403_740x360_hand_autoplay_slot.png`, `v403_1280x720_ai_win_no_double.png`).
+- 테스트 주소: https://ideamank.github.io/hidden-matgo-v3/
+
 # 히든 맞고 v4.0.2 — 자동 치기 이식 + 무제한 묻고 더블(×2)/따따블(×4) 체인 + AI 랜덤 더블/따따블
 
 - **v4.0.2 요약 (v4.0.1 `2c4fae9` 위에 추가)**
